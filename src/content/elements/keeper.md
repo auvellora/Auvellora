@@ -7,7 +7,7 @@ image: "/images/interiors-keeper.jpg"
 alt: "Keeper by the door of a warm living room with a stone fireplace, a coat on its pegs"
 tagline: "Coats on the branches, a shelf for the rest."
 lead: "A handmade freestanding wooden coat stand crafted from natural branches, rising from a solid log-slice base. Wooden pegs serve as hooks, while a small integrated shelf provides space for everyday essentials."
-size: "Floor-standing · height 170-180 cm"
+size: "Floor-standing · length 46 cm · width 41 cm · height 229 cm"
 materials:
   - "Found branches"
   - "wooden pegs"
