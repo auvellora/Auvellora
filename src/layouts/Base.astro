@@ -9,15 +9,22 @@ interface Props {
   description?: string;
   /** Use a dark header when the page opens on a dark hero. */
   darkHeader?: boolean;
+  /** Picture shown when the page is shared (WhatsApp, Facebook...). */
+  image?: string;
+  /** Structured data for search engines and AI assistants (schema.org). */
+  jsonLd?: object | object[];
 }
 
 const {
-  title = "Auvellora - Objects and interiors from reclaimed wood",
+  title = "Auvellora | Objects and interiors from reclaimed wood",
   description = "Objects and interiors from reclaimed wood.",
   darkHeader = false,
+  image = "/images/rise-room.jpg",
+  jsonLd,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!doctype html>
@@ -30,13 +37,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <link rel="canonical" href={canonical} />
 
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Auvellora" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL("/images/rise.jpg", Astro.site).href} />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/png" href="/images/icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <!-- Fonts are served from this site (src/styles/fonts.css): no third-party requests. -->
     <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin />

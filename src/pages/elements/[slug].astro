@@ -22,9 +22,45 @@ const ask = `/contact/?interest=element&piece=${encodeURIComponent(d.name)}`;
 // With only two pieces, "previous" and "next" are the same one: show it once.
 const showPrev = prev.id !== entry.id && prev.id !== next.id;
 const showNext = next.id !== entry.id;
+
+// Search: page title, and structured data (schema.org) that Google and AI
+// assistants read to understand what the piece is. No price: it's on request.
+const pageTitle = `${d.name} - ${d.seoTitle ?? `Handmade ${d.type.toLowerCase()}`} | Auvellora`;
+const abs = (path: string) => new URL(path, Astro.site).href;
+const pageUrl = abs(Astro.url.pathname);
+const specs = [
+  d.size && ["Size", d.size],
+  d.light && ["Light", d.light],
+  d.note && ["Note", d.note],
+].filter(Boolean) as [string, string][];
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: d.name,
+    description: d.lead,
+    url: pageUrl,
+    image: [d.image, ...(d.morePhotos ?? []).map((p) => p.src)].map(abs),
+    category: d.type,
+    material: d.materials.join(", "),
+    brand: { "@type": "Brand", name: "Auvellora" },
+    manufacturer: { "@type": "Organization", name: "Auvellora", url: abs("/") },
+    countryOfOrigin: { "@type": "Country", name: "Latvia" },
+    additionalProperty: specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
+      { "@type": "ListItem", position: 2, name: "Elements", item: abs("/elements/") },
+      { "@type": "ListItem", position: 3, name: d.name, item: pageUrl },
+    ],
+  },
+];
 ---
 
-<Base title={`${d.name} - ${d.type} · Auvellora`} description={d.lead}>
+<Base title={pageTitle} description={d.lead} image={d.image} jsonLd={jsonLd}>
   <article class="pdp section section-bone">
     <div class="wrap pdp-grid">
       <div class="pdp-media">

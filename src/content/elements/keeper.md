@@ -1,6 +1,7 @@
 ---
 name: "Keeper"
 type: "Coat stand"
+seoTitle: "Handmade coat stand from found branches"
 order: 2
 image: "/images/interiors-keeper.jpg"
 alt: "Keeper by the door of a warm living room with a stone fireplace, a coat on its pegs"

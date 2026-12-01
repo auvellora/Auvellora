@@ -10,6 +10,10 @@ const elements = defineCollection({
   schema: z.object({
     name: z.string(),
     type: z.string(), // e.g. "Floor lamp"
+    // Words for the browser tab / Google title, e.g. "Handmade wooden pendant
+    // light" gives "Bond - Handmade wooden pendant light | Auvellora".
+    // Left out = "Handmade <type>".
+    seoTitle: z.string().optional(),
     order: z.number(), // display order
     // Main photo: used on the cards and first on the piece's page.
     // The room photo works best here; it blends with the rest of the site.

@@ -10,6 +10,9 @@
         "type": {
           "type": "string"
         },
+        "seoTitle": {
+          "type": "string"
+        },
         "order": {
           "type": "number"
         },

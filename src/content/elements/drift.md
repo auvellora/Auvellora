@@ -1,6 +1,7 @@
 ---
 name: "Drift"
 type: "Pendant light"
+seoTitle: "Handmade driftwood pendant light"
 order: 4
 image: "/images/drift-room.jpg"
 alt: "Drift, a single piece of sea-washed wood hung from chains with six warm bulbs at different heights, over a dining table"

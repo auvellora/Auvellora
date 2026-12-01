@@ -93,6 +93,22 @@ the message started.
   from other services are ever added, update the Privacy Policy and add a
   consent banner first.
 
+## Search engines and AI assistants (SEO / GEO)
+
+- **Page titles** are set on each page (`title=`). For Elements, `seoTitle` in
+  the Markdown file gives e.g. "Bond - Handmade wooden pendant light | Auvellora".
+  Keep titles under about 60 characters.
+- **Search snippets** are the page `description`; for Elements it's the `lead`.
+- **Structured data** (schema.org): every Element page describes itself as a
+  Product (name, description, photos, materials, size, light, made in Latvia)
+  with a breadcrumb; Home describes Auvellora as an Organization. Check a page
+  with Google's Rich Results Test once the site is live.
+- **/sitemap.xml**, **/robots.txt** and **/llms.txt** (a plain-text summary
+  for AI assistants) are built automatically from the content
+  (`src/pages/*.ts`). They use the address in `astro.config.mjs` (`site:`).
+- **Share images**: each page passes `image=` to the layout; Elements use their
+  main photo.
+
 ## Still to check
 
 - **Keeper's exact height** (`src/content/elements/keeper.md`): the copy says

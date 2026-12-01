@@ -1,6 +1,7 @@
 ---
 name: "Bond"
 type: "Pendant light"
+seoTitle: "Handmade wooden pendant light"
 order: 3
 image: "/images/bond-room.jpg"
 alt: "Bond, a pendant light of natural wood branches bound with rope, hanging from metal chains with a glowing bulb at its centre, over a dining table"

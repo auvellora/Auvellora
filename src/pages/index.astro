@@ -3,11 +3,37 @@ import Base from "../layouts/Base.astro";
 import ElementCard from "../components/ElementCard.astro";
 import BranchDivider from "../components/BranchDivider.astro";
 import { getElements } from "../elements";
+import { EMAIL } from "../site";
 
 const featured = (await getElements()).slice(0, 4); // up to four, in a 2 x 2 grid
+
+// Structured data (schema.org): tells search engines and AI assistants who
+// Auvellora is. Wording comes from the site's approved copy.
+const abs = (path: string) => new URL(path, Astro.site).href;
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": abs("/#organization"),
+    name: "Auvellora",
+    url: abs("/"),
+    logo: abs("/images/icon.png"),
+    email: EMAIL,
+    description: "Objects and interiors from reclaimed wood. Made in Latvia, one at a time.",
+    address: { "@type": "PostalAddress", addressCountry: "LV" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Auvellora",
+    url: abs("/"),
+    inLanguage: "en",
+    publisher: { "@id": abs("/#organization") },
+  },
+];
 ---
 
-<Base darkHeader={true}>
+<Base darkHeader={true} jsonLd={jsonLd}>
   <!-- HERO -->
   <section class="hero section-dark">
     <div class="wrap hero-grid">

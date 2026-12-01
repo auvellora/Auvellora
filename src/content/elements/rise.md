@@ -1,6 +1,7 @@
 ---
 name: "Rise"
 type: "Floor lamp"
+seoTitle: "Handmade floor lamp from a found branch"
 order: 1
 image: "/images/rise-room.jpg"
 alt: "Rise, a floor lamp from a single birch branch, glowing in a calm living room beside a stone ledge and a sofa"
