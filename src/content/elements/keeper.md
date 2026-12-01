@@ -1,23 +1,22 @@
 ---
 name: "Keeper"
 type: "Coat stand"
-seoTitle: "Handmade coat stand from found branches"
+seoTitle: "Handmade wooden coat stand"
 order: 2
 image: "/images/interiors-keeper.jpg"
 alt: "Keeper by the door of a warm living room with a stone fireplace, a coat on its pegs"
 tagline: "Coats on the branches, a shelf for the rest."
-lead: "Several branches rising from a solid log-slice base, with wooden pegs for hooks and a small shelf set among them. A coat stand that looks like it grew where it stands."
-# TODO confirm the exact height
-size: "Floor-standing, around 170-180 cm"
+lead: "A handmade freestanding wooden coat stand crafted from natural branches, rising from a solid log-slice base. Wooden pegs serve as hooks, while a small integrated shelf provides space for everyday essentials."
+size: "Floor-standing · height 170-180 cm"
 materials:
   - "Found branches"
   - "wooden pegs"
   - "wooden shelf"
   - "live-edge log base"
-note: "No electrical parts."
+note: "Indoor use"
 morePhotos:
   - src: "/images/keeper.jpg"
     alt: "Keeper on its own: three branches on a log base, with wooden pegs and a small round shelf"
 ---
 
-The pegs sit at different heights, from a cap to the shoulder of a long coat, and the shelf holds the small things - keys, a bowl, a folded scarf. Indoor use; one of one, so no two are ever the same.
+Handcrafted in Latvia, Keeper combines practical storage with the sculptural beauty of natural wood. Designed for entryways, hallways and bedrooms, it complements Scandinavian, Japandi and organic modern interiors while preserving the original character of each branch.

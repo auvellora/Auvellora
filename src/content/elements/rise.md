@@ -1,18 +1,18 @@
 ---
 name: "Rise"
 type: "Floor lamp"
-seoTitle: "Handmade floor lamp from a found branch"
+seoTitle: "Handmade wooden floor lamp"
 order: 1
 image: "/images/rise-room.jpg"
 alt: "Rise, a floor lamp from a single birch branch, glowing in a calm living room beside a stone ledge and a sofa"
 tagline: "It stands on its own. It glows quietly."
-lead: "A single tall branch, standing upright on a solid base. The light is set into the length of the wood and follows its natural curves."
+lead: "A handmade wooden floor lamp crafted from a single natural branch, standing upright on a solid base. Integrated LED lighting follows the natural curves of the wood, highlighting its organic shape and texture."
 size: "Height 160-170 cm · base 26 × 26 cm"
 materials:
   - "Found branch"
   - "solid wood or stone base"
   - "recessed LED"
-light: "Warm white, 2700 K · dimmable"
+light: "Warm white · 2700 K · dimmable"
 morePhotos:
   - src: "/images/rise.jpg"
     alt: "Rise on its own: a single birch branch on a wooden base, glowing warm against a plain wall"
@@ -20,4 +20,4 @@ morePhotos:
     alt: "Close-up of Rise: rough birch bark with warm light running through a groove in the wood"
 ---
 
-The base is deliberately heavy and plain, so all the attention stays on the branch. The line of light isn't straight - it bends the way the tree grew. At home in a corner beside a chair, or along a wall where a single vertical accent has room to breathe.
+Handcrafted in Latvia and inspired by Nordic nature, Rise combines sculptural design with warm ambient lighting. Its slender form complements Scandinavian, Japandi and organic modern interiors, whether placed beside an armchair, in a quiet corner or along a living room wall.

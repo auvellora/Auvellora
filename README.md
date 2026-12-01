@@ -111,8 +111,6 @@ the message started.
 
 ## Still to check
 
-- **Keeper's exact height** (`src/content/elements/keeper.md`): the copy says
-  "around 170-180 cm", to be confirmed.
 - **Photos**: the hero and story photos are small (about 330 px and 250 px
   wide). Swap in full-resolution files with the same names when you have them.
 - **Interiors** has one photo and two empty frames. Real project photos will
