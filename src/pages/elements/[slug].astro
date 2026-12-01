@@ -1,28 +1,30 @@
 ---
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import ElementCard from "../../components/ElementCard.astro";
 import { getElements } from "../../elements";
 
 export async function getStaticPaths() {
   const elements = await getElements();
   return elements.map((entry, i) => {
-    const prev = elements[(i - 1 + elements.length) % elements.length];
-    const next = elements[(i + 1) % elements.length];
+    // "More Elements": the pieces that come after this one (wrapping round),
+    // up to three, each with its place in the full list for its number.
+    const others = elements
+      .map((e, index) => ({ e, index }))
+      .filter(({ e }) => e.id !== entry.id)
+      .sort((a, b) => ((a.index - i + elements.length) % elements.length) - ((b.index - i + elements.length) % elements.length))
+      .slice(0, 3);
     return {
       params: { slug: entry.id },
-      props: { entry, prev, next },
+      props: { entry, others },
     };
   });
 }
 
-const { entry, prev, next } = Astro.props;
+const { entry, others } = Astro.props;
 const d = entry.data;
 const { Content } = await render(entry);
 const ask = `/contact/?interest=element&piece=${encodeURIComponent(d.name)}`;
-// With only two pieces, "previous" and "next" are the same one: show it once.
-const showPrev = prev.id !== entry.id && prev.id !== next.id;
-const showNext = next.id !== entry.id;
-
 // Search: page title, and structured data (schema.org) that Google and AI
 // assistants read to understand what the piece is. No price: it's on request.
 const pageTitle = `${d.name} - ${d.seoTitle ?? `Handmade ${d.type.toLowerCase()}`} | Auvellora`;
@@ -123,29 +125,34 @@ const jsonLd = [
       </div>
     </div>
 
-    <nav class="pdp-nav wrap" aria-label="More Elements">
-      {
-        showPrev ? (
-          <a href={`/elements/${prev.id}/`} class="pdp-nav__link">
-            <span class="pdp-nav__dir">← Previous</span>
-            <span class="pdp-nav__name">{prev.data.name}</span>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      <a href="/elements/" class="pdp-nav__all">All Elements</a>
-      {
-        showNext ? (
-          <a href={`/elements/${next.id}/`} class="pdp-nav__link pdp-nav__link--next">
-            <span class="pdp-nav__dir">Next →</span>
-            <span class="pdp-nav__name">{next.data.name}</span>
-          </a>
-        ) : (
-          <span />
-        )
-      }
-    </nav>
+    {
+      others.length > 0 && (
+        <section class="more wrap" aria-labelledby="more-title">
+          <header class="more-head">
+            <h2 id="more-title">More Elements</h2>
+            <a class="link-arrow" href="/elements/">
+              See all Elements
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          </header>
+          <div class="more-grid" style={`--cols: ${others.length}`}>
+            {others.map(({ e, index }) => (
+              <ElementCard
+                slug={e.id}
+                name={e.data.name}
+                type={e.data.type}
+                image={e.data.image}
+                alt={e.data.alt}
+                tagline={e.data.tagline}
+                index={index}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
   </article>
 </Base>
 
@@ -211,31 +218,25 @@ const jsonLd = [
     max-width: 42ch;
   }
 
-  .pdp-nav {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1rem;
-    margin-top: clamp(3.5rem, 8vw, 6rem);
-    padding-top: 2rem;
+  /* MORE ELEMENTS: one line of the other pieces, with their photos */
+  .more {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
     border-top: 1px solid var(--line-ink);
   }
-  .pdp-nav__link { display: grid; gap: 0.2rem; }
-  .pdp-nav__link--next { text-align: right; justify-self: end; }
-  .pdp-nav__dir {
-    font-size: var(--step--1);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--taupe);
+  .more-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
   }
-  .pdp-nav__name { font-family: var(--serif); font-size: var(--step-1); }
-  .pdp-nav__all {
-    font-size: var(--step--1);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--taupe);
-    border-bottom: 1px solid var(--amber);
-    padding-bottom: 2px;
+  .more-head h2 { font-size: var(--step-2); }
+  .more-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 3), 1fr);
+    gap: clamp(1.25rem, 3vw, 2.25rem);
   }
 
   @media (max-width: 820px) {
@@ -245,5 +246,18 @@ const jsonLd = [
     .pdp-figure { max-width: 480px; }
     .pdp-figure--room { order: 1; }
     .pdp-meta { position: static; }
+    /* tablet and phone: the other pieces sit in one line that scrolls sideways */
+    .more-grid {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(220px, 44%);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 0.75rem;
+    }
+    .more-grid > :global(*) { scroll-snap-align: start; }
+  }
+  @media (max-width: 560px) {
+    .more-grid { grid-auto-columns: 72%; }
   }
 </style>
