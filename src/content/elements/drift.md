@@ -5,7 +5,7 @@ order: 4
 image: "/images/drift-room.jpg"
 alt: "Drift, a single piece of sea-washed wood hung from chains with six warm bulbs at different heights, over a dining table"
 tagline: "Shaped by the sea. Made to bring warmth indoors."
-lead: "A single piece of sea-washed wood, found along the shore and transformed by hand into a pendant light. The bulbs hang at different heights, creating a gentle rhythm beneath the natural form of the wood."
+lead: "A handmade driftwood pendant light crafted from sea-washed wood found along the shore. Suspended at different heights, the bulbs create a gentle rhythm beneath the wood's naturally sculpted form."
 size: "Length 130 cm · width 15 cm · height 150 cm"
 materials:
   - "Natural sea-washed driftwood"
@@ -17,4 +17,4 @@ morePhotos:
     alt: "Drift on its own: a length of sea-washed wood on a triangle of chain, with six bulbs hanging at different heights"
 ---
 
-The surface carries the marks of its time in the water, left visible as part of the design. Warm light falls below the wood, making Drift a natural addition above a dining table or kitchen island, particularly in interiors that embrace organic forms and natural textures.
+Handcrafted in Latvia, Drift preserves the textures and irregularities shaped by nature. Its warm downward lighting makes it particularly suited to dining tables and kitchen islands in Scandinavian, Japandi and organic modern interiors.
