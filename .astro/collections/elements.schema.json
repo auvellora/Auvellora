@@ -46,6 +46,9 @@
         "note": {
           "type": "string"
         },
+        "closing": {
+          "type": "string"
+        },
         "morePhotos": {
           "type": "array",
           "items": {

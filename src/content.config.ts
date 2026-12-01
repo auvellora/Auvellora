@@ -22,6 +22,9 @@ const elements = defineCollection({
     light: z.string().optional(),
     finishes: z.array(z.string()).optional(),
     note: z.string().optional(), // e.g. "No electrical parts."
+    // Line above the "Ask about this piece" button. Left out = the shared one:
+    // "Every piece is one of a kind. We choose the branch together."
+    closing: z.string().optional(),
     // Further photos on the piece's page, in order (studio shot, close-ups).
     morePhotos: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
     // true = kept ready but not shown anywhere on the site.
