@@ -33,8 +33,8 @@ Any of these host the `dist/` folder for €0:
 - **Netlify** - connect the repo (same settings), or drag the `dist/` folder onto app.netlify.com/drop.
 - **Vercel** - import the repo; it detects Astro automatically.
 
-Then point your domain (e.g. `auvellora.lv`) at the host. Update `site:` in
-`astro.config.mjs` if the domain is different.
+The domain is **auvellora.eu** (registered at GoDaddy). Point it at the host,
+and keep `site:` in `astro.config.mjs` in step with the live address.
 
 ## Edit content - no code needed
 
