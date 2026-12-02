@@ -1,0 +1,51 @@
+---
+import Base from "../../../layouts/Base.astro";
+import ElementCard from "../../../components/ElementCard.astro";
+import BranchDivider from "../../../components/BranchDivider.astro";
+import { getElements } from "../../../elements";
+import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = langOf(Astro.url);
+const t = copy(lang);
+const elements = await getElements();
+---
+
+<Base title={t("ELEM-01")} description={t("ELEM-02")}>
+  <section class="section section-bone page-head">
+    <div class="wrap">
+      <p class="eyebrow">{t("ELEM-03")}</p>
+      <h1>{t("ELEM-04")}</h1>
+      <p class="lede">{t("ELEM-02")}</p>
+    </div>
+  </section>
+
+  <section class="section section-bone collection-grid">
+    <div class="wrap">
+      <div class:list={["grid", { "grid--wide": elements.length === 3 || elements.length >= 5 }]}>
+        {elements.map((e, i) => <ElementCard entry={e} index={i} />)}
+      </div>
+    </div>
+    <BranchDivider tone="ink" />
+    <div class="wrap--narrow cta-foot">
+      <p>{t("ELEM-05")}</p>
+      <a class="btn" href={localePath(lang, "/contact/?interest=element")}>{t("ELEM-06")}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .collection-grid { padding-top: 0; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(var(--cols, 2), 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem);
+    max-width: 960px;
+  }
+  /* three pieces, or five and more: three columns; two or four: two columns */
+  .grid--wide { --cols: 3; max-width: none; }
+  @media (max-width: 860px) { .grid--wide { --cols: 2; } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>

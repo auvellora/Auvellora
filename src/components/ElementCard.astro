@@ -1,28 +1,29 @@
 ---
+import type { CollectionEntry } from "astro:content";
+import { copy, langOf, localePath } from "../i18n/copy";
+import { pieceText } from "../elements";
+
 interface Props {
-  slug: string;
-  name: string;
-  type: string;
-  image: string;
-  alt: string;
-  tagline: string;
+  entry: CollectionEntry<"elements">;
   index?: number;
 }
-const { slug, name, type, image, alt, tagline, index } = Astro.props;
+const { entry, index } = Astro.props;
+const lang = langOf(Astro.url);
+const p = pieceText(entry, copy(lang));
 const num = index != null ? String(index + 1).padStart(2, "0") : undefined;
 ---
 
-<a class="card reveal" href={`/elements/${slug}/`}>
+<a class="card reveal" href={localePath(lang, `/elements/${entry.id}/`)}>
   <div class="card-figure">
-    <img src={image} alt={alt} width="1000" height="1250" loading="lazy" />
+    <img src={entry.data.image} alt={p.alt} width="1000" height="1250" loading="lazy" />
   </div>
   <div class="card-meta">
     <div class="card-head">
-      <p class="card-type">{type}</p>
+      <p class="card-type">{p.type}</p>
       {num && <span class="card-num">{num}</span>}
     </div>
-    <h3 class="card-name">{name}</h3>
-    <p class="card-tag">{tagline}</p>
+    <h3 class="card-name">{entry.data.name}</h3>
+    <p class="card-tag">{p.tagline}</p>
   </div>
 </a>
 

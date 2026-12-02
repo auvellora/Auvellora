@@ -1,0 +1,104 @@
+---
+import Base from "../../layouts/Base.astro";
+import BranchDivider from "../../components/BranchDivider.astro";
+import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = langOf(Astro.url);
+const t = copy(lang);
+
+const steps = [
+  ["STORY-11", "STORY-12"],
+  ["STORY-13", "STORY-14"],
+  ["STORY-15", "STORY-16"],
+  ["STORY-17", "STORY-18"],
+].map(([title, text], i) => ({ n: `0${i + 1}`, t: t(title), d: t(text) }));
+---
+
+<Base title={t("STORY-01")} image="/images/drift-room.jpg" description={t("STORY-02")}>
+  <section class="section section-bone page-head page-head--center">
+    <div class="wrap--narrow">
+      <p class="eyebrow">{t("STORY-03")}</p>
+      <h1>{t("STORY-04")}</h1>
+      <p class="lede">{t("STORY-02")}</p>
+    </div>
+  </section>
+
+  <section class="section section-dark story">
+    <div class="wrap story-grid">
+      <div class="story-figure reveal">
+        <img
+          src="/images/drift-room.jpg"
+          alt={t("STORY-05")}
+          width="1000"
+          height="1250"
+          loading="lazy"
+        />
+      </div>
+      <div class="story-copy reveal">
+        <p>{t("STORY-06")}</p>
+        <p>{t("STORY-07")}</p>
+        <p>{t("STORY-08")}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-bone">
+    <div class="wrap">
+      <header class="steps-head">
+        <p class="eyebrow">{t("STORY-09")}</p>
+        <h2>{t("STORY-10")}</h2>
+      </header>
+      <ol class="steps">
+        {
+          steps.map((s) => (
+            <li class="step reveal">
+              <span class="step-n">{s.n}</span>
+              <h3 class="step-t">{s.t}</h3>
+              <p class="step-d">{s.d}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <BranchDivider tone="ink" />
+    <div class="wrap--narrow cta-foot">
+      <h2>{t("STORY-19")}</h2>
+      <p>{t("STORY-20")}</p>
+      <a class="btn" href={localePath(lang, "/contact/")}>{t("STORY-21")}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(2rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .story-figure { position: relative; max-width: 360px; }
+  .story-figure::before {
+    content: "";
+    position: absolute;
+    inset: -8% -6%;
+    background: radial-gradient(60% 40% at 50% 42%, rgba(197,138,61,0.22), transparent 72%);
+    z-index: 0;
+  }
+  .story-figure img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+  .story-copy p { color: var(--bone); opacity: 0.84; max-width: 52ch; margin-bottom: 1.15rem; }
+
+  @media (max-width: 860px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .story-figure { max-width: 320px; }
+  }
+</style>

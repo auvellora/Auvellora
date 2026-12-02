@@ -1,4 +1,5 @@
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
+import { isCopyId, type Copy } from "./i18n/copy";
 
 /** The Elements shown on the site, in display order. Pieces with
  *  `hidden: true` (not yet made or photographed) are left out everywhere. */
@@ -6,4 +7,45 @@ export async function getElements() {
   return (await getCollection("elements", ({ data }) => !data.hidden)).sort(
     (a, b) => a.data.order - b.data.order
   );
+}
+
+const warned = new Set<string>();
+
+/** A piece's words in one language (see src/content.config.ts). */
+export function pieceText(entry: CollectionEntry<"elements">, t: Copy) {
+  const d = entry.data;
+  const untranslated: string[] = [];
+  const tx = (field: string, value: string) => {
+    if (t.lang !== "en" && !isCopyId(value)) untranslated.push(field);
+    return t.text(value);
+  };
+  const opt = (field: string, value?: string) => (value ? tx(field, value) : undefined);
+
+  const type = tx("type", d.type);
+  const words = {
+    type,
+    alt: tx("alt", d.alt),
+    tagline: tx("tagline", d.tagline),
+    lead: tx("lead", d.lead),
+    text: opt("text", d.text),
+    size: opt("size", d.size),
+    materials: Array.isArray(d.materials)
+      ? d.materials.map((m) => tx("materials", m))
+      : tx("materials", d.materials).split(" · "),
+    light: opt("light", d.light),
+    note: opt("note", d.note),
+    closing: d.closing ? tx("closing", d.closing) : t("PDP-06"),
+    title: d.pageTitle
+      ? tx("pageTitle", d.pageTitle)
+      : `${d.name} - ${d.seoTitle ?? `Handmade ${type.toLowerCase()}`} | Auvellora`,
+    photos: (d.morePhotos ?? []).map((p) => ({ src: p.src, alt: tx("morePhotos", p.alt) })),
+  };
+  if (untranslated.length && !warned.has(entry.id)) {
+    warned.add(entry.id);
+    console.warn(
+      `[copy] ${entry.id}: no Swedish text yet for ${[...new Set(untranslated)].join(", ")}. ` +
+        `Add these lines to i18n/auvellora-sv-review.md and use their IDs in src/content/elements/${entry.id}.md.`
+    );
+  }
+  return words;
 }

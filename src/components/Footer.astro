@@ -2,6 +2,12 @@
 // Contact details live in one place: src/site.ts.
 import { EMAIL } from "../site";
 import BranchLine from "./BranchLine.astro";
+import { copy, langOf, localePath } from "../i18n/copy";
+
+const lang = langOf(Astro.url);
+const t = copy(lang);
+const href = (path: string) => localePath(lang, path);
+const [footerLabel, legalLabel] = t.list("FOOT-07");
 ---
 
 <footer class="foot">
@@ -9,21 +15,21 @@ import BranchLine from "./BranchLine.astro";
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="/images/wordmark-bone.svg" alt="Auvellora" width="2679" height="910" />
-      <p>Objects and interiors from reclaimed wood.<br />Made in Latvia, one at a time.</p>
+      <p>{t("FOOT-01")}<br />{t("FOOT-02")}</p>
     </div>
 
-    <nav class="foot-col" aria-label="Footer">
-      <h2 class="eyebrow">Pages</h2>
+    <nav class="foot-col" aria-label={footerLabel}>
+      <h2 class="eyebrow">{t("FOOT-03")}</h2>
       <ul>
-        <li><a href="/elements/">Elements</a></li>
-        <li><a href="/interiors/">Interiors</a></li>
-        <li><a href="/story/">Story</a></li>
-        <li><a href="/contact/">Contact</a></li>
+        <li><a href={href("/elements/")}>{t("NAV-02")}</a></li>
+        <li><a href={href("/interiors/")}>{t("NAV-03")}</a></li>
+        <li><a href={href("/story/")}>{t("NAV-04")}</a></li>
+        <li><a href={href("/contact/")}>{t("NAV-05")}</a></li>
       </ul>
     </nav>
 
     <div class="foot-col">
-      <h2 class="eyebrow">Contact</h2>
+      <h2 class="eyebrow">{t("FOOT-04")}</h2>
       <ul>
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
       </ul>
@@ -32,9 +38,9 @@ import BranchLine from "./BranchLine.astro";
 
   <div class="wrap foot-base">
     <p>© Auvellora</p>
-    <nav class="foot-legal" aria-label="Legal">
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/terms/">Terms of Sale</a>
+    <nav class="foot-legal" aria-label={legalLabel}>
+      <a href={href("/privacy/")}>{t("FOOT-05")}</a>
+      <a href={href("/terms/")}>{t("FOOT-06")}</a>
     </nav>
   </div>
 </footer>

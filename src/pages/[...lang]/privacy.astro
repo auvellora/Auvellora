@@ -1,0 +1,12 @@
+---
+// The text of this page, in English and Swedish, is in
+// i18n/auvellora-sv-review.md (the PRIV-… lines). See src/layouts/Legal.astro.
+import Legal from "../../layouts/Legal.astro";
+import { langPaths } from "../../i18n/copy";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+---
+
+<Legal doc="PRIV" />

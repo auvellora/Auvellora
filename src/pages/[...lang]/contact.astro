@@ -1,21 +1,42 @@
 ---
-import Base from "../layouts/Base.astro";
-import { EMAIL, FORM_ENDPOINT } from "../site";
+import Base from "../../layouts/Base.astro";
+import { EMAIL, FORM_ENDPOINT } from "../../site";
+import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
 // How the form sends messages is set in src/site.ts.
+
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = langOf(Astro.url);
+const t = copy(lang);
+
+// The line under the form: its mention of the Privacy Policy becomes the link.
+const privacyLine = t("FORM-10");
+const policyName = t("FOOT-05");
+const at = privacyLine.toLowerCase().indexOf(policyName.toLowerCase());
+const [before, linked, after] =
+  at >= 0
+    ? [privacyLine.slice(0, at), privacyLine.slice(at, at + policyName.length), privacyLine.slice(at + policyName.length)]
+    : [`${privacyLine} `, policyName, ""];
+
+// Words the form's script needs, in this page's language.
+const msgs = {
+  topics: { element: t("FORM-04"), interior: t("FORM-05"), other: t("FORM-06") },
+  about: t("FORM-11"), // "About {piece}:"
+  subject: t("FORM-12"), // "Enquiry: {topic} (from {name})"
+  opened: t("FORM-13"),
+  sending: t("FORM-14"),
+  thanks: t("FORM-15"),
+  failed: t("FORM-16"),
+};
 ---
 
-<Base
-  title="Contact | Auvellora"
-  description="Whether it's an Element from the collection or an interior made from scratch, write a few lines and we'll get back to you."
->
+<Base title={t("CONT-01")} description={t("CONT-02")}>
   <section class="section section-bone page-head">
     <div class="wrap">
-      <p class="eyebrow">Contact</p>
-      <h1>Tell us about your space.</h1>
-      <p class="lede">
-        Whether it's an Element from the collection or an interior made from
-        scratch, write a few lines and we'll get back to you.
-      </p>
+      <p class="eyebrow">{t("CONT-03")}</p>
+      <h1>{t("CONT-04")}</h1>
+      <p class="lede">{t("CONT-02")}</p>
     </div>
   </section>
 
@@ -23,21 +44,18 @@ import { EMAIL, FORM_ENDPOINT } from "../site";
     <div class="wrap contact-grid">
       <aside class="contact-info">
         <div class="info-block">
-          <h2 class="eyebrow">Email</h2>
+          <h2 class="eyebrow">{t("CONT-05")}</h2>
           <ul>
             <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
           </ul>
         </div>
         <div class="info-block">
-          <h2 class="eyebrow">Interiors</h2>
-          <p class="muted">
-            Planning something larger? Send a photo of the space and rough
-            dimensions - that's where every project begins.
-          </p>
+          <h2 class="eyebrow">{t("CONT-06")}</h2>
+          <p class="muted">{t("CONT-07")}</p>
         </div>
         <div class="info-block">
-          <h2 class="eyebrow">Response</h2>
-          <p class="muted">We usually reply within 1-2 business days.</p>
+          <h2 class="eyebrow">{t("CONT-08")}</h2>
+          <p class="muted">{t("CONT-09")}</p>
         </div>
       </aside>
 
@@ -51,49 +69,47 @@ import { EMAIL, FORM_ENDPOINT } from "../site";
         data-endpoint={FORM_ENDPOINT}
       >
         <div class="field">
-          <label for="name">Name</label>
+          <label for="name">{t("FORM-01")}</label>
           <input id="name" name="name" type="text" autocomplete="name" required />
         </div>
 
         <div class="field">
-          <label for="email">Email</label>
+          <label for="email">{t("FORM-02")}</label>
           <input id="email" name="email" type="email" autocomplete="email" required />
         </div>
 
         <div class="field">
-          <label for="interest">What are you interested in?</label>
+          <label for="interest">{t("FORM-03")}</label>
           <select id="interest" name="interest">
-            <option value="element">An Element</option>
-            <option value="interior">An interior project</option>
-            <option value="other">Something else</option>
+            <option value="element">{t("FORM-04")}</option>
+            <option value="interior">{t("FORM-05")}</option>
+            <option value="other">{t("FORM-06")}</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="5" required
-            placeholder="Tell us about the space, the piece, or the idea…"></textarea>
+          <label for="message">{t("FORM-07")}</label>
+          <textarea id="message" name="message" rows="5" required placeholder={t("FORM-08")}></textarea>
         </div>
 
-        <button class="btn btn--solid" type="submit">Send enquiry</button>
-        <p class="form-note" id="form-note" aria-live="polite">
-          We usually reply within 1-2 business days.
-        </p>
+        <button class="btn btn--solid" type="submit">{t("FORM-09")}</button>
+        <p class="form-note" id="form-note" aria-live="polite">{t("CONT-09")}</p>
         <p class="form-privacy">
-          We use your details only to answer your enquiry. See our <a href="/privacy/">Privacy Policy</a>.
+          {before}<a href={localePath(lang, "/privacy/")}>{linked}</a>{after}
         </p>
       </form>
     </div>
   </section>
 </Base>
 
-<script is:inline>
+<script define:vars={{ msgs }}>
   (() => {
     const form = document.getElementById("enquiry");
     if (!form) return;
     const note = document.getElementById("form-note");
     const field = (n) => form.elements.namedItem(n);
     const params = new URLSearchParams(location.search);
+    const fill = (text, values) => text.replace(/\{([a-z ]+)\}/g, (all, k) => values[k] ?? all);
 
     // Arriving from "Ask about Rise" or "Start a conversation" on Interiors:
     // pre-select the topic and start the message.
@@ -103,32 +119,29 @@ import { EMAIL, FORM_ENDPOINT } from "../site";
     }
     const piece = params.get("piece");
     if (piece && !field("message").value) {
-      field("message").value = `About ${piece.slice(0, 40)}: `;
+      field("message").value = `${fill(msgs.about, { piece: piece.slice(0, 40) })} `;
     }
-
-    const labels = { element: "An Element", interior: "An interior project", other: "Something else" };
 
     form.addEventListener("submit", async (ev) => {
       if (!form.checkValidity()) return;
       ev.preventDefault();
       const name = field("name").value.trim();
       const email = field("email").value.trim();
-      const topic = labels[field("interest").value] || field("interest").value;
+      const topic = msgs.topics[field("interest").value] || field("interest").value;
       const message = field("message").value.trim();
 
       // No form service yet: open the visitor's email app, message ready to send.
       if (!form.dataset.endpoint) {
-        const subject = `Enquiry: ${topic} (from ${name})`;
+        const subject = fill(msgs.subject, { topic, name });
         const body = `${message}\n\n- ${name}\n${email}`;
         location.href =
           `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-        note.textContent =
-          `Your email app should open with the message ready to send. If it doesn't, write to ${form.dataset.email}.`;
+        note.textContent = msgs.opened;
         return;
       }
 
       // Form service set (e.g. Formspree): send in the background.
-      note.textContent = "Sending…";
+      note.textContent = msgs.sending;
       try {
         const res = await fetch(form.dataset.endpoint, {
           method: "POST",
@@ -137,9 +150,9 @@ import { EMAIL, FORM_ENDPOINT } from "../site";
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        note.textContent = "Thank you. We'll get back to you within 1-2 business days.";
+        note.textContent = msgs.thanks;
       } catch {
-        note.textContent = `That didn't go through. Please write to ${form.dataset.email} instead.`;
+        note.textContent = msgs.failed;
       }
     });
   })();

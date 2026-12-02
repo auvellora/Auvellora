@@ -2,17 +2,19 @@
 // (ChatGPT, Perplexity, Claude and others), following the llms.txt convention.
 // Built from the same content as the pages, so it stays up to date.
 import type { APIRoute } from "astro";
-import { getElements } from "../elements";
+import { getElements, pieceText } from "../elements";
 import { EMAIL } from "../site";
+import { copy } from "../i18n/copy";
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
   const elements = await getElements();
+  const t = copy("en");
   const pieces = elements
     .map((e) => {
-      const d = e.data;
-      const facts = [d.size, d.materials.join(", "), d.light].filter(Boolean).join("; ");
-      return `- [${d.name}](${abs(`/elements/${e.id}/`)}): ${d.type}. ${d.lead} (${facts}.)`;
+      const p = pieceText(e, t);
+      const facts = [p.size, p.materials.join(", "), p.light].filter(Boolean).join("; ");
+      return `- [${e.data.name}](${abs(`/elements/${e.id}/`)}): ${p.type}. ${p.lead} (${facts}.)`;
     })
     .join("\n");
 
@@ -33,6 +35,10 @@ ${pieces}
 - [Story](${abs("/story/")}): how Auvellora finds wood and makes each piece by hand.
 - [Contact](${abs("/contact/")}): ask about a piece or an interior project.
 - [Terms of Sale](${abs("/terms/")}) and [Privacy Policy](${abs("/privacy/")}).
+
+## In Swedish
+
+The whole site is also in Swedish, at the same addresses under [/sv/](${abs("/sv/")}), for example ${abs("/sv/elements/")}.
 `;
   return new Response(text, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
 };

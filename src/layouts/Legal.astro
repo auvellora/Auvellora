@@ -1,63 +1,90 @@
 ---
-// Layout for the policy pages (src/pages/privacy.md, src/pages/terms.md).
-// The text lives in the Markdown files; this adds the page header, the
-// business details from src/site.ts and, for the Terms, the withdrawal form.
+// Layout for the policy pages (src/pages/[...lang]/privacy.astro and
+// terms.astro). Their text, in English and Swedish, is in
+// i18n/auvellora-sv-review.md (PRIV-… and TERMS-… lines, in order): headings,
+// paragraphs and lists are built from it here, with the business details from
+// src/site.ts and, for the Terms, the withdrawal form (FORM-WD-…).
 import Base from "./Base.astro";
 import { COMPANY, EMAIL, POLICIES_UPDATED } from "../site";
+import { copy, formatDate, langOf, legalBlocks } from "../i18n/copy";
 
-const { frontmatter } = Astro.props;
-const TODO = "[to be added]";
-const name = COMPANY.legalName || TODO;
-const regNo = COMPANY.regNo || TODO;
-const address = COMPANY.address || TODO;
+interface Props {
+  doc: "PRIV" | "TERMS";
+  withdrawalForm?: boolean;
+}
+const { doc, withdrawalForm = false } = Astro.props;
+const lang = langOf(Astro.url);
+const t = copy(lang);
+const blocks = legalBlocks(doc, lang);
+
+// Until a company is registered the pages name the studio, Auvellora, and its
+// country. Filled-in COMPANY details in src/site.ts appear automatically.
+const name = COMPANY.legalName || "Auvellora";
+const [lBusiness, lBasedIn, lRegNo, lAddress, lVat, lEmail] = t.list("LEGAL-04");
+const addressee = t("FORM-WD-03", { "company name": name })
+  .replace(/\{address\},\s*/, COMPANY.address ? `${COMPANY.address}, ` : "");
+const wdFields = ["FORM-WD-05", "FORM-WD-06", "FORM-WD-07", "FORM-WD-08", "FORM-WD-09"].map((id) => t(id));
 ---
 
-<Base title={`${frontmatter.title} | Auvellora`} description={frontmatter.description}>
+<Base title={t(`${doc}-01`)} description={t(`${doc}-02`)}>
   <section class="section section-bone page-head">
     <div class="wrap--narrow">
-      <p class="eyebrow">Legal</p>
-      <h1>{frontmatter.title}</h1>
-      <p class="updated">Last updated {POLICIES_UPDATED}</p>
+      <p class="eyebrow">{t("LEGAL-01")}</p>
+      <h1>{t(`${doc}-03`)}</h1>
+      <p class="updated">{t("LEGAL-02", { date: formatDate(POLICIES_UPDATED, lang) })}</p>
     </div>
   </section>
 
   <section class="section section-bone legal">
     <div class="wrap--narrow">
-      <dl class="company" aria-label="Business details">
-        <div><dt>Business</dt><dd class:list={{ todo: !COMPANY.legalName }}>{name}</dd></div>
-        <div><dt>Registration no.</dt><dd class:list={{ todo: !COMPANY.regNo }}>{regNo}</dd></div>
-        <div><dt>Registered address</dt><dd class:list={{ todo: !COMPANY.address }}>{address}</dd></div>
-        {COMPANY.vatNo && <div><dt>VAT no.</dt><dd>{COMPANY.vatNo}</dd></div>}
-        <div><dt>Email</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
+      <dl class="company" aria-label={t("LEGAL-03")}>
+        <div><dt>{lBusiness}</dt><dd>{name}</dd></div>
+        {COMPANY.regNo && <div><dt>{lRegNo}</dt><dd>{COMPANY.regNo}</dd></div>}
+        {
+          COMPANY.address ? (
+            <div><dt>{lAddress}</dt><dd>{COMPANY.address}</dd></div>
+          ) : (
+            <div><dt>{lBasedIn}</dt><dd>{t("LEGAL-06")}</dd></div>
+          )
+        }
+        {COMPANY.vatNo && <div><dt>{lVat}</dt><dd>{COMPANY.vatNo}</dd></div>}
+        <div><dt>{lEmail}</dt><dd><a href={`mailto:${EMAIL}`}>{EMAIL}</a></dd></div>
       </dl>
 
       <div class="legal-prose">
-        <slot />
+        {
+          blocks.map((b) =>
+            b.kind === "ul" ? (
+              <ul>{b.items.map((html) => <li set:html={html} />)}</ul>
+            ) : b.kind === "ol" ? (
+              <ol>{b.items.map((html) => <li set:html={html} />)}</ol>
+            ) : b.kind === "h2" ? (
+              <h2 set:html={b.html} />
+            ) : b.kind === "h3" ? (
+              <h3 set:html={b.html} />
+            ) : (
+              <p set:html={b.html} />
+            )
+          )
+        }
       </div>
 
       {
-        frontmatter.withdrawalForm && (
+        withdrawalForm && (
           <section class="withdrawal" aria-labelledby="withdrawal-form">
-            <h2 id="withdrawal-form">Withdrawal form</h2>
-            <p class="muted">Fill in and send this form only if you want to withdraw from the contract (see section 6). An email saying the same is just as valid.</p>
+            <h2 id="withdrawal-form">{t("FORM-WD-01")}</h2>
+            <p class="muted">{t("FORM-WD-02")}</p>
             <div class="form-box">
-              <p>To: {name}, {address}, {EMAIL}</p>
-              <p>
-                I/We (*) hereby give notice that I/We (*) withdraw from my/our (*) contract of
-                sale of the following goods (*) / for the provision of the following service (*):
-              </p>
+              <p>{addressee}</p>
+              <p>{t("FORM-WD-04")}</p>
               <p class="line">&nbsp;</p>
-              <p>Ordered on (*) / received on (*):</p>
-              <p class="line">&nbsp;</p>
-              <p>Name of consumer(s):</p>
-              <p class="line">&nbsp;</p>
-              <p>Address of consumer(s):</p>
-              <p class="line">&nbsp;</p>
-              <p>Signature of consumer(s) (only if this form is sent on paper):</p>
-              <p class="line">&nbsp;</p>
-              <p>Date:</p>
-              <p class="line">&nbsp;</p>
-              <p class="muted">(*) Delete as appropriate.</p>
+              {wdFields.map((label) => (
+                <>
+                  <p>{label}</p>
+                  <p class="line">&nbsp;</p>
+                </>
+              ))}
+              <p class="muted">{t("FORM-WD-10")}</p>
             </div>
           </section>
         )
@@ -88,7 +115,6 @@ const address = COMPANY.address || TODO;
     color: var(--taupe);
   }
   .company a { border-bottom: 1px solid var(--amber); }
-  .todo { color: #9a5a1c; font-style: italic; }
 
   .legal-prose :global(h2) {
     font-size: var(--step-2);

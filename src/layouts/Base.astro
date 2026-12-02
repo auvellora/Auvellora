@@ -3,6 +3,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
+import { copy, langOf, pathIn, LANGS } from "../i18n/copy";
 
 interface Props {
   title?: string;
@@ -15,9 +16,13 @@ interface Props {
   jsonLd?: object | object[];
 }
 
+// English pages live at the root, Swedish ones under /sv/ (src/i18n/copy.ts).
+const lang = langOf(Astro.url);
+const t = copy(lang);
+
 const {
-  title = "Auvellora | Objects and interiors from reclaimed wood",
-  description = "Objects and interiors from reclaimed wood.",
+  title = t("SITE-01"),
+  description = t("SITE-02"),
   darkHeader = false,
   image = "/images/rise-room.jpg",
   jsonLd,
@@ -25,16 +30,21 @@ const {
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imageUrl = new URL(image, Astro.site).href;
+// The same page in each language, so search engines show the right one.
+const alternates = LANGS.map((l) => ({ lang: l, href: new URL(pathIn(l, Astro.url), Astro.site).href }));
+const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Auvellora" />
@@ -42,7 +52,8 @@ const imageUrl = new URL(image, Astro.site).href;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
-    <meta property="og:locale" content="en_GB" />
+    <meta property="og:locale" content={LOCALE[lang]} />
+    {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" type="image/png" href="/images/icon.png" />
@@ -54,7 +65,7 @@ const imageUrl = new URL(image, Astro.site).href;
     <link rel="preload" href="/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
+    <a class="skip" href="#main">{t("SITE-03")}</a>
     <Nav dark={darkHeader} />
     <main id="main">
       <slot />

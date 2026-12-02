@@ -10,6 +10,9 @@
         "type": {
           "type": "string"
         },
+        "pageTitle": {
+          "$ref": "#/definitions/elements/properties/type"
+        },
         "seoTitle": {
           "type": "string"
         },
@@ -20,37 +23,41 @@
           "type": "string"
         },
         "alt": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
         },
         "tagline": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
         },
         "lead": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
+        },
+        "text": {
+          "$ref": "#/definitions/elements/properties/type"
         },
         "size": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
         },
         "materials": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "anyOf": [
+            {
+              "$ref": "#/definitions/elements/properties/type"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          ]
         },
         "light": {
-          "type": "string"
-        },
-        "finishes": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
+          "$ref": "#/definitions/elements/properties/type"
         },
         "note": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
         },
         "closing": {
-          "type": "string"
+          "$ref": "#/definitions/elements/properties/type"
         },
         "morePhotos": {
           "type": "array",
@@ -61,7 +68,7 @@
                 "type": "string"
               },
               "alt": {
-                "type": "string"
+                "$ref": "#/definitions/elements/properties/type"
               }
             },
             "required": [

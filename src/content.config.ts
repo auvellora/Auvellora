@@ -5,32 +5,42 @@ import { glob } from "astro/loaders";
 // To add a piece to the site, copy a file, change the front-matter, drop in a
 // photo. The home page, the Elements page and the piece's own page all update
 // on the next build.
+//
+// The text fields hold either an ID from i18n/auvellora-sv-review.md (for
+// example "CARD-02"), so the words come from there in English and Swedish, or
+// the words themselves, which are then shown in both languages until they are
+// given IDs (the build warns about that).
+const text = z.string();
+
 const elements = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/elements" }),
   schema: z.object({
     name: z.string(),
-    type: z.string(), // e.g. "Floor lamp"
-    // Words for the browser tab / Google title, e.g. "Handmade wooden pendant
-    // light" gives "Bond - Handmade wooden pendant light | Auvellora".
-    // Left out = "Handmade <type>".
+    type: text, // e.g. "Floor lamp"
+    // Browser tab / Google title. With an ID: the whole title, e.g.
+    // "Rise - Handmade wooden floor lamp | Auvellora". Left out, it is built
+    // from seoTitle: "<name> - <seoTitle> | Auvellora" (or "Handmade <type>").
+    pageTitle: text.optional(),
     seoTitle: z.string().optional(),
     order: z.number(), // display order
     // Main photo: used on the cards and first on the piece's page.
     // The room photo works best here; it blends with the rest of the site.
     image: z.string(),
-    alt: z.string(),
-    tagline: z.string(), // one line under the name on cards
-    lead: z.string(), // one-paragraph intro on the piece's own page
-    size: z.string().optional(), // left out = no size row
-    materials: z.array(z.string()),
-    light: z.string().optional(),
-    finishes: z.array(z.string()).optional(),
-    note: z.string().optional(), // e.g. "No electrical parts."
-    // Line above the "Ask about this piece" button. Left out = the shared one:
-    // "Every piece is one of a kind. We choose the branch together."
-    closing: z.string().optional(),
+    alt: text,
+    tagline: text, // one line under the name on cards
+    lead: text, // one-paragraph intro on the piece's own page
+    // Second paragraph. Left out = the Markdown text below the front-matter.
+    text: text.optional(),
+    size: text.optional(), // left out = no size row
+    // One ID or line ("Found branch · wooden pegs"), or a list of words.
+    materials: z.union([text, z.array(z.string())]),
+    light: text.optional(),
+    note: text.optional(), // e.g. "Indoor use"
+    // Line above the "Ask about this piece" button. Left out = the shared one
+    // (PDP-06): "Every piece is one of a kind. We choose the branch together."
+    closing: text.optional(),
     // Further photos on the piece's page, in order (studio shot, close-ups).
-    morePhotos: z.array(z.object({ src: z.string(), alt: z.string() })).optional(),
+    morePhotos: z.array(z.object({ src: z.string(), alt: text })).optional(),
     // true = kept ready but not shown anywhere on the site.
     hidden: z.boolean().default(false),
   }),

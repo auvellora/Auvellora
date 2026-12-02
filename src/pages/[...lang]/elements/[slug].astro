@@ -1,127 +1,128 @@
 ---
 import { render } from "astro:content";
-import Base from "../../layouts/Base.astro";
-import ElementCard from "../../components/ElementCard.astro";
-import { getElements } from "../../elements";
+import Base from "../../../layouts/Base.astro";
+import ElementCard from "../../../components/ElementCard.astro";
+import { getElements, pieceText } from "../../../elements";
+import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
 
 export async function getStaticPaths() {
   const elements = await getElements();
-  return elements.map((entry, i) => {
-    // "More Elements": the pieces that come after this one (wrapping round),
-    // up to three, each with its place in the full list for its number.
-    const others = elements
-      .map((e, index) => ({ e, index }))
-      .filter(({ e }) => e.id !== entry.id)
-      .sort((a, b) => ((a.index - i + elements.length) % elements.length) - ((b.index - i + elements.length) % elements.length))
-      .slice(0, 3);
-    return {
-      params: { slug: entry.id },
-      props: { entry, others },
-    };
-  });
+  return langPaths().flatMap(({ params }) =>
+    elements.map((entry, i) => {
+      // "More Elements": the pieces that come after this one (wrapping round),
+      // up to three, each with its place in the full list for its number.
+      const others = elements
+        .map((e, index) => ({ e, index }))
+        .filter(({ e }) => e.id !== entry.id)
+        .sort((a, b) => ((a.index - i + elements.length) % elements.length) - ((b.index - i + elements.length) % elements.length))
+        .slice(0, 3);
+      return {
+        params: { ...params, slug: entry.id },
+        props: { entry, others },
+      };
+    })
+  );
 }
 
 const { entry, others } = Astro.props;
+const lang = langOf(Astro.url);
+const t = copy(lang);
+const href = (path: string) => localePath(lang, path);
 const d = entry.data;
+const p = pieceText(entry, t);
 const { Content } = await render(entry);
-const ask = `/contact/?interest=element&piece=${encodeURIComponent(d.name)}`;
+const ask = href(`/contact/?interest=element&piece=${encodeURIComponent(d.name)}`);
+const [sizeLabel, materialsLabel, lightLabel, noteLabel] = ["PDP-01", "PDP-02", "PDP-03", "PDP-04"].map((id) => t(id));
 // Search: page title, and structured data (schema.org) that Google and AI
 // assistants read to understand what the piece is. No price: it's on request.
-const pageTitle = `${d.name} - ${d.seoTitle ?? `Handmade ${d.type.toLowerCase()}`} | Auvellora`;
 const abs = (path: string) => new URL(path, Astro.site).href;
 const pageUrl = abs(Astro.url.pathname);
 const specs = [
-  d.size && ["Size", d.size],
-  d.light && ["Light", d.light],
-  d.note && ["Note", d.note],
+  p.size && [sizeLabel, p.size],
+  p.light && [lightLabel, p.light],
+  p.note && [noteLabel, p.note],
 ].filter(Boolean) as [string, string][];
 const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Product",
     name: d.name,
-    description: d.lead,
+    description: p.lead,
     url: pageUrl,
-    image: [d.image, ...(d.morePhotos ?? []).map((p) => p.src)].map(abs),
-    category: d.type,
-    material: d.materials.join(", "),
+    image: [d.image, ...p.photos.map((ph) => ph.src)].map(abs),
+    category: p.type,
+    material: p.materials.join(", "),
     brand: { "@type": "Brand", name: "Auvellora" },
     manufacturer: { "@type": "Organization", name: "Auvellora", url: abs("/") },
-    countryOfOrigin: { "@type": "Country", name: "Latvia" },
+    countryOfOrigin: { "@type": "Country", name: t("LEGAL-06") },
     additionalProperty: specs.map(([name, value]) => ({ "@type": "PropertyValue", name, value })),
   },
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: abs("/") },
-      { "@type": "ListItem", position: 2, name: "Elements", item: abs("/elements/") },
+      { "@type": "ListItem", position: 1, name: t("SITE-04"), item: abs(href("/")) },
+      { "@type": "ListItem", position: 2, name: t("NAV-02"), item: abs(href("/elements/")) },
       { "@type": "ListItem", position: 3, name: d.name, item: pageUrl },
     ],
   },
 ];
 ---
 
-<Base title={pageTitle} description={d.lead} image={d.image} jsonLd={jsonLd}>
+<Base title={p.title} description={p.lead} image={d.image} jsonLd={jsonLd}>
   <article class="pdp section section-bone">
     <div class="wrap pdp-grid">
       <div class="pdp-media">
         <div class="pdp-figure">
-          <img src={d.image} alt={d.alt} width="1000" height="1250" fetchpriority="high" />
+          <img src={d.image} alt={p.alt} width="1000" height="1250" fetchpriority="high" />
         </div>
         {
-          d.morePhotos?.map((p) => (
+          p.photos.map((ph) => (
             <div class="pdp-figure pdp-figure--room">
-              <img src={p.src} alt={p.alt} width="1000" height="1250" loading="lazy" />
+              <img src={ph.src} alt={ph.alt} width="1000" height="1250" loading="lazy" />
             </div>
           ))
         }
       </div>
 
       <div class="pdp-meta">
-        <p class="eyebrow">{d.type}</p>
+        <p class="eyebrow">{p.type}</p>
         <h1>{d.name}</h1>
-        <p class="pdp-tagline">{d.tagline}</p>
+        <p class="pdp-tagline">{p.tagline}</p>
 
         <div class="pdp-body">
-          <p class="pdp-lead">{d.lead}</p>
-          <Content />
+          <p class="pdp-lead">{p.lead}</p>
+          {p.text ? <p>{p.text}</p> : <Content />}
         </div>
 
         <dl class="spec">
-          {d.size && (
+          {p.size && (
             <div>
-              <dt>Size</dt>
-              <dd>{d.size}</dd>
+              <dt>{sizeLabel}</dt>
+              <dd>{p.size}</dd>
             </div>
           )}
           <div>
-            <dt>Materials</dt>
-            <dd>{d.materials.join(" · ")}</dd>
+            <dt>{materialsLabel}</dt>
+            <dd>{p.materials.join(" · ")}</dd>
           </div>
-          {d.light && (
+          {p.light && (
             <div>
-              <dt>Light</dt>
-              <dd>{d.light}</dd>
+              <dt>{lightLabel}</dt>
+              <dd>{p.light}</dd>
             </div>
           )}
-          {d.finishes && (
+          {p.note && (
             <div>
-              <dt>Finish</dt>
-              <dd>{d.finishes.join(" · ")}</dd>
-            </div>
-          )}
-          {d.note && (
-            <div>
-              <dt>Note</dt>
-              <dd>{d.note}</dd>
+              <dt>{noteLabel}</dt>
+              <dd>{p.note}</dd>
             </div>
           )}
         </dl>
 
-        <p class="price">Price on request</p>
-        <p class="unique">{d.closing ?? "Every piece is one of a kind. We choose the branch together."}</p>
-        <a class="btn btn--solid" href={ask}>Ask about this piece</a>
+        <p class="price">{t("PDP-05")}</p>
+        <p class="unique">{p.closing}</p>
+        <a class="btn btn--solid" href={ask}>{t("PDP-07")}</a>
       </div>
     </div>
 
@@ -129,26 +130,16 @@ const jsonLd = [
       others.length > 0 && (
         <section class="more wrap" aria-labelledby="more-title">
           <header class="more-head">
-            <h2 id="more-title">More Elements</h2>
-            <a class="link-arrow" href="/elements/">
-              See all Elements
+            <h2 id="more-title">{t("PDP-08")}</h2>
+            <a class="link-arrow" href={href("/elements/")}>
+              {t("PDP-09")}
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
           </header>
           <div class="more-grid" style={`--cols: ${others.length}`}>
-            {others.map(({ e, index }) => (
-              <ElementCard
-                slug={e.id}
-                name={e.data.name}
-                type={e.data.type}
-                image={e.data.image}
-                alt={e.data.alt}
-                tagline={e.data.tagline}
-                index={index}
-              />
-            ))}
+            {others.map(({ e, index }) => <ElementCard entry={e} index={index} />)}
           </div>
         </section>
       )

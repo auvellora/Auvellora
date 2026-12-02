@@ -2,6 +2,12 @@
 
 This file holds the complete English text of the Auvellora website with a Swedish translation next to each line. Every line has an ID (for example `HOME-03`) so corrections can be applied exactly.
 
+**Status: review round 1 applied (2026-12-02).** 97 lines were corrected by an AI language review (record: `review-round-1.txt`). This is now the master Swedish copy for the website. Legal points from the review still need approval before publication: see the end of `review-round-1.txt`.
+
+**Round 2 (2026-12-02):** the owner approved legal and content fixes, applied to the English site and here in both languages: HOME-10, ELEM-02, STORY-14, FORM-10, PRIV-06, TERMS-04, TERMS-06, TERMS-08, TERMS-17, TERMS-22, TERMS-26 (English only), TERMS-28, TERMS-29, LEGAL-04, LEGAL-05, and new LEGAL-06. Re-check these lines in a second review if you like.
+
+**Round 3 (2026-12-02):** the Swedish website is built from this file: every page at auvellora.eu/sv/ takes its words from the SV lines, and the English pages from the EN lines, so keep the format (`**ID** - description`, then `- EN:` and `- SV:`). New lines: SITE-04 and INT-28.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -37,7 +43,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 | English | Swedish used | Note |
 |---|---|---|
-| Elements (the collection) | Elements | Kept in English as a collection name |
+| Elements (the collection) | Elements; "Elements-kollektionen" or "föremål ur Elements" where clarity is needed | Kept in English as a collection name |
 | piece (an object we make) | föremål | Plural also föremål; "exemplar" when counting copies |
 | found wood / found branch | upphittat trä / en gren vi hittat, upphittad gren | Wood found in nature, on the shore, etc. |
 | reclaimed wood | återbrukat trä | Reused wood (not "återvunnet" = recycled) |
@@ -45,12 +51,14 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 | handmade / handcrafted | handgjord, handgjort | |
 | commission (a made-to-order piece or project) | beställningsarbete, beställning | |
 | interior(s) | interiör, interiörer | Section name "Interiörer" |
+| your space (where a piece will go) | platsen du vill inreda / platsen | Changed in review round 1 |
+| interior project | inredningsprojekt | Changed in review round 1 |
 | floor lamp | golvlampa | |
 | coat stand | klädhängare | Freestanding model |
 | pendant light | pendellampa | |
 | Price on request | Pris på förfrågan | |
 | Start a conversation (button) | Hör av dig | Natural Swedish call to action |
-| Scandinavian, Japandi and organic modern interiors | skandinavisk, japandi och organisk modern inredning | Style names in lower case |
+| Scandinavian, Japandi and organic modern interiors | skandinaviska interiörer, japandi och modern inredning med organiska former | Changed in review round 1 (replaces the literal "organisk modern inredning") |
 | Privacy Policy | Integritetspolicy | |
 | Terms of Sale | Köpvillkor | |
 | right of withdrawal / withdrawal form | ångerrätt / ångerblankett | |
@@ -82,9 +90,13 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Skip to content
 - SV: Hoppa till innehållet
 
+**SITE-04** - Name of the home page in the breadcrumb trail (search results only)
+- EN: Home
+- SV: Startsida
+
 **NAV-01** - Logo link label (for screen readers)
 - EN: Auvellora home
-- SV: Auvellora startsida
+- SV: Auvelloras startsida
 
 **NAV-02** - Menu item
 - EN: Elements
@@ -152,7 +164,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CARD-02** - Rise: tagline
 - EN: It stands on its own. It glows quietly.
-- SV: Står för sig själv. Lyser i stillhet.
+- SV: Står på egna ben. Lyser stilla.
 
 **CARD-03** - Keeper: type
 - EN: Coat stand
@@ -160,7 +172,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CARD-04** - Keeper: tagline
 - EN: Coats on the branches, a shelf for the rest.
-- SV: Jackorna på grenarna, en hylla för resten.
+- SV: Ytterkläder på grenarna, en hylla för resten.
 
 **CARD-05** - Bond: type
 - EN: Pendant light
@@ -168,7 +180,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CARD-06** - Bond: tagline
 - EN: Different materials. One natural connection.
-- SV: Olika material. En naturlig förbindelse.
+- SV: Olika material. Ett naturligt samspel.
 
 **CARD-07** - Drift: type
 - EN: Pendant light
@@ -176,23 +188,23 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CARD-08** - Drift: tagline
 - EN: Shaped by the sea. Made to bring warmth indoors.
-- SV: Formad av havet. Gjord för att skapa värme inomhus.
+- SV: Formad av havet. Skapad för att ge värme inomhus.
 
 **CARD-09** - Photo description: Rise in a living room (cards and Rise page)
 - EN: Rise, a floor lamp from a single birch branch, glowing in a calm living room beside a stone ledge and a sofa
-- SV: Rise, en golvlampa av en enda björkgren, som lyser i ett lugnt vardagsrum bredvid en stenhylla och en soffa
+- SV: Rise, en golvlampa av en enda björkgren som lyser i ett lugnt vardagsrum bredvid en stenhylla och en soffa
 
 **CARD-10** - Photo description: Keeper in a living room (cards and Keeper page)
 - EN: Keeper by the door of a warm living room with a stone fireplace, a coat on its pegs
-- SV: Keeper vid dörren till ett varmt vardagsrum med öppen spis i sten, med en jacka på tapparna
+- SV: Keeper vid dörren i ett varmt vardagsrum med öppen spis i sten och en jacka på en av krokarna
 
 **CARD-11** - Photo description: Bond over a dining table (cards and Bond page)
 - EN: Bond, a pendant light of natural wood branches bound with rope, hanging from metal chains with a glowing bulb at its centre, over a dining table
-- SV: Bond, en pendellampa av naturliga trägrenar sammanbundna med rep, som hänger i metallkedjor med en lysande glödlampa i mitten, över ett matbord
+- SV: Bond, en pendellampa av grenar sammanbundna med rep, upphängd i metallkedjor över ett matbord med en lysande glödlampa i mitten
 
 **CARD-12** - Photo description: Drift over a dining table (cards and Drift page)
 - EN: Drift, a single piece of sea-washed wood hung from chains with six warm bulbs at different heights, over a dining table
-- SV: Drift, ett stycke havsslipat trä som hänger i kedjor med sex varma glödlampor på olika höjd, över ett matbord
+- SV: Drift, ett stycke havsslipat trä upphängt i kedjor över ett matbord, med sex glödlampor som ger varmt ljus på olika höjd
 
 ---
 
@@ -228,11 +240,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PDP-08** - Heading above the row of other pieces
 - EN: More Elements
-- SV: Fler från Elements
+- SV: Fler föremål ur Elements
 
 **PDP-09** - Link
 - EN: See all Elements
-- SV: Se alla Elements
+- SV: Se hela Elements-kollektionen
 
 ---
 
@@ -244,15 +256,15 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **HOME-02** - Main headline (two lines)
 - EN: From found wood, / one of a kind.
-- SV: Av trä vi hittat, / unikt i sitt slag.
+- SV: Av trä vi hittat. / Aldrig två likadana.
 
 **HOME-03** - Intro
 - EN: We shape branches into objects, and whole spaces, for people who want something no one else can have. From a single lamp to an entire room.
-- SV: Vi formar grenar till föremål och hela miljöer, för den som vill ha något som ingen annan kan få. Från en enda lampa till ett helt rum.
+- SV: Vi formar grenar till föremål och hela miljöer för dig som vill ha något som ingen annan har. Från en enda lampa till ett helt rum.
 
 **HOME-04** - Button
 - EN: See the Elements
-- SV: Se Elements
+- SV: Upptäck Elements
 
 **HOME-05** - Link
 - EN: Explore Interiors
@@ -260,11 +272,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **HOME-06** - Photo description: top photo
 - EN: Rise, a floor lamp from a single birch branch, glowing in a calm living room
-- SV: Rise, en golvlampa av en enda björkgren, som lyser i ett lugnt vardagsrum
+- SV: Rise, en golvlampa av en enda björkgren som lyser i ett lugnt vardagsrum
 
 **HOME-07** - Statement
 - EN: We invent nothing. The form is already there, shaped by wind, weather, and time. We find the right piece of wood, clean it by hand, and give it new life - sometimes as a single lamp, sometimes as an entire room.
-- SV: Vi uppfinner ingenting. Formen finns redan där, skapad av vind, väder och tid. Vi hittar rätt bit trä, rengör den för hand och ger den nytt liv - ibland som en enda lampa, ibland som ett helt rum.
+- SV: Vi uppfinner ingenting. Formen finns redan där, präglad av vind, väder och tid. Vi hittar rätt trästycke, rengör det för hand och ger det nytt liv - ibland som en enda lampa, ibland som ett helt rum.
 
 **HOME-08** - Section label
 - EN: Elements
@@ -275,8 +287,8 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: Handgjort, inte massproducerat.
 
 **HOME-10** - Section intro
-- EN: Finished pieces, each built from a single found branch and impossible to repeat.
-- SV: Färdiga föremål, vart och ett byggt av en enda gren vi hittat och omöjligt att upprepa.
+- EN: Finished pieces, each made from found wood and impossible to repeat.
+- SV: Färdiga föremål, vart och ett skapat av upphittat trä och utan exakt motsvarighet.
 
 **HOME-11** - Section label
 - EN: Interiors
@@ -284,11 +296,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **HOME-12** - Section heading (two lines)
 - EN: One of a kind, / at the scale of a room.
-- SV: Unikt i sitt slag, / i rumsskala.
+- SV: Unikt i sitt slag, / i ett helt rum.
 
 **HOME-13** - Section text
 - EN: The Elements are where it begins. But the same material and the same care can shape something far larger - a reclaimed-wood wall behind a fireplace, a feature that runs the length of a living room, a garden given form. We take commissions at any scale, from a single piece to a whole house.
-- SV: Elements är där det börjar. Men samma material och samma omsorg kan forma något mycket större - en vägg av återbrukat trä bakom en öppen spis, ett blickfång längs hela vardagsrummet, en trädgård som får form. Vi tar oss an beställningar i alla storlekar, från ett enda föremål till ett helt hus.
+- SV: Det börjar med Elements. Men med samma material och omsorg kan vi forma något mycket större - en vägg av återbrukat trä bakom en öppen spis, ett blickfång som sträcker sig genom hela vardagsrummet, en trädgård som får form. Vi tar oss an beställningsarbeten i alla skalor, från ett enda föremål till ett helt hus.
 
 **HOME-14** - Button
 - EN: Explore Interiors
@@ -308,11 +320,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **HOME-18** - Section text, paragraph 1
 - EN: Cracks, moss, worn edges - what's usually called a flaw, we treat as the value. Every branch arrives with its own history, and we bring it forward rather than hide it.
-- SV: Sprickor, mossa, nötta kanter - det som brukar kallas brister ser vi som själva värdet. Varje gren kommer med sin egen historia, och vi lyfter fram den i stället för att dölja den.
+- SV: Sprickor, mossa, nötta kanter - det som brukar ses som brister är för oss själva värdet. Varje gren bär på sin egen historia, och vi lyfter fram den i stället för att dölja den.
 
 **HOME-19** - Section text, paragraph 2
 - EN: We prepare each piece by hand: cleaned, sanded, finished with oil or wax in a natural tone. No paint, no imitation - just wood as it is.
-- SV: Vi förbereder varje föremål för hand: rengjort, slipat och behandlat med olja eller vax i en naturlig ton. Ingen färg, ingen imitation - bara trä som det är.
+- SV: Vi bearbetar varje föremål för hand: rengör, slipar och ytbehandlar med olja eller vax i en naturlig ton. Ingen målarfärg, ingen imitation - bara trä som det är.
 
 **HOME-20** - Photo description: Material section
 - EN: Close-up of Rise: rough birch bark with warm light running through a groove in the wood
@@ -328,7 +340,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **HOME-23** - Section text
 - EN: Tell us about your space - a corner, a wall, or the whole house. Together we find the wood that belongs in it.
-- SV: Berätta om ditt rum - ett hörn, en vägg eller hela huset. Tillsammans hittar vi träet som hör hemma där.
+- SV: Berätta om platsen du vill inreda - ett hörn, en vägg eller hela huset. Tillsammans hittar vi träet som hör hemma där.
 
 **HOME-24** - Button
 - EN: Start a conversation
@@ -343,8 +355,8 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: Elements: handgjorda föremål av upphittat trä | Auvellora
 
 **ELEM-02** - Search description and page intro
-- EN: Objects that begin with a single branch. Prices on request - each one is one of a kind.
-- SV: Föremål som börjar med en enda gren. Pris på förfrågan - varje föremål är unikt.
+- EN: Objects that begin with found wood. Prices on request - each one is one of a kind.
+- SV: Föremål som tar sin början i upphittat trä. Pris på förfrågan - varje föremål är unikt.
 
 **ELEM-03** - Page label
 - EN: Elements
@@ -356,11 +368,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **ELEM-05** - Note below the cards
 - EN: Every Element can be adapted - height, branch, and light chosen together.
-- SV: Varje föremål i Elements kan anpassas - höjd, gren och ljus väljer vi tillsammans.
+- SV: Varje föremål i Elements kan anpassas - vi väljer höjd, gren och belysning tillsammans.
 
 **ELEM-06** - Button
 - EN: Tell us about your space
-- SV: Berätta om ditt rum
+- SV: Berätta om platsen du vill inreda
 
 ---
 
@@ -372,11 +384,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **RISE-02** - Search description and first paragraph
 - EN: A handmade wooden floor lamp crafted from a single natural branch, standing upright on a solid base. Integrated LED lighting follows the natural curves of the wood, highlighting its organic shape and texture.
-- SV: En handgjord golvlampa i trä, skapad av en enda naturlig gren som står upprätt på en stabil fot. Den integrerade LED-belysningen följer träets naturliga kurvor och framhäver dess organiska form och struktur.
+- SV: En handgjord golvlampa i trä, skapad av en enda gren som står upprätt på en stabil fot. Den integrerade LED-belysningen följer träets naturliga former och framhäver dess organiska uttryck och struktur.
 
 **RISE-03** - Second paragraph
 - EN: Handcrafted in Latvia and inspired by Nordic nature, Rise combines sculptural design with warm ambient lighting. Its slender form complements Scandinavian, Japandi and organic modern interiors, whether placed beside an armchair, in a quiet corner or along a living room wall.
-- SV: Rise är handgjord i Lettland och inspirerad av den nordiska naturen, och förenar skulptural design med varmt stämningsljus. Den slanka formen passar i skandinavisk, japandi och organisk modern inredning, bredvid en fåtölj, i ett lugnt hörn eller längs en vägg i vardagsrummet.
+- SV: Rise är handgjord i Lettland med inspiration från den nordiska naturen och förenar skulptural design med varmt stämningsljus. Den slanka formen passar i skandinaviska interiörer, japandi och modern inredning med organiska former, oavsett om lampan står bredvid en fåtölj, i ett lugnt hörn eller längs en vägg i vardagsrummet.
 
 **RISE-04** - Size
 - EN: Length 50 cm · width 30 cm · height 175 cm
@@ -384,7 +396,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **RISE-05** - Materials
 - EN: Found branch · solid wood or stone base · recessed LED
-- SV: Upphittad gren · fot i massivt trä eller sten · infälld LED
+- SV: Upphittad gren · fot av massivt trä eller sten · infälld LED-belysning
 
 **RISE-06** - Light
 - EN: Warm white · 2500-3000 K · dimmable by remote control
@@ -392,7 +404,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **RISE-07** - Photo description: studio shot
 - EN: Rise on its own: a single birch branch on a wooden base, glowing warm against a plain wall
-- SV: Rise för sig själv: en enda björkgren på en träfot, som lyser varmt mot en ljus vägg
+- SV: Rise: en enda björkgren på en träfot som sprider ett varmt ljus mot en enfärgad vägg
 
 **RISE-08** - Photo description: close-up
 - EN: Close-up of Rise: rough birch bark with warm light running through a groove in the wood
@@ -408,11 +420,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **KEEP-02** - Search description and first paragraph
 - EN: A handmade freestanding wooden coat stand crafted from natural branches, rising from a solid log-slice base. Wooden pegs serve as hooks, while a small integrated shelf provides space for everyday essentials.
-- SV: En handgjord, fristående klädhängare i trä, skapad av naturliga grenar som reser sig ur en stabil fot av en stamskiva. Trätappar fungerar som krokar, och en liten inbyggd hylla ger plats åt vardagens småsaker.
+- SV: En handgjord, fristående klädhängare i trä, skapad av grenar som reser sig från en stadig fot av en trädstamsskiva. Trätappar fungerar som krokar och en liten integrerad hylla ger plats åt vardagens småsaker.
 
 **KEEP-03** - Second paragraph
 - EN: Handcrafted in Latvia, Keeper combines practical storage with the sculptural beauty of natural wood. Designed for entryways, hallways and bedrooms, it complements Scandinavian, Japandi and organic modern interiors while preserving the original character of each branch.
-- SV: Keeper är handgjord i Lettland och förenar praktisk förvaring med naturträets skulpturala skönhet. Den är gjord för entréer, hallar och sovrum, passar i skandinavisk, japandi och organisk modern inredning och bevarar varje grens ursprungliga karaktär.
+- SV: Keeper är handgjord i Lettland och förenar praktisk förvaring med träets naturliga, skulpturala skönhet. Den är utformad för entréer, hallar och sovrum och passar i skandinaviska interiörer, japandi och modern inredning med organiska former, samtidigt som varje grens ursprungliga karaktär bevaras.
 
 **KEEP-04** - Size
 - EN: Floor-standing · length 46 cm · width 41 cm · height 229 cm
@@ -420,7 +432,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **KEEP-05** - Materials
 - EN: Found branches · wooden pegs · wooden shelf · live-edge log base
-- SV: Upphittade grenar · trätappar · hylla i trä · fot av stamskiva med naturkant
+- SV: Upphittade grenar · trätappar · hylla i trä · fot av en trädstamsskiva med naturlig kant
 
 **KEEP-06** - Note
 - EN: Indoor use
@@ -428,7 +440,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **KEEP-07** - Photo description: studio shot
 - EN: Keeper on its own: three branches on a log base, with wooden pegs and a small round shelf
-- SV: Keeper för sig själv: tre grenar på en stamskiva, med trätappar och en liten rund hylla
+- SV: Keeper: tre grenar på en trädstamsskiva med trätappar och en liten rund hylla
 
 ---
 
@@ -440,11 +452,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **BOND-02** - Search description and first paragraph
 - EN: A handmade wooden pendant light bringing together natural wood, rope and metal. Its organic form and exposed textures create a sculptural lighting piece inspired by Nordic nature and Scandinavian design.
-- SV: En handgjord pendellampa i trä som förenar naturligt trä, rep och metall. Den organiska formen och de synliga strukturerna gör den till en skulptural belysning, inspirerad av den nordiska naturen och skandinavisk design.
+- SV: En handgjord pendellampa som förenar naturligt trä, rep och metall. Den organiska formen och materialens synliga strukturer ger lampan ett skulpturalt uttryck med inspiration från den nordiska naturen och skandinavisk design.
 
 **BOND-03** - Second paragraph
 - EN: Suspended from adjustable metal chains, Bond is designed to sit above a dining table, kitchen island or open living space. Handcrafted in Latvia, it complements Scandinavian and organic modern interiors, bringing natural texture and ambient light into the room.
-- SV: Bond hänger i justerbara metallkedjor och är gjord för att placeras över ett matbord, en köksö eller i ett öppet vardagsrum. Den är handgjord i Lettland, passar i skandinavisk och organisk modern inredning och tillför rummet naturlig struktur och stämningsljus.
+- SV: Bond hänger i justerbara metallkedjor och är utformad för att hänga över ett matbord eller en köksö, eller i ett öppet vardagsrum. Lampan är handgjord i Lettland och passar i skandinaviska interiörer och modern inredning med organiska former. Den tillför rummet naturlig struktur och stämningsljus.
 
 **BOND-04** - Size
 - EN: Length 170 cm · width 35 cm · height 55 cm
@@ -460,11 +472,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **BOND-07** - Closing line
 - EN: Every piece is one of a kind. No two pieces of wood tell the same story.
-- SV: Varje föremål är unikt. Inga två trästycken berättar samma historia.
+- SV: Varje föremål är unikt. Inga två trästycken bär på samma historia.
 
 **BOND-08** - Photo description: studio shot
 - EN: Bond on its own: natural wood branches bound with rope, hanging from two metal chains, with a large globe bulb at the centre
-- SV: Bond för sig själv: naturliga trägrenar sammanbundna med rep, som hänger i två metallkedjor, med en stor klotformad glödlampa i mitten
+- SV: Bond: grenar sammanbundna med rep och upphängda i två metallkedjor, med en stor klotformad glödlampa i mitten
 
 ---
 
@@ -476,11 +488,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **DRIFT-02** - Search description and first paragraph
 - EN: A handmade driftwood pendant light crafted from sea-washed wood found along the shore. Suspended at different heights, the bulbs create a gentle rhythm beneath the wood's naturally sculpted form.
-- SV: En handgjord pendellampa i drivved, skapad av havsslipat trä som hittats längs stranden. Lamporna hänger på olika höjd och skapar en mjuk rytm under träets naturligt skulpterade form.
+- SV: En handgjord pendellampa av drivved som slipats av havet och hittats längs stranden. Glödlamporna hänger på olika höjd och skapar en mjuk rytm under träets naturligt formade konturer.
 
 **DRIFT-03** - Second paragraph
 - EN: Handcrafted in Latvia, Drift preserves the textures and irregularities shaped by nature. Its warm downward lighting makes it particularly suited to dining tables and kitchen islands in Scandinavian, Japandi and organic modern interiors.
-- SV: Drift är handgjord i Lettland och bevarar de strukturer och oregelbundenheter som naturen har format. Det varma, nedåtriktade ljuset gör den särskilt lämpad över matbord och köksöar i skandinavisk, japandi och organisk modern inredning.
+- SV: Drift är handgjord i Lettland och bevarar träets naturliga strukturer och ojämnheter. Det varma, nedåtriktade ljuset gör lampan särskilt lämplig över matbord och köksöar i skandinaviska interiörer, japandi och modern inredning med organiska former.
 
 **DRIFT-04** - Size
 - EN: Length 130 cm · width 15 cm · height 150 cm
@@ -500,7 +512,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **DRIFT-08** - Photo description: studio shot
 - EN: Drift on its own: a length of sea-washed wood on a triangle of chain, with six bulbs hanging at different heights
-- SV: Drift för sig själv: ett stycke havsslipat trä i en triangel av kedja, med sex glödlampor som hänger på olika höjd
+- SV: Drift: ett stycke havsslipat trä upphängt i kedjor som bildar en triangel, med sex glödlampor på olika höjd
 
 ---
 
@@ -512,7 +524,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-02** - Search description
 - EN: The Elements show what found wood can become at the scale of an object. Interiors is the same idea, without the ceiling - feature pieces, walls, and whole rooms shaped from reclaimed wood.
-- SV: Elements visar vad upphittat trä kan bli i ett föremåls skala. Interiörer är samma idé, utan tak - blickfång, väggar och hela rum formade av återbrukat trä.
+- SV: Elements visar vad upphittat trä kan bli i mindre skala. Med Interiörer tar vi samma idé vidare, utan begränsningar i storlek - blickfång, väggar och hela rum formade av återbrukat trä.
 
 **INT-03** - Page label
 - EN: Interiors
@@ -524,7 +536,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-05** - Page intro
 - EN: The Elements show what found wood can become at the scale of an object. Interiors is the same idea, without the ceiling - feature pieces, walls, and whole rooms shaped from reclaimed wood, made for one specific space and one client.
-- SV: Elements visar vad upphittat trä kan bli i ett föremåls skala. Interiörer är samma idé, utan tak - blickfång, väggar och hela rum formade av återbrukat trä, gjorda för en bestämd plats och en enda kund.
+- SV: Elements visar vad upphittat trä kan bli i mindre skala. Med Interiörer tar vi samma idé vidare, utan begränsningar i storlek - blickfång, väggar och hela rum formade av återbrukat trä, skapade för en specifik plats och en enda kund.
 
 **INT-06** - Photo description
 - EN: A Keeper coat stand in a warm living room with a stone fireplace
@@ -536,11 +548,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-08** - Section text
 - EN: A factory makes a thousand identical things. We make one - and when that one is built for your space, from wood chosen for it, there is nothing else like it anywhere. That's what a commission is: not a product you pick from a shelf, but a piece that could only exist in your home.
-- SV: En fabrik gör tusen likadana saker. Vi gör en - och när den byggs för ditt rum, av trä som valts just för det, finns det inget liknande någon annanstans. Det är vad ett beställningsarbete är: inte en produkt du plockar från en hylla, utan ett föremål som bara kan finnas i ditt hem.
+- SV: En fabrik tillverkar tusen likadana föremål. Vi tillverkar ett - och när det skapas för ditt rum, av trä som valts just för platsen, finns det inget annat som är likadant. Det är tanken bakom ett beställningsarbete: inte en produkt du plockar från en hylla, utan ett föremål som bara skulle kunna finnas i ditt hem.
 
 **INT-09** - Section heading
 - EN: What's possible
-- SV: Vad som är möjligt
+- SV: Möjligheter
 
 **INT-10** - List item
 - EN: A reclaimed-wood feature wall - behind a television, a bed, a fireplace.
@@ -548,7 +560,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-11** - List item
 - EN: A shelving structure that runs the length of a room.
-- SV: En hyllkonstruktion som löper längs ett helt rum.
+- SV: En hyllkonstruktion som sträcker sig längs hela rummets längd.
 
 **INT-12** - List item
 - EN: A room divider, a headboard, a stair, a ceiling detail.
@@ -560,7 +572,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-14** - List item
 - EN: A whole room, or a whole house, considered as one material story.
-- SV: Ett helt rum, eller ett helt hus, sett som en sammanhängande berättelse i material.
+- SV: Ett helt rum eller ett helt hus där materialet berättar en sammanhängande historia.
 
 **INT-15** - Text below the list
 - EN: We don't set a limit on scale. If it can be made from found wood, it's worth a conversation.
@@ -576,7 +588,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-18** - Step 1 text
 - EN: You tell us about the space and what you have in mind. Photos and rough dimensions are enough to begin.
-- SV: Du berättar om rummet och vad du har i tankarna. Foton och ungefärliga mått räcker för att komma igång.
+- SV: Du berättar om platsen och vad du har tänkt dig. Foton och ungefärliga mått räcker för att komma igång.
 
 **INT-19** - Step 2 title
 - EN: Design
@@ -584,7 +596,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-20** - Step 2 text
 - EN: We propose a direction: form, scale, how the wood meets the room, how light plays a part. Nothing is built until it feels right.
-- SV: Vi föreslår en riktning: form, skala, hur träet möter rummet och vilken roll ljuset spelar. Ingenting byggs förrän det känns rätt.
+- SV: Vi föreslår en inriktning: form, proportioner, hur träet samspelar med rummet och vilken roll ljuset spelar. Ingenting byggs förrän det känns rätt.
 
 **INT-21** - Step 3 title
 - EN: Sourcing & making
@@ -592,7 +604,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-22** - Step 3 text
 - EN: We find the wood the piece needs and build it by hand, keeping you in the loop as it takes shape.
-- SV: Vi hittar det trä som föremålet behöver och bygger det för hand, och håller dig uppdaterad medan det tar form.
+- SV: Vi hittar rätt trä för föremålet och tillverkar det för hand. Du får följa arbetet medan det tar form.
 
 **INT-23** - Step 4 title
 - EN: Installation
@@ -600,11 +612,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **INT-24** - Step 4 text
 - EN: We deliver and install, and leave the piece finished, sealed, and ready to live with.
-- SV: Vi levererar och monterar, och lämnar föremålet färdigt, ytbehandlat och klart att leva med.
+- SV: Vi levererar och monterar föremålet, färdigt, ytbehandlat och redo att bli en del av din vardag.
 
 **INT-25** - Closing heading
 - EN: Have a space in mind?
-- SV: Har du ett rum i tankarna?
+- SV: Har du en plats i åtanke?
 
 **INT-26** - Closing text
 - EN: From a single wall to a whole house, it starts with one conversation.
@@ -614,17 +626,21 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Start a conversation
 - SV: Hör av dig
 
+**INT-28** - Label for the row of project photos (for screen readers; shown once photos are added)
+- EN: Project photos
+- SV: Projektbilder
+
 ---
 
 ## 11. Story page
 
 **STORY-01** - Page title
 - EN: Story: handmade in Latvia from found wood | Auvellora
-- SV: Vår historia: handgjort av upphittat trä | Auvellora
+- SV: Handgjort av upphittat trä i Lettland | Auvellora
 
 **STORY-02** - Search description and page intro
 - EN: Auvellora began with a simple thought: a good branch is too beautiful to burn. So instead, we give it new life, as an object, or as part of a room.
-- SV: Auvellora började med en enkel tanke: en fin gren är för vacker för att eldas upp. I stället ger vi den nytt liv, som ett föremål eller som en del av ett rum.
+- SV: Auvellora började med en enkel tanke: en vacker gren är för fin för att eldas upp. I stället ger vi den nytt liv som ett föremål eller som en del av ett rum.
 
 **STORY-03** - Page label
 - EN: Story
@@ -632,23 +648,23 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-04** - Page heading
 - EN: A second life for wood.
-- SV: Ett andra liv för trä.
+- SV: Ett andra liv för träet.
 
 **STORY-05** - Photo description
 - EN: A length of driftwood hung from chains with six warm bulbs, over a dining table
-- SV: Ett stycke drivved som hänger i kedjor med sex varma glödlampor, över ett matbord
+- SV: Ett stycke drivved upphängt i kedjor över ett matbord, med sex glödlampor som sprider varmt ljus
 
 **STORY-06** - Story, paragraph 1
 - EN: Every piece begins with a walk. We're not looking for perfect wood - we're looking for wood with a form of its own: a bend, a fork, a scar left by a season. It's the imperfections that make each one impossible to repeat.
-- SV: Varje föremål börjar med en promenad. Vi letar inte efter perfekt trä - vi letar efter trä med en egen form: en böj, en förgrening, ett ärr efter en årstid. Det är ofullkomligheterna som gör varje föremål omöjligt att upprepa.
+- SV: Varje föremål börjar med en promenad. Vi letar inte efter perfekt trä - vi letar efter trä med en egen form: en böj, en förgrening, ett ärr som en årstid lämnat efter sig. Det är ofullkomligheterna som gör att inget föremål kan återskapas exakt.
 
 **STORY-07** - Story, paragraph 2
 - EN: A factory would make a thousand identical pieces. We make one. Whether it's a reading lamp or a wall that fills a room, there is no second exactly the same, and there never will be.
-- SV: En fabrik skulle göra tusen likadana exemplar. Vi gör ett. Oavsett om det är en läslampa eller en vägg som fyller ett rum finns det inget andra exakt likadant, och det kommer aldrig att finnas.
+- SV: En fabrik skulle tillverka tusen likadana exemplar. Vi tillverkar ett. Oavsett om det är en läslampa eller en vägg som fyller ett rum finns det inget annat som är exakt likadant, och det kommer aldrig att finnas.
 
 **STORY-08** - Story, paragraph 3
 - EN: We work from Latvia, by hand and in small numbers. That means we can tell every client exactly where their wood came from.
-- SV: Vi arbetar i Lettland, för hand och i små serier. Därför kan vi berätta för varje kund exakt var just deras trä kommer ifrån.
+- SV: Vi arbetar i Lettland, för hand och i liten skala. Därför kan vi berätta för varje kund exakt var träet till deras föremål kommer ifrån.
 
 **STORY-09** - Section label
 - EN: How it's made
@@ -656,7 +672,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-10** - Section heading
 - EN: From branch to finished piece, four steps.
-- SV: Från gren till färdigt föremål, i fyra steg.
+- SV: Från gren till färdigt föremål i fyra steg.
 
 **STORY-11** - Step 1 title
 - EN: Find
@@ -664,15 +680,15 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-12** - Step 1 text
 - EN: We look for wood in forests, along riverbanks, on the seashore, sometimes in a woodpile. Only dry, stable wood with character makes the cut.
-- SV: Vi letar efter trä i skogen, längs åstränder, vid havet och ibland i en vedhög. Bara torrt, stabilt trä med karaktär går vidare.
+- SV: Vi letar efter trä i skogen, längs åstränder, vid havet och ibland i en vedhög. Vi väljer bara torrt, stabilt trä med karaktär.
 
 **STORY-13** - Step 2 title
 - EN: Prepare
 - SV: Förbereda
 
 **STORY-14** - Step 2 text
-- EN: We clean off dirt, loose bark, and moss, and check the wood is sound and free of cracks.
-- SV: Vi tar bort smuts, lös bark och mossa, och kontrollerar att träet är friskt och fritt från sprickor.
+- EN: We clean off dirt, loose bark, and moss, and check the wood is sound and free of cracks that would weaken it.
+- SV: Vi tar bort smuts, lös bark och mossa och kontrollerar att träet är friskt och fritt från sprickor som skulle försvaga det.
 
 **STORY-15** - Step 3 title
 - EN: Light & form
@@ -680,7 +696,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-16** - Step 3 text
 - EN: Where a piece calls for light, we hide the wiring inside the wood or along its back. Warm white, never harsh. Where it doesn't, the form leads.
-- SV: När ett föremål ska ge ljus döljer vi ledningarna inuti träet eller längs baksidan. Varmvitt, aldrig skarpt. När det inte ska det får formen leda.
+- SV: När ett föremål ska ha belysning döljer vi ledningarna inuti träet eller längs baksidan. Varmvitt ljus, aldrig skarpt. I föremål utan belysning får formen stå i centrum.
 
 **STORY-17** - Step 4 title
 - EN: Finish
@@ -688,7 +704,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-18** - Step 4 text
 - EN: We sand the surface and seal it with oil or wax in a natural tone. No paint, no imitation.
-- SV: Vi slipar ytan och behandlar den med olja eller vax i en naturlig ton. Ingen färg, ingen imitation.
+- SV: Vi slipar ytan och behandlar den med olja eller vax i en naturlig ton. Ingen målarfärg, ingen imitation.
 
 **STORY-19** - Closing heading
 - EN: Want your own?
@@ -696,7 +712,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **STORY-20** - Closing text
 - EN: Tell us about your space, and we'll find the wood for it.
-- SV: Berätta om ditt rum, så hittar vi träet till det.
+- SV: Berätta om platsen du vill inreda, så hittar vi träet som passar där.
 
 **STORY-21** - Button
 - EN: Start a conversation
@@ -720,7 +736,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CONT-04** - Page heading
 - EN: Tell us about your space.
-- SV: Berätta om ditt rum.
+- SV: Berätta om platsen du vill inreda.
 
 **CONT-05** - Side heading
 - EN: Email
@@ -732,7 +748,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **CONT-07** - Side text
 - EN: Planning something larger? Send a photo of the space and rough dimensions - that's where every project begins.
-- SV: Planerar du något större? Skicka ett foto av rummet och ungefärliga mått - där börjar varje projekt.
+- SV: Planerar du något större? Skicka ett foto av platsen och ungefärliga mått - där börjar varje projekt.
 
 **CONT-08** - Side heading
 - EN: Response
@@ -760,7 +776,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **FORM-05** - Choice
 - EN: An interior project
-- SV: Ett interiörprojekt
+- SV: Ett inredningsprojekt
 
 **FORM-06** - Choice
 - EN: Something else
@@ -779,8 +795,8 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: Skicka förfrågan
 
 **FORM-10** - Line under the form (the last two words link to the policy)
-- EN: We use your details only to answer your enquiry. See our Privacy Policy.
-- SV: Vi använder dina uppgifter enbart för att besvara din förfrågan. Läs vår integritetspolicy.
+- EN: We use your details only to answer your enquiry and, if you ask, to prepare an offer. See our Privacy Policy.
+- SV: Vi använder dina uppgifter enbart för att besvara din förfrågan och, om du ber om det, ta fram en offert. Läs vår integritetspolicy.
 
 **FORM-11** - Message started automatically when coming from a piece's "Ask about this piece" button
 - EN: About {piece}:
@@ -792,7 +808,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **FORM-13** - Status message after pressing Send (email app opens)
 - EN: Your email app should open with the message ready to send. If it doesn't, write to {email}.
-- SV: Ditt e-postprogram bör öppnas med meddelandet klart att skicka. Om det inte gör det, skriv till {email}.
+- SV: Ditt e-postprogram bör öppnas med meddelandet klart att skicka. Om det inte öppnas kan du skriva till {email}.
 
 **FORM-14** - Status message while sending
 - EN: Sending…
@@ -822,13 +838,17 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Business details
 - SV: Företagsuppgifter
 
-**LEGAL-04** - Box row labels
-- EN: Business · Registration no. · Registered address · VAT no. · Email
-- SV: Företag · Registreringsnummer · Registrerad adress · Momsregistreringsnummer · E-post
+**LEGAL-04** - Box row labels (registration no., registered address and VAT no. appear only once a company is registered)
+- EN: Business · Based in · Registration no. · Registered address · VAT no. · Email
+- SV: Företag · Baserad i · Registreringsnummer · Registrerad adress · Momsregistreringsnummer · E-post
 
-**LEGAL-05** - Shown until the company details are filled in
+**LEGAL-05** - (No longer shown on the site: the company-details placeholders were removed)
 - EN: [to be added]
 - SV: [läggs till]
+
+**LEGAL-06** - Country shown in the box under "Based in"
+- EN: Latvia
+- SV: Lettland
 
 ---
 
@@ -855,8 +875,8 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: Vilka vi är
 
 **PRIV-06** - Text
-- EN: The data controller is the business named at the top of this page. You can reach us about anything in this policy at {email}.
-- SV: Personuppgiftsansvarig är det företag som anges överst på den här sidan. Du når oss i alla frågor om den här policyn på {email}.
+- EN: Auvellora is a small studio based in Latvia, and it is responsible for the personal data described in this policy (the data controller). Our full name and address are stated in every written offer, and we'll give them to you on request. You can reach us about anything in this policy at {email}.
+- SV: Auvellora är en liten ateljé i Lettland och är personuppgiftsansvarig för de personuppgifter som beskrivs i den här policyn. Vårt fullständiga namn och vår adress anges i varje skriftlig offert, och du får dem av oss på begäran. Om du har frågor om policyn kan du kontakta oss på {email}.
 
 **PRIV-07** - Heading
 - EN: What we collect and why
@@ -868,7 +888,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-09** - Text
 - EN: We don't use analytics, advertising or tracking tools, and the website sets no cookies. Like every website, it is delivered by a hosting provider whose servers briefly record technical data, such as your IP address, browser type and the time of your visit, to deliver the pages and keep them secure. We use this only for that purpose (our legitimate interest in running a safe website, GDPR Article 6(1)(f)).
-- SV: Vi använder inga analys-, reklam- eller spårningsverktyg, och webbplatsen sätter inga kakor. Som alla webbplatser levereras den av ett webbhotell vars servrar under kort tid registrerar tekniska uppgifter, till exempel din IP-adress, webbläsartyp och tidpunkten för ditt besök, för att kunna visa sidorna och hålla dem säkra. Vi använder uppgifterna endast för det ändamålet (vårt berättigade intresse av att driva en säker webbplats, artikel 6.1 f i dataskyddsförordningen, GDPR).
+- SV: Vi använder inga analys-, annons- eller spårningsverktyg och webbplatsen använder inga kakor. Liksom andra webbplatser använder vi ett webbhotell vars servrar tillfälligt registrerar tekniska uppgifter, till exempel din IP-adress, webbläsartyp och tidpunkten för ditt besök, för att kunna visa sidorna och upprätthålla säkerheten. Vi använder uppgifterna endast för detta ändamål (vårt berättigade intresse av att driva en säker webbplats, artikel 6.1 f i dataskyddsförordningen, GDPR).
 
 **PRIV-10** - Subheading
 - EN: When you contact us
@@ -876,7 +896,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-11** - Text
 - EN: If you write to us by email or through the contact form, we receive your name, email address, what you're interested in, your message, and anything you choose to send, such as photos and dimensions of your space. We use this to answer you and, if you ask, to prepare an offer (steps before a contract, Article 6(1)(b), or our legitimate interest in answering general questions, Article 6(1)(f)).
-- SV: Om du skriver till oss via e-post eller kontaktformuläret får vi ditt namn, din e-postadress, vad du är intresserad av, ditt meddelande och det du väljer att skicka, till exempel foton och mått på ditt rum. Vi använder detta för att svara dig och, om du ber om det, för att ta fram en offert (åtgärder före ett avtal, artikel 6.1 b, eller vårt berättigade intresse av att besvara allmänna frågor, artikel 6.1 f).
+- SV: Om du skriver till oss via e-post eller kontaktformuläret får vi ditt namn, din e-postadress, vad du är intresserad av, ditt meddelande och det du väljer att skicka, till exempel foton och mått på platsen. Vi använder uppgifterna för att svara dig och, om du ber om det, ta fram en offert (åtgärder på din begäran innan ett avtal ingås, artikel 6.1 b, eller vårt berättigade intresse av att besvara allmänna frågor, artikel 6.1 f).
 
 **PRIV-12** - Subheading
 - EN: When you buy or commission a piece
@@ -884,7 +904,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-13** - Text
 - EN: To agree, make, deliver and, where relevant, install your piece, we also need your phone number, delivery or installation address, billing details and the details of your order (Article 6(1)(b)). We keep invoices and accounting records because the law requires it (Article 6(1)(c)).
-- SV: För att komma överens om, tillverka, leverera och i förekommande fall montera ditt föremål behöver vi även ditt telefonnummer, din leverans- eller monteringsadress, faktureringsuppgifter och uppgifter om din beställning (artikel 6.1 b). Vi sparar fakturor och bokföring eftersom lagen kräver det (artikel 6.1 c).
+- SV: För att avtala om, tillverka, leverera och i förekommande fall montera ditt föremål behöver vi även ditt telefonnummer, leverans- eller monteringsadress, faktureringsuppgifter och uppgifter om din beställning (artikel 6.1 b). Vi sparar fakturor och räkenskapsinformation eftersom lagen kräver det (artikel 6.1 c).
 
 **PRIV-14** - Text
 - EN: You don't have to give us your data, but without it we can't answer you or fulfil an order. We don't sell your data, we don't use it for automated decisions about you, and we don't send you marketing without asking first.
@@ -896,11 +916,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-16** - Text
 - EN: We share data only with services that help us run the business, and only as far as they need it:
-- SV: Vi delar uppgifter endast med tjänster som hjälper oss att driva verksamheten, och bara i den utsträckning de behöver dem:
+- SV: Vi delar endast uppgifter med tjänsteleverantörer som hjälper oss att driva verksamheten och bara i den utsträckning de behöver uppgifterna:
 
 **PRIV-17** - List item
 - EN: our email provider (Google), which hosts our mailbox;
-- SV: vår e-postleverantör (Google), som tillhandahåller vår e-postlåda;
+- SV: vår e-postleverantör (Google), som tillhandahåller vår e-posttjänst;
 
 **PRIV-18** - List item
 - EN: our website hosting provider;
@@ -908,7 +928,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-19** - List item
 - EN: a form-delivery service, if we use one to deliver contact-form messages to our mailbox;
-- SV: en tjänst för formulärleverans, om vi använder en sådan för att leverera meddelanden från kontaktformuläret till vår e-post;
+- SV: en tjänsteleverantör för kontaktformuläret, om vi använder en sådan för att vidarebefordra meddelanden till vår e-post;
 
 **PRIV-20** - List item
 - EN: couriers or transport companies delivering your piece;
@@ -920,7 +940,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-22** - Text
 - EN: Some of these providers are based outside the European Economic Area (EEA), for example in the United States. When data leaves the EEA, it is protected by the EU-US Data Privacy Framework or by the European Commission's standard contractual clauses.
-- SV: Vissa av dessa leverantörer finns utanför Europeiska ekonomiska samarbetsområdet (EES), till exempel i USA. När uppgifter överförs utanför EES skyddas de av EU-US Data Privacy Framework eller av Europeiska kommissionens standardavtalsklausuler.
+- SV: Vissa av dessa leverantörer finns utanför Europeiska ekonomiska samarbetsområdet (EES), till exempel i USA. När personuppgifter överförs till länder utanför EES skyddas de genom EU-US Data Privacy Framework eller Europeiska kommissionens standardavtalsklausuler.
 
 **PRIV-23** - Heading
 - EN: How long we keep it
@@ -936,7 +956,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-26** - List item
 - EN: Invoices and accounting records: as long as Latvian accounting law requires.
-- SV: Fakturor och bokföring: så länge lettisk bokföringslag kräver.
+- SV: Fakturor och räkenskapsinformation: så länge den lettiska bokföringslagstiftningen kräver det.
 
 **PRIV-27** - List item
 - EN: Technical records kept by the hosting provider: a short time, usually days or weeks.
@@ -964,15 +984,15 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-33** - List item
 - EN: restrict or object to how we use it;
-- SV: begränsa hur vi använder dem eller invända mot det;
+- SV: begränsa behandlingen av dem eller invända mot behandlingen;
 
 **PRIV-34** - List item
 - EN: send it to you or to another company in a common format.
-- SV: skicka dem till dig eller till ett annat företag i ett vanligt format.
+- SV: överföra dem till dig eller ett annat företag i ett allmänt använt format.
 
 **PRIV-35** - Text ⚑ local addition: the Swedish authority (IMY) is named for Swedish readers
 - EN: Write to {email} and we'll answer within one month. If you think we've handled your data wrongly, you can complain to the Data State Inspectorate of Latvia (Datu valsts inspekcija, www.dvi.gov.lv) or to the data protection authority where you live.
-- SV: Skriv till {email} så svarar vi inom en månad. Om du anser att vi har hanterat dina uppgifter felaktigt kan du klaga hos Lettlands dataskyddsmyndighet (Datu valsts inspekcija, www.dvi.gov.lv) eller hos dataskyddsmyndigheten där du bor (i Sverige Integritetsskyddsmyndigheten, IMY, www.imy.se).
+- SV: Skriv till {email} så svarar vi inom en månad. Om du anser att vi har behandlat dina personuppgifter felaktigt kan du lämna in ett klagomål till Lettlands dataskyddsmyndighet (Datu valsts inspekcija, www.dvi.gov.lv) eller till dataskyddsmyndigheten där du bor (i Sverige Integritetsskyddsmyndigheten, IMY, www.imy.se).
 
 **PRIV-36** - Heading
 - EN: Cookies
@@ -980,7 +1000,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **PRIV-37** - Text
 - EN: The website sets no cookies and stores nothing on your device. Its fonts are served from our own website, so your browser doesn't contact other companies when you visit. If we ever add tools that use cookies, we'll update this policy and ask for your consent first where the law requires it.
-- SV: Webbplatsen sätter inga kakor och sparar ingenting på din enhet. Typsnitten hämtas från vår egen webbplats, så din webbläsare kontaktar inga andra företag när du besöker oss. Om vi någon gång lägger till verktyg som använder kakor uppdaterar vi den här policyn och ber först om ditt samtycke när lagen kräver det.
+- SV: Webbplatsen använder inga kakor och lagrar ingenting på din enhet. Typsnitten hämtas från vår egen webbplats, så din webbläsare kontaktar inga andra företag när du besöker oss. Om vi någon gång lägger till verktyg som använder kakor uppdaterar vi policyn och inhämtar ditt samtycke i förväg när lagen kräver det.
 
 **PRIV-38** - Heading
 - EN: Changes to this policy
@@ -1007,24 +1027,24 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: Köpvillkor
 
 **TERMS-04** - Intro
-- EN: These terms apply when you buy an Element, or commission a piece or an interior, directly from Auvellora, for example by email or phone after contacting us through this website. If you buy one of our pieces through Etsy, Etsy's terms and our Etsy shop policies apply to that order instead.
-- SV: Dessa villkor gäller när du köper ett föremål från Elements, eller beställer ett föremål eller en interiör, direkt från Auvellora, till exempel via e-post eller telefon efter att ha kontaktat oss via webbplatsen. Om du köper något av våra föremål via Etsy gäller i stället Etsys villkor och vår Etsy-butiks policyer för den beställningen.
+- EN: These terms apply when you buy an Element, or commission a piece or an interior, directly from Auvellora, for example by email or phone after contacting us through this website. If you buy one of our pieces through Etsy, Etsy's terms and our Etsy shop policies apply to that order instead. This doesn't affect the rights you have under mandatory consumer law.
+- SV: Dessa villkor gäller när du köper ett föremål ur Elements-kollektionen eller beställer ett föremål eller en interiör direkt från Auvellora, till exempel via e-post eller telefon efter att ha kontaktat oss via webbplatsen. Om du köper något av våra föremål via Etsy gäller i stället Etsys villkor och villkoren för vår Etsy-butik för den beställningen. Det påverkar inte de rättigheter du har enligt tvingande konsumentlagstiftning.
 
 **TERMS-05** - Heading
 - EN: 1. Who we are
 - SV: 1. Vilka vi är
 
 **TERMS-06** - Text
-- EN: The seller is the business named at the top of this page. You can contact us at {email}.
-- SV: Säljare är det företag som anges överst på den här sidan. Du kan kontakta oss på {email}.
+- EN: The seller is Auvellora, a small studio based in Latvia. Our full name and address are stated in every written offer and invoice. You can contact us at {email}.
+- SV: Säljare är Auvellora, en liten ateljé i Lettland. Vårt fullständiga namn och vår adress anges i varje skriftlig offert och på varje faktura. Du kan kontakta oss på {email}.
 
 **TERMS-07** - Heading
 - EN: 2. Every piece is one of a kind
 - SV: 2. Varje föremål är unikt
 
 **TERMS-08** - Text
-- EN: Every piece is made by hand from found and reclaimed wood. Cracks, knots, bark marks, changes in colour and small movements in the wood are natural features of the material, not defects. The photos on this website show examples: the piece you receive will be similar, but never identical.
-- SV: Varje föremål tillverkas för hand av upphittat och återbrukat trä. Sprickor, kvistar, barkmärken, färgskiftningar och små rörelser i träet är materialets naturliga egenskaper, inte fel. Bilderna på webbplatsen visar exempel: det föremål du får blir likt, men aldrig identiskt.
+- EN: Every piece is made by hand from found and reclaimed wood. Cracks, knots, bark marks, changes in colour and small movements in the wood are natural features of the material and are not in themselves defects. The photos on this website show examples: the piece you receive will be similar, but never identical.
+- SV: Varje föremål tillverkas för hand av upphittat och återbrukat trä. Sprickor, kvistar, spår av bark, färgskiftningar och små rörelser i träet är materialets naturliga egenskaper och inte i sig fel. Bilderna på webbplatsen visar exempel: föremålet du får kommer att vara liknande, men aldrig identiskt.
 
 **TERMS-09** - Heading
 - EN: 3. How an order is made
@@ -1036,7 +1056,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-11** - Numbered step 2
 - EN: We send you a written offer by email: the piece or the work, the price, delivery or installation, the estimated timing and the payment terms.
-- SV: Vi skickar en skriftlig offert via e-post: föremålet eller arbetet, priset, leverans eller montering, beräknad tidsplan och betalningsvillkor.
+- SV: Vi skickar en skriftlig offert via e-post med uppgifter om föremålet eller arbetet, priset, leveransen eller monteringen, beräknad tidsplan och betalningsvillkor.
 
 **TERMS-12** - Numbered step 3
 - EN: The contract is made when you accept the offer in writing and we confirm it.
@@ -1052,15 +1072,15 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-15** - Text
 - EN: You pay by bank transfer to the account on our invoice, as set out in the offer. For commissions, and for pieces made or adapted for you, we usually ask for an advance payment before we start. The piece remains ours until it has been paid for in full.
-- SV: Du betalar via banköverföring till kontot på vår faktura, enligt offerten. För beställningsarbeten och för föremål som tillverkas eller anpassas för dig ber vi vanligtvis om en förskottsbetalning innan vi börjar. Föremålet förblir vår egendom tills det är fullt betalt.
+- SV: Du betalar genom banköverföring till det konto som anges på fakturan, enligt offerten. För beställningsarbeten och föremål som tillverkas eller anpassas för dig begär vi vanligtvis förskottsbetalning innan vi börjar. Föremålet förblir vår egendom tills det är fullt betalt.
 
 **TERMS-16** - Heading
 - EN: 5. Delivery and collection
 - SV: 5. Leverans och avhämtning
 
-**TERMS-17** - Text (if you'll deliver to Sweden, the first sentence should probably say so in both languages)
-- EN: We deliver within Latvia, and elsewhere by agreement. The estimated delivery date and the delivery cost are in our offer. You can also collect your piece by arrangement. Please check your piece when it arrives and tell us about any transport damage as soon as possible, ideally within 48 hours. Responsibility for the piece passes to you when it is delivered to you.
-- SV: Vi levererar inom Lettland och till andra länder enligt överenskommelse. Beräknat leveransdatum och leveranskostnad framgår av offerten. Du kan också hämta ditt föremål enligt överenskommelse. Kontrollera föremålet när det kommer fram och meddela oss eventuella transportskador så snart som möjligt, helst inom 48 timmar. Ansvaret för föremålet övergår till dig när det har levererats till dig.
+**TERMS-17** - Text
+- EN: We deliver within Latvia, and to other countries, including Sweden, by agreement. The estimated delivery date and the delivery cost are in our offer. You can also collect your piece by arrangement. Please check your piece when it arrives and tell us about any transport damage as soon as possible, ideally within 48 hours. This helps us sort it out quickly with the carrier and doesn't limit your legal rights. Responsibility for the piece passes to you when you have received it.
+- SV: Vi levererar inom Lettland och till andra länder, även Sverige, enligt överenskommelse. Beräknat leveransdatum och leveranskostnad framgår av offerten. Du kan också hämta ditt föremål enligt överenskommelse. Kontrollera föremålet när det kommer fram och meddela oss om eventuella transportskador så snart som möjligt, helst inom 48 timmar. Det hjälper oss att snabbt lösa saken med transportföretaget och begränsar inte dina rättigheter enligt lag. Risken för föremålet övergår till dig när du har tagit emot det.
 
 **TERMS-18** - Heading
 - EN: 6. Your right to change your mind (consumers)
@@ -1072,15 +1092,15 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-20** - List item
 - EN: To withdraw, tell us clearly before the 14 days are over, by email to {email}. You can use the withdrawal form at the end of this page, but you don't have to.
-- SV: För att utnyttja ångerrätten meddelar du oss tydligt innan de 14 dagarna har gått, via e-post till {email}. Du kan använda ångerblanketten längst ned på sidan, men du måste inte.
+- SV: För att utöva ångerrätten ska du lämna ett tydligt meddelande till oss via e-post till {email} innan ångerfristen på 14 dagar löper ut. Du kan använda ångerblanketten längst ned på sidan, men det är inget krav.
 
 **TERMS-21** - List item
 - EN: Send or bring the piece back within 14 days of telling us. Our pieces are large and usually need a courier: you pay the direct cost of returning it, and we tell you the estimated cost in our offer.
-- SV: Skicka eller lämna tillbaka föremålet inom 14 dagar från att du meddelat oss. Våra föremål är stora och kräver oftast bud: du betalar den direkta kostnaden för returen, och vi anger den beräknade kostnaden i offerten.
+- SV: Skicka eller lämna tillbaka föremålet inom 14 dagar från det att du meddelat oss att du ångrar köpet. Våra föremål är stora och behöver oftast transporteras av ett transportföretag. Du betalar den direkta returkostnaden, och vi anger den beräknade kostnaden i offerten.
 
 **TERMS-22** - List item
-- EN: We refund everything you paid, including the standard delivery cost, within 14 days of receiving your withdrawal, using the same payment method. We may wait until we have the piece back.
-- SV: Vi återbetalar allt du har betalat, inklusive standardleveranskostnaden, inom 14 dagar från att vi tagit emot ditt meddelande, med samma betalningssätt. Vi får vänta med återbetalningen tills vi har fått tillbaka föremålet.
+- EN: We refund everything you paid, including the standard delivery cost, within 14 days of receiving your withdrawal, using the same payment method. We may wait until we have the piece back, or until you have shown us that you have sent it back, whichever comes first.
+- SV: Vi återbetalar allt du har betalat, inklusive kostnaden för standardleverans, inom 14 dagar från det att vi tagit emot ditt meddelande om att du utövar ångerrätten. Vi använder samma betalningssätt. Vi får vänta med återbetalningen tills vi har fått tillbaka föremålet eller tills du har visat att du har skickat tillbaka det, beroende på vad som inträffar först.
 
 **TERMS-23** - List item
 - EN: Please handle the piece only as you would in a shop. If its value goes down because it was handled more than needed to check it, we may deduct that from the refund.
@@ -1092,23 +1112,23 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-25** - List item
 - EN: Pieces made to your specifications or clearly personalised for you, such as commissions and Elements adapted for you (height, branch, light).
-- SV: Föremål som tillverkats enligt dina anvisningar eller tydligt anpassats för dig, till exempel beställningsarbeten och föremål från Elements som anpassats för dig (höjd, gren, ljus).
+- SV: Föremål som har tillverkats enligt dina anvisningar eller fått en tydlig personlig prägel, till exempel beställningsarbeten och föremål ur Elements som anpassats för dig (höjd, gren, belysning).
 
 **TERMS-26** - List item
-- EN: Installation and other services that we have fully carried out with your prior agreement, after you confirmed that you understand you lose the right to withdraw once the work is done.
-- SV: Montering och andra tjänster som vi har fullgjort helt med ditt förhandsgodkännande, efter att du har bekräftat att du förstår att ångerrätten upphör när arbetet är utfört.
+- EN: Installation and other services that we have fully carried out with your express prior consent, after you confirmed that you understand you lose the right to withdraw once the service has been fully performed.
+- SV: Montering och andra tjänster som har fullgjorts med ditt uttryckliga förhandssamtycke, efter att du har bekräftat att du förstår att ångerrätten upphör när tjänsten har fullgjorts.
 
 **TERMS-27** - Heading
 - EN: 7. If something is wrong
 - SV: 7. Om något är fel
 
-**TERMS-28** - Text (see question 6: Swedish consumers may have 3 years)
-- EN: Your piece must match what we agreed. If it doesn't, for example an electrical part fails, or the piece is damaged in a way that isn't a natural feature of the wood, please tell us. As a consumer, you have the legal right to make a claim within 2 years of delivery, and we will repair or replace the piece, lower the price or refund you, as the law provides.
-- SV: Ditt föremål ska motsvara det vi har kommit överens om. Om det inte gör det, till exempel om en elektrisk del slutar fungera eller om föremålet är skadat på ett sätt som inte är en naturlig egenskap hos träet, ber vi dig att kontakta oss. Som konsument har du enligt lag rätt att reklamera inom 2 år från leveransen, och vi reparerar eller byter föremålet, sänker priset eller betalar tillbaka, i enlighet med lagen.
+**TERMS-28** - Text
+- EN: Your piece must match what we agreed. If it doesn't, for example an electrical part fails, or the piece is damaged in a way that isn't a natural feature of the wood, please tell us. As a consumer, you can claim for faults that existed when you received the piece within 2 years of receiving it, or longer where the law of the country you live in gives you more time (in Sweden, 3 years). We will then repair or replace the piece, lower the price or refund you, as the law provides.
+- SV: Ditt föremål ska motsvara det vi har kommit överens om. Om det inte gör det, till exempel om en elektrisk komponent slutar fungera eller om föremålet har en skada som inte är en naturlig egenskap hos träet, ber vi dig att kontakta oss. Som konsument har du rätt att reklamera fel som fanns när du tog emot föremålet inom 2 år från mottagandet, eller längre om lagen i det land där du bor ger dig mer tid (i Sverige 3 år). Vi avhjälper då felet, erbjuder omleverans, ger prisavdrag eller återbetalar beloppet i enlighet med lagen.
 
 **TERMS-29** - Text
-- EN: This doesn't cover the natural features of wood described in section 2, normal wear, or damage caused by misuse, by use outdoors or in damp rooms, or by not following our care advice.
-- SV: Detta omfattar inte träets naturliga egenskaper som beskrivs i avsnitt 2, normalt slitage eller skador som orsakats av felaktig användning, användning utomhus eller i fuktiga rum, eller av att våra skötselråd inte har följts.
+- EN: The natural features of wood described in section 2 are not faults in themselves. Normal wear, and damage caused by misuse, by use outdoors or in damp rooms, or by not following our care advice, are not covered.
+- SV: Träets naturliga egenskaper enligt avsnitt 2 är inte i sig fel. Normalt slitage och skador som beror på felaktig användning, användning utomhus eller i fuktiga utrymmen eller på att våra skötselråd inte har följts omfattas inte.
 
 **TERMS-30** - Heading
 - EN: 8. Lamps and safety
@@ -1124,7 +1144,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-33** - Text
 - EN: For commissions, we agree the design, scale, materials, price and timeline with you in writing before we start. Because every branch is unique, the finished piece may differ slightly from sketches or visualisations. Changes after work has started may change the price and timing; we agree them with you first. If installation is part of the order, please make sure we can reach the space and that it is ready on the agreed day.
-- SV: För beställningsarbeten kommer vi skriftligen överens med dig om design, skala, material, pris och tidsplan innan vi börjar. Eftersom varje gren är unik kan det färdiga föremålet skilja sig något från skisser eller visualiseringar. Ändringar efter att arbetet har påbörjats kan påverka pris och tidsplan; vi kommer överens med dig om dem först. Om montering ingår i beställningen, se till att vi kommer åt utrymmet och att det är klart på den överenskomna dagen.
+- SV: För beställningsarbeten kommer vi skriftligen överens med dig om utformning, omfattning, material, pris och tidsplan innan vi börjar. Eftersom varje gren är unik kan det färdiga föremålet skilja sig något från skisser eller visualiseringar. Ändringar efter att arbetet har påbörjats kan påverka priset och tidsplanen. Vi kommer först överens med dig om ändringarna. Om montering ingår i beställningen behöver du se till att vi har tillträde till platsen och att den är förberedd på avtalad dag.
 
 **TERMS-34** - Heading
 - EN: 10. Questions and complaints
@@ -1132,11 +1152,11 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 **TERMS-35** - Text ⚑ local addition: the Swedish European Consumer Centre (Konsument Europa) is named for Swedish readers
 - EN: Please contact us first: we'll do our best to put things right, and we reply to complaints within 15 days. If we can't resolve it together, consumers in Latvia can turn to the Consumer Rights Protection Centre (Patērētāju tiesību aizsardzības centrs, www.ptac.gov.lv), including its Consumer Disputes Resolution Commission. Consumers in other EU countries can get free help from the European Consumer Centre in their country.
-- SV: Kontakta oss först: vi gör vårt bästa för att rätta till det, och vi besvarar klagomål inom 15 dagar. Om vi inte kan lösa det tillsammans kan konsumenter i Lettland vända sig till Lettlands konsumentskyddscentrum (Patērētāju tiesību aizsardzības centrs, www.ptac.gov.lv), inklusive dess nämnd för konsumenttvister. Konsumenter i andra EU-länder kan få kostnadsfri hjälp av Europeiska konsumentcentret i sitt land (i Sverige Konsument Europa, www.konsumenteuropa.se).
+- SV: Kontakta oss först. Vi gör vårt bästa för att lösa problemet och besvarar klagomål inom 15 dagar. Om vi inte kan lösa problemet tillsammans kan konsumenter i Lettland vända sig till Lettlands konsumentskyddsmyndighet (Patērētāju tiesību aizsardzības centrs, www.ptac.gov.lv), inklusive dess nämnd för konsumenttvister. Konsumenter i andra EU-länder kan få kostnadsfri hjälp av Europeiska konsumentcentret i det land där de bor (i Sverige Konsument Europa, www.konsumenteuropa.se).
 
 **TERMS-36** - Text
 - EN: Latvian law applies to these terms. If you are a consumer living in another EU country, you also keep the protection of the mandatory consumer laws of the country where you live.
-- SV: Lettisk lag gäller för dessa villkor. Om du är konsument och bor i ett annat EU-land behåller du även det skydd som tvingande konsumentlagstiftning i ditt hemland ger dig.
+- SV: Lettisk lag gäller för dessa villkor. Om du är konsument och bor i ett annat EU-land behåller du även det skydd som följer av tvingande konsumentlagstiftning i det land där du bor.
 
 ---
 
@@ -1150,9 +1170,9 @@ The Swedish lines follow the official Swedish wording of the EU model withdrawal
 
 **FORM-WD-02** - Note above the form
 - EN: Fill in and send this form only if you want to withdraw from the contract (see section 6). An email saying the same is just as valid.
-- SV: Fyll i och skicka den här blanketten endast om du vill frånträda avtalet (se avsnitt 6). Ett e-postmeddelande med samma innehåll gäller lika mycket.
+- SV: Fyll i och skicka den här blanketten endast om du vill frånträda avtalet (se avsnitt 6). Ett e-postmeddelande med samma innehåll är lika giltigt.
 
-**FORM-WD-03** - Addressee line
+**FORM-WD-03** - Addressee line (until a company is registered it reads "To: Auvellora, {email}"; the registered name and address appear once filled in)
 - EN: To: {company name}, {address}, {email}
 - SV: Till: {company name}, {address}, {email}
 

@@ -1,9 +1,19 @@
 ---
-import Base from "../layouts/Base.astro";
-import ElementCard from "../components/ElementCard.astro";
-import BranchDivider from "../components/BranchDivider.astro";
-import { getElements } from "../elements";
-import { EMAIL } from "../site";
+import Base from "../../layouts/Base.astro";
+import ElementCard from "../../components/ElementCard.astro";
+import BranchDivider from "../../components/BranchDivider.astro";
+import { getElements } from "../../elements";
+import { EMAIL } from "../../site";
+import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
+
+// Built twice: in English at / and in Swedish at /sv/. The words come from
+// i18n/auvellora-sv-review.md by ID (src/i18n/copy.ts).
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = langOf(Astro.url);
+const t = copy(lang);
+const href = (path: string) => localePath(lang, path);
 
 const featured = (await getElements()).slice(0, 4); // up to four, in a 2 x 2 grid
 
@@ -19,18 +29,21 @@ const jsonLd = [
     url: abs("/"),
     logo: abs("/images/icon.png"),
     email: EMAIL,
-    description: "Objects and interiors from reclaimed wood. Made in Latvia, one at a time.",
+    description: `${t("FOOT-01")} ${t("FOOT-02")}`,
     address: { "@type": "PostalAddress", addressCountry: "LV" },
   },
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: "Auvellora",
-    url: abs("/"),
-    inLanguage: "en",
+    url: abs(href("/")),
+    inLanguage: lang,
     publisher: { "@id": abs("/#organization") },
   },
 ];
+const [title1, title2] = t.lines("HOME-02");
+const [int1, int2] = t.lines("HOME-12");
+const [com1, com2] = t.lines("HOME-22");
 ---
 
 <Base darkHeader={true} jsonLd={jsonLd}>
@@ -38,16 +51,13 @@ const jsonLd = [
   <section class="hero section-dark">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Objects and interiors from reclaimed wood</p>
-        <h1 class="hero-title">From found wood,<br />one of a kind.</h1>
-        <p class="lede">
-          We shape branches into objects, and whole spaces, for people who want
-          something no one else can have. From a single lamp to an entire room.
-        </p>
+        <p class="eyebrow">{t("HOME-01")}</p>
+        <h1 class="hero-title">{title1}<br />{title2}</h1>
+        <p class="lede">{t("HOME-03")}</p>
         <div class="hero-actions">
-          <a class="btn btn--solid" href="/elements/">See the Elements</a>
-          <a class="link-arrow" href="/interiors/">
-            Explore Interiors
+          <a class="btn btn--solid" href={href("/elements/")}>{t("HOME-04")}</a>
+          <a class="link-arrow" href={href("/interiors/")}>
+            {t("HOME-05")}
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"
               ><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"
                 stroke-linecap="round" stroke-linejoin="round"></path></svg
@@ -58,7 +68,7 @@ const jsonLd = [
       <div class="hero-figure">
         <img
           src="/images/rise-room.jpg"
-          alt="Rise, a floor lamp from a single birch branch, glowing in a calm living room"
+          alt={t("HOME-06")}
           width="1000"
           height="1250"
           fetchpriority="high"
@@ -70,11 +80,7 @@ const jsonLd = [
   <!-- THESIS -->
   <section class="section section-bone">
     <div class="wrap intro">
-      <p class="intro-statement">
-        We invent nothing. The form is already there, shaped by wind, weather,
-        and time. We find the right piece of wood, clean it by hand, and give it
-        new life - sometimes as a single lamp, sometimes as an entire room.
-      </p>
+      <p class="intro-statement">{t("HOME-07")}</p>
     </div>
     <BranchDivider tone="ink" />
   </section>
@@ -83,31 +89,16 @@ const jsonLd = [
   <section class="section section-bone collection">
     <div class="wrap">
       <header class="collection-head">
-        <p class="eyebrow">Elements</p>
-        <h2>Made, not manufactured.</h2>
-        <p class="collection-sub">
-          Finished pieces, each built from a single found branch and impossible
-          to repeat.
-        </p>
+        <p class="eyebrow">{t("HOME-08")}</p>
+        <h2>{t("HOME-09")}</h2>
+        <p class="collection-sub">{t("HOME-10")}</p>
       </header>
       <div class="grid-2">
-        {
-          featured.map((e, i) => (
-            <ElementCard
-              slug={e.id}
-              name={e.data.name}
-              type={e.data.type}
-              image={e.data.image}
-              alt={e.data.alt}
-              tagline={e.data.tagline}
-              index={i}
-            />
-          ))
-        }
+        {featured.map((e, i) => <ElementCard entry={e} index={i} />)}
       </div>
       <p class="collection-more">
-        <a class="link-arrow" href="/elements/">
-          See all Elements
+        <a class="link-arrow" href={href("/elements/")}>
+          {t("PDP-09")}
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"
             ><path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6"
               stroke-linecap="round" stroke-linejoin="round"></path></svg
@@ -121,21 +112,15 @@ const jsonLd = [
   <section class="section section-dark">
     <div class="wrap interiors-grid">
       <div class="interiors-copy reveal">
-        <p class="eyebrow">Interiors</p>
-        <h2>One of a kind,<br />at the scale of a room.</h2>
-        <p>
-          The Elements are where it begins. But the same material and the same
-          care can shape something far larger - a reclaimed-wood wall behind a
-          fireplace, a feature that runs the length of a living room, a garden
-          given form. We take commissions at any scale, from a single piece to a
-          whole house.
-        </p>
-        <a class="btn btn--solid" href="/interiors/">Explore Interiors</a>
+        <p class="eyebrow">{t("HOME-11")}</p>
+        <h2>{int1}<br />{int2}</h2>
+        <p>{t("HOME-13")}</p>
+        <a class="btn btn--solid" href={href("/interiors/")}>{t("HOME-14")}</a>
       </div>
       <div class="interiors-figure reveal">
         <img
           src="/images/interiors-keeper.jpg"
-          alt="A Keeper coat stand in a warm living room with a stone fireplace"
+          alt={t("HOME-15")}
           width="1100"
           height="1375"
           loading="lazy"
@@ -150,24 +135,17 @@ const jsonLd = [
       <div class="material-figure reveal">
         <img
           src="/images/rise-detail.jpg"
-          alt="Close-up of Rise: rough birch bark with warm light running through a groove in the wood"
+          alt={t("HOME-20")}
           width="900"
           height="1125"
           loading="lazy"
         />
       </div>
       <div class="material-copy reveal">
-        <p class="eyebrow">Material</p>
-        <h2>Beauty in the imperfect.</h2>
-        <p>
-          Cracks, moss, worn edges - what's usually called a flaw, we treat as
-          the value. Every branch arrives with its own history, and we bring it
-          forward rather than hide it.
-        </p>
-        <p>
-          We prepare each piece by hand: cleaned, sanded, finished with oil or wax
-          in a natural tone. No paint, no imitation - just wood as it is.
-        </p>
+        <p class="eyebrow">{t("HOME-16")}</p>
+        <h2>{t("HOME-17")}</h2>
+        <p>{t("HOME-18")}</p>
+        <p>{t("HOME-19")}</p>
       </div>
     </div>
   </section>
@@ -175,20 +153,20 @@ const jsonLd = [
   <!-- COMMISSION -->
   <section class="section section-bone commission">
     <div class="wrap--narrow commission-inner">
-      <p class="eyebrow">Commissions</p>
-      <h2>Every branch is one of a kind.<br />So is yours.</h2>
-      <p class="lede">
-        Tell us about your space - a corner, a wall, or the whole house.
-        Together we find the wood that belongs in it.
-      </p>
-      <a class="btn" href="/contact/">Start a conversation</a>
+      <p class="eyebrow">{t("HOME-21")}</p>
+      <h2>{com1}<br />{com2}</h2>
+      <p class="lede">{t("HOME-23")}</p>
+      <a class="btn" href={href("/contact/")}>{t("HOME-24")}</a>
     </div>
   </section>
 </Base>
 
 <style>
   /* HERO */
-  .hero { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 7rem); }
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3.5rem, 8vw, 7rem);
+    overflow-x: clip; /* the photo's glow must not make the page scroll sideways on phones */
+  }
   .hero-grid {
     display: grid;
     grid-template-columns: 1.05fr 0.95fr;

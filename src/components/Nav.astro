@@ -1,15 +1,23 @@
 ---
+import { copy, langOf, localePath, pathIn, LANGS } from "../i18n/copy";
+
 interface Props {
   dark?: boolean;
 }
 const { dark = false } = Astro.props;
+const lang = langOf(Astro.url);
+const t = copy(lang);
 const path = Astro.url.pathname;
 const links = [
-  { href: "/elements/", label: "Elements" },
-  { href: "/interiors/", label: "Interiors" },
-  { href: "/story/", label: "Story" },
-  { href: "/contact/", label: "Contact" },
+  { href: localePath(lang, "/elements/"), label: t("NAV-02") },
+  { href: localePath(lang, "/interiors/"), label: t("NAV-03") },
+  { href: localePath(lang, "/story/"), label: t("NAV-04") },
+  { href: localePath(lang, "/contact/"), label: t("NAV-05") },
 ];
+const [mainLabel, mobileLabel] = t.list("NAV-07");
+// Language switch: "EN / SV", each linking to this same page in that language.
+const [langLabel, ...langNames] = t.list("NAV-08");
+const languages = LANGS.map((l, i) => ({ lang: l, code: l.toUpperCase(), name: langNames[i], href: pathIn(l, Astro.url) }));
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
 const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg";
@@ -17,31 +25,51 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
 
 <header class:list={["site-head", { "site-head--dark": dark }]}>
   <div class="wrap head-inner">
-    <a class="brand" href="/" aria-label="Auvellora home">
+    <a class="brand" href={localePath(lang, "/")} aria-label={t("NAV-01")}>
       <img src={wordmark} alt="Auvellora" width="2679" height="910" />
     </a>
 
-    <nav class="nav" aria-label="Main">
-      <ul>
+    <div class="head-end">
+      <nav class="nav" aria-label={mainLabel}>
+        <ul>
+          {
+            links.map((l) => (
+              <li>
+                <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav class="lang" aria-label={langLabel}>
         {
-          links.map((l) => (
-            <li>
-              <a href={l.href} aria-current={isActive(l.href) ? "page" : undefined}>
-                {l.label}
+          languages.map((l, i) => (
+            <>
+              {i > 0 && <span class="lang-sep" aria-hidden="true">/</span>}
+              <a
+                href={l.href}
+                hreflang={l.lang}
+                aria-label={l.name}
+                aria-current={l.lang === lang ? "true" : undefined}
+              >
+                {l.code}
               </a>
-            </li>
+            </>
           ))
         }
-      </ul>
-    </nav>
+      </nav>
 
-    <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">
-      <span class="visually-hidden">Menu</span>
-      <span class="nav-toggle__bars" aria-hidden="true"></span>
-    </button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="visually-hidden">{t("NAV-06")}</span>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+      </button>
+    </div>
   </div>
 
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Main (mobile)" hidden>
+  <nav id="mobile-nav" class="mobile-nav" aria-label={mobileLabel} hidden>
     <ul>
       {
         links.map((l) => (
@@ -114,6 +142,33 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
     transform: scaleX(1);
   }
 
+  .head-end {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.25rem, 2.6vw, 2.25rem);
+  }
+
+  /* LANGUAGE SWITCH: small "EN / SV", the current one solid */
+  .lang {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    font-size: var(--step--1);
+    letter-spacing: 0.09em;
+    padding-left: clamp(1.25rem, 2.6vw, 2.25rem);
+    border-left: 1px solid var(--line-ink);
+  }
+  .site-head--dark .lang { border-left-color: var(--line-bone); }
+  .lang a {
+    color: inherit;
+    opacity: 0.5;
+    padding-block: 0.4em;
+    transition: opacity 0.25s var(--ease);
+  }
+  .lang a:hover { opacity: 0.85; }
+  .lang a[aria-current] { opacity: 1; }
+  .lang-sep { opacity: 0.35; }
+
   .nav-toggle {
     display: none;
     background: transparent;
@@ -153,6 +208,8 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
   @media (max-width: 720px) {
     .nav { display: none; }
     .nav-toggle { display: block; }
+    .head-end { gap: 0.75rem; }
+    .lang { border-left: 0; padding-left: 0; }
   }
 </style>
 

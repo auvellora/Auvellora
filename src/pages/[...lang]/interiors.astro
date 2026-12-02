@@ -1,60 +1,36 @@
 ---
-import Base from "../layouts/Base.astro";
-import BranchDivider from "../components/BranchDivider.astro";
+import Base from "../../layouts/Base.astro";
+import BranchDivider from "../../components/BranchDivider.astro";
+import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
 
-const possible = [
-  "A reclaimed-wood feature wall - behind a television, a bed, a fireplace.",
-  "A shelving structure that runs the length of a room.",
-  "A room divider, a headboard, a stair, a ceiling detail.",
-  "A garden or terrace given the same treatment as an interior.",
-  "A whole room, or a whole house, considered as one material story.",
-];
+export function getStaticPaths() {
+  return langPaths();
+}
+const lang = langOf(Astro.url);
+const t = copy(lang);
 
+const possible = ["INT-10", "INT-11", "INT-12", "INT-13", "INT-14"].map((id) => t(id));
 const steps = [
-  {
-    n: "01",
-    t: "Conversation",
-    d: "You tell us about the space and what you have in mind. Photos and rough dimensions are enough to begin.",
-  },
-  {
-    n: "02",
-    t: "Design",
-    d: "We propose a direction: form, scale, how the wood meets the room, how light plays a part. Nothing is built until it feels right.",
-  },
-  {
-    n: "03",
-    t: "Sourcing & making",
-    d: "We find the wood the piece needs and build it by hand, keeping you in the loop as it takes shape.",
-  },
-  {
-    n: "04",
-    t: "Installation",
-    d: "We deliver and install, and leave the piece finished, sealed, and ready to live with.",
-  },
-];
+  ["INT-17", "INT-18"],
+  ["INT-19", "INT-20"],
+  ["INT-21", "INT-22"],
+  ["INT-23", "INT-24"],
+].map(([title, text], i) => ({ n: `0${i + 1}`, t: t(title), d: t(text) }));
 
 // Photos of finished interior projects, shown under "How a commission works"
 // (two side by side). Empty for now, so nothing shows. To add one, put the
-// photo in public/images/ and list it here, e.g.
+// photo in public/images/ and list it here. The description can be the words
+// themselves or an ID from i18n/auvellora-sv-review.md, e.g.
 //   { src: "/images/project-fireplace-wall.jpg", alt: "A reclaimed-wood wall behind a fireplace" }
 const projectPhotos: { src: string; alt: string }[] = [];
 ---
 
-<Base
-  title="Interiors: reclaimed-wood commissions | Auvellora"
-  image="/images/interiors-keeper.jpg"
-  description="The Elements show what found wood can become at the scale of an object. Interiors is the same idea, without the ceiling - feature pieces, walls, and whole rooms shaped from reclaimed wood."
->
+<Base title={t("INT-01")} image="/images/interiors-keeper.jpg" description={t("INT-02")}>
   <section class="section section-bone page-head page-head--center">
     <div class="wrap--narrow">
-      <p class="eyebrow">Interiors</p>
-      <h1>From a single piece to an entire space.</h1>
-      <p class="lede">
-        The Elements show what found wood can become at the scale of an object.
-        Interiors is the same idea, without the ceiling - feature pieces, walls,
-        and whole rooms shaped from reclaimed wood, made for one specific space
-        and one client.
-      </p>
+      <p class="eyebrow">{t("INT-03")}</p>
+      <h1>{t("INT-04")}</h1>
+      <p class="lede">{t("INT-05")}</p>
     </div>
   </section>
 
@@ -64,20 +40,15 @@ const projectPhotos: { src: string; alt: string }[] = [];
       <div class="idea-figure reveal">
         <img
           src="/images/interiors-keeper.jpg"
-          alt="A Keeper coat stand in a warm living room with a stone fireplace"
+          alt={t("INT-06")}
           width="1100"
           height="1375"
           loading="lazy"
         />
       </div>
       <div class="idea-copy reveal">
-        <p class="eyebrow">The idea</p>
-        <p class="idea-statement">
-          A factory makes a thousand identical things. We make one - and when that
-          one is built for your space, from wood chosen for it, there is nothing
-          else like it anywhere. That's what a commission is: not a product you
-          pick from a shelf, but a piece that could only exist in your home.
-        </p>
+        <p class="eyebrow">{t("INT-07")}</p>
+        <p class="idea-statement">{t("INT-08")}</p>
       </div>
     </div>
   </section>
@@ -86,16 +57,13 @@ const projectPhotos: { src: string; alt: string }[] = [];
   <section class="section section-bone">
     <div class="wrap possible-grid">
       <header>
-        <h2>What's possible</h2>
+        <h2>{t("INT-09")}</h2>
       </header>
       <div>
         <ul class="possible-list">
           {possible.map((item) => <li class="reveal">{item}</li>)}
         </ul>
-        <p class="possible-close">
-          We don't set a limit on scale. If it can be made from found wood, it's
-          worth a conversation.
-        </p>
+        <p class="possible-close">{t("INT-15")}</p>
       </div>
     </div>
   </section>
@@ -104,7 +72,7 @@ const projectPhotos: { src: string; alt: string }[] = [];
   <section class="section section-bone how">
     <div class="wrap">
       <header class="steps-head">
-        <h2>How a commission works</h2>
+        <h2>{t("INT-16")}</h2>
       </header>
       <ol class="steps">
         {
@@ -120,10 +88,10 @@ const projectPhotos: { src: string; alt: string }[] = [];
 
       {
         projectPhotos.length > 0 && (
-          <div class="slots" aria-label="Project photos">
+          <div class="slots" aria-label={t("INT-28")}>
             {projectPhotos.map((p) => (
               <figure class="slot reveal">
-                <img src={p.src} alt={p.alt} loading="lazy" />
+                <img src={p.src} alt={t.text(p.alt)} loading="lazy" />
               </figure>
             ))}
           </div>
@@ -132,9 +100,9 @@ const projectPhotos: { src: string; alt: string }[] = [];
     </div>
     <BranchDivider tone="ink" />
     <div class="wrap--narrow cta-foot">
-      <h2>Have a space in mind?</h2>
-      <p>From a single wall to a whole house, it starts with one conversation.</p>
-      <a class="btn" href="/contact/?interest=interior">Start a conversation</a>
+      <h2>{t("INT-25")}</h2>
+      <p>{t("INT-26")}</p>
+      <a class="btn" href={localePath(lang, "/contact/?interest=interior")}>{t("INT-27")}</a>
     </div>
   </section>
 </Base>
