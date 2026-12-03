@@ -27,10 +27,16 @@ Everything in `dist/` is plain HTML/CSS/JS - no server required.
 
 ## Go live: Cloudflare Pages + auvellora.eu (free)
 
+**Done on 3 December 2026:** the site runs on Cloudflare Pages (project
+`auvellora`, also at auvellora.pages.dev), auvellora.eu uses Cloudflare's
+nameservers (julian / miki.ns.cloudflare.com, set at GoDaddy), and `www`
+redirects to the main address. The steps below are kept for reference.
+
 **1. Hosting.** In the Cloudflare dashboard: Workers & Pages > Create
-application > at the bottom, the link to continue to Pages ("Get started") >
-Import an existing Git repository > GitHub > choose `auvellora/Auvellora` >
-Begin setup, then (project name `auvellora`):
+application > at the bottom, "Continue to Pages" (Cloudflare now calls Pages
+"legacy" and suggests Workers; Pages is still supported and this site is set
+up for it) > Import an existing Git repository > GitHub > choose
+`auvellora/Auvellora` > Begin setup, then (project name `auvellora`):
 
 | Setting | Value |
 |---|---|
