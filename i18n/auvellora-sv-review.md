@@ -8,6 +8,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 3 (2026-12-02):** the Swedish website is built from this file: every page at auvellora.eu/sv/ takes its words from the SV lines, and the English pages from the EN lines, so keep the format (`**ID** - description`, then `- EN:` and `- SV:`). New lines: SITE-04, INT-28 and NOTFOUND-01 to NOTFOUND-05.
 
+**Round 4 (2026-12-03):** the site went live with cookie-free visitor statistics (Cloudflare Web Analytics) and the contact form on Formspree. Changed in both languages: PRIV-09, PRIV-18 and PRIV-19. Re-check these lines in a second review if you like.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -887,8 +889,8 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: När du besöker webbplatsen
 
 **PRIV-09** - Text
-- EN: We don't use analytics, advertising or tracking tools, and the website sets no cookies. Like every website, it is delivered by a hosting provider whose servers briefly record technical data, such as your IP address, browser type and the time of your visit, to deliver the pages and keep them secure. We use this only for that purpose (our legitimate interest in running a safe website, GDPR Article 6(1)(f)).
-- SV: Vi använder inga analys-, annons- eller spårningsverktyg och webbplatsen använder inga kakor. Liksom andra webbplatser använder vi ett webbhotell vars servrar tillfälligt registrerar tekniska uppgifter, till exempel din IP-adress, webbläsartyp och tidpunkten för ditt besök, för att kunna visa sidorna och upprätthålla säkerheten. Vi använder uppgifterna endast för detta ändamål (vårt berättigade intresse av att driva en säker webbplats, artikel 6.1 f i dataskyddsförordningen, GDPR).
+- EN: We don't use advertising or tracking tools, and the website sets no cookies. To see how the website is used, we use Cloudflare Web Analytics, which counts visits (for example which pages are viewed, from which country and on what kind of device) without cookies and without identifying you or following you across other websites. Like every website, it is delivered by a hosting provider (Cloudflare) whose servers briefly record technical data, such as your IP address, browser type and the time of your visit, to deliver the pages and keep them secure. We use this only for these purposes (our legitimate interest in running a safe website and understanding how it is used, GDPR Article 6(1)(f)).
+- SV: Vi använder inga annons- eller spårningsverktyg och webbplatsen använder inga kakor. För att se hur webbplatsen används använder vi Cloudflare Web Analytics, som räknar besök (till exempel vilka sidor som visas, från vilket land och på vilken typ av enhet) utan kakor och utan att identifiera dig eller följa dig på andra webbplatser. Liksom andra webbplatser använder vi ett webbhotell (Cloudflare) vars servrar tillfälligt registrerar tekniska uppgifter, till exempel din IP-adress, webbläsartyp och tidpunkten för ditt besök, för att kunna visa sidorna och upprätthålla säkerheten. Vi använder uppgifterna endast för dessa ändamål (vårt berättigade intresse av att driva en säker webbplats och förstå hur den används, artikel 6.1 f i dataskyddsförordningen, GDPR).
 
 **PRIV-10** - Subheading
 - EN: When you contact us
@@ -923,12 +925,12 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - SV: vår e-postleverantör (Google), som tillhandahåller vår e-posttjänst;
 
 **PRIV-18** - List item
-- EN: our website hosting provider;
-- SV: vårt webbhotell;
+- EN: our website hosting and visitor statistics provider (Cloudflare);
+- SV: vårt webbhotell och vår besöksstatistik (Cloudflare);
 
 **PRIV-19** - List item
-- EN: a form-delivery service, if we use one to deliver contact-form messages to our mailbox;
-- SV: en tjänsteleverantör för kontaktformuläret, om vi använder en sådan för att vidarebefordra meddelanden till vår e-post;
+- EN: our form-delivery service (Formspree), which passes contact-form messages to our mailbox;
+- SV: vår tjänst för kontaktformuläret (Formspree), som vidarebefordrar meddelanden från formuläret till vår e-post;
 
 **PRIV-20** - List item
 - EN: couriers or transport companies delivering your piece;

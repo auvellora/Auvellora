@@ -150,11 +150,15 @@ the message started.
   (no company registered yet) the pages simply say "Auvellora, based in
   Latvia"; filled-in details appear automatically. The seller's full name and
   address must still be given in every written offer and invoice.
-- The site loads nothing from other companies: the fonts are served from
-  `public/fonts/` (`src/styles/fonts.css`), and there are no cookies or
-  analytics, so no cookie banner is needed. If analytics or embedded videos
-  from other services are ever added, update the Privacy Policy and add a
-  consent banner first.
+- The fonts are served from the site itself (`public/fonts/`,
+  `src/styles/fonts.css`) and the site sets no cookies, so no cookie banner is
+  needed. Visitor statistics come from **Cloudflare Web Analytics**, which uses
+  no cookies: Cloudflare adds its small counting script to the pages by itself
+  (turned on in the Pages project > Metrics), and the numbers are in the
+  Cloudflare dashboard (Workers & Pages > auvellora > Metrics). The Privacy
+  Policy names it (PRIV-09, PRIV-18) and `public/_headers` allows it. If tools
+  that use cookies, or embedded videos from other services, are ever added,
+  update the Privacy Policy and add a consent banner first.
 
 ## Search engines and AI assistants (SEO / GEO)
 

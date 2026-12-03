@@ -19,7 +19,7 @@ export const COMPANY = {
 // Date shown at the top of the Privacy Policy and Terms of Sale, written as
 // year-month-day. Each language shows it in its own way ("2 December 2026",
 // "2 december 2026").
-export const POLICIES_UPDATED = "2026-12-02";
+export const POLICIES_UPDATED = "2026-12-03";
 
 // ── CONTACT FORM ──────────────────────────────────────────────
 // A static site can't send email by itself, so enquiries go through
