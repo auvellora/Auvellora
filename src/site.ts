@@ -22,12 +22,8 @@ export const COMPANY = {
 export const POLICIES_UPDATED = "2026-12-02";
 
 // ── CONTACT FORM ──────────────────────────────────────────────
-// A static site can't send email by itself. Until FORM_ENDPOINT is set,
-// "Send enquiry" opens the visitor's own email app with the message already
-// written out to EMAIL, so no enquiry is lost.
-//
-// To receive enquiries straight from the form instead:
-//   Formspree: create a free form at formspree.io and paste its URL here,
-//              e.g. "https://formspree.io/f/abcdwxyz".
-//   Netlify:   if the site is hosted on Netlify, Netlify Forms works too.
-export const FORM_ENDPOINT = "";
+// A static site can't send email by itself, so enquiries go through
+// Formspree (formspree.io, account auvellora@gmail.com), which emails each one
+// to the inbox. If FORM_ENDPOINT is emptied, "Send enquiry" instead opens the
+// visitor's own email app with the message already written out to EMAIL.
+export const FORM_ENDPOINT = "https://formspree.io/f/xeakjegk";

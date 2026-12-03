@@ -146,14 +146,13 @@ const msgs = {
       const topic = msgs.topics[field("interest").value] || field("interest").value;
       const message = field("message").value.trim();
       // A robot filled in the hidden spam trap: pretend all went well, send nothing.
-      const trapped = field("_gotcha").value !== "";
-
-      // No form service yet: open the visitor's email app, message ready to send.
-      if (trapped) {
+      if (field("_gotcha").value !== "") {
         form.reset();
         note.textContent = msgs.thanks;
         return;
       }
+
+      // No form service set: open the visitor's email app, message ready to send.
       if (!form.dataset.endpoint) {
         const subject = fill(msgs.subject, { topic, name });
         const body = `${message}\n\n- ${name}\n${email}`;

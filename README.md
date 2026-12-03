@@ -27,8 +27,10 @@ Everything in `dist/` is plain HTML/CSS/JS - no server required.
 
 ## Go live: Cloudflare Pages + auvellora.eu (free)
 
-**1. Hosting.** In the Cloudflare dashboard: Workers & Pages > Create >
-Pages > Connect to Git > choose `auvellora/Auvellora`, then:
+**1. Hosting.** In the Cloudflare dashboard: Workers & Pages > Create
+application > at the bottom, the link to continue to Pages ("Get started") >
+Import an existing Git repository > GitHub > choose `auvellora/Auvellora` >
+Begin setup, then (project name `auvellora`):
 
 | Setting | Value |
 |---|---|
@@ -43,12 +45,14 @@ updates the live site by itself in a minute or two, and other branches get
 their own preview address. The `*.pages.dev` addresses are kept out of search
 results (`public/_headers`).
 
-**2. Domain.** Cloudflare > Add a domain > `auvellora.eu` (Free plan). If
+**2. Domain.** Cloudflare > Domains > Onboard a domain > `auvellora.eu`
+(Free plan). In the list of DNS records it copied from GoDaddy, delete the
+ones for `auvellora.eu` and `www` (they point to GoDaddy's parking page). If
 GoDaddy has DNSSEC turned on for the domain, turn it off first. Cloudflare
 shows two nameservers: in GoDaddy (My Products > auvellora.eu > DNS >
 Nameservers > Change > "I'll use my own nameservers") replace GoDaddy's with
-those two. It usually takes effect within a few hours, at most a day. The
-domain stays registered at GoDaddy.
+those two. It usually takes effect within a few hours, at most a day; Cloudflare
+emails when the domain is active. The domain stays registered at GoDaddy.
 
 **3. Connect them.** In the Pages project: Custom domains > add
 `auvellora.eu`, then `www.auvellora.eu`. To send `www` visitors to the main
@@ -112,14 +116,14 @@ The six pieces from the first, Latvian version of the site are kept in
 
 The email address is set once in **`src/site.ts`** and used everywhere.
 
-A static site can't send email by itself. Until a form service is set,
-**Send enquiry** opens the visitor's own email app with their message already
-written out to that address, so no enquiry is lost. To receive enquiries
-straight from the form instead, set `FORM_ENDPOINT` in `src/site.ts`:
+A static site can't send email by itself, so the form sends enquiries through
+**Formspree** (formspree.io, free plan, account auvellora@gmail.com). The
+form's address is `FORM_ENDPOINT` in `src/site.ts`; enquiries can also be read
+in the Formspree dashboard. If `FORM_ENDPOINT` is emptied, **Send enquiry**
+opens the visitor's own email app with their message already written out to
+the email address instead, so no enquiry is lost.
 
-- **Formspree** - create a free form at formspree.io and paste its URL.
-
-With Formspree, each enquiry arrives by email with an English subject such as
+Each enquiry arrives by email with an English subject such as
 "Enquiry: An interior project (from Anna)", marked "[SV]" when it came from the
 Swedish site, and a "language" line saying which language to reply in. A
 hidden spam trap (`_gotcha`) drops messages from robots.
