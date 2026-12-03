@@ -9,6 +9,7 @@ export function getStaticPaths() {
 }
 const lang = langOf(Astro.url);
 const t = copy(lang);
+const en = copy("en");
 
 // The line under the form: its mention of the Privacy Policy becomes the link.
 const privacyLine = t("FORM-10");
@@ -28,6 +29,11 @@ const msgs = {
   sending: t("FORM-14"),
   thanks: t("FORM-15"),
   failed: t("FORM-16"),
+  // Subject of the email that reaches Auvellora through the form service:
+  // always in English, marked [SV] when the enquiry came from the Swedish site.
+  inboxSubject: en("FORM-12"),
+  inboxTopics: { element: en("FORM-04"), interior: en("FORM-05"), other: en("FORM-06") },
+  swedish: lang === "sv",
 };
 ---
 
@@ -92,6 +98,16 @@ const msgs = {
           <textarea id="message" name="message" rows="5" required placeholder={t("FORM-08")}></textarea>
         </div>
 
+        <!-- Spam trap: hidden from people, filled in by robots. The form service
+             (Formspree) drops anything with this field filled in, and so does the
+             script below. -->
+        <div class="hp" aria-hidden="true">
+          <label for="hp-field">Leave this empty</label>
+          <input id="hp-field" type="text" name="_gotcha" tabindex="-1" autocomplete="off" />
+        </div>
+        <!-- Tells Auvellora which language to reply in. -->
+        <input type="hidden" name="language" value={lang === "sv" ? "Swedish" : "English"} />
+
         <button class="btn btn--solid" type="submit">{t("FORM-09")}</button>
         <p class="form-note" id="form-note" aria-live="polite">{t("CONT-09")}</p>
         <p class="form-privacy">
@@ -129,8 +145,15 @@ const msgs = {
       const email = field("email").value.trim();
       const topic = msgs.topics[field("interest").value] || field("interest").value;
       const message = field("message").value.trim();
+      // A robot filled in the hidden spam trap: pretend all went well, send nothing.
+      const trapped = field("_gotcha").value !== "";
 
       // No form service yet: open the visitor's email app, message ready to send.
+      if (trapped) {
+        form.reset();
+        note.textContent = msgs.thanks;
+        return;
+      }
       if (!form.dataset.endpoint) {
         const subject = fill(msgs.subject, { topic, name });
         const body = `${message}\n\n- ${name}\n${email}`;
@@ -143,10 +166,13 @@ const msgs = {
       // Form service set (e.g. Formspree): send in the background.
       note.textContent = msgs.sending;
       try {
+        const data = new FormData(form);
+        const inboxTopic = msgs.inboxTopics[field("interest").value] || topic;
+        data.set("_subject", fill(msgs.inboxSubject, { topic: inboxTopic, name }) + (msgs.swedish ? " [SV]" : ""));
         const res = await fetch(form.dataset.endpoint, {
           method: "POST",
           headers: { Accept: "application/json" },
-          body: new FormData(form),
+          body: data,
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
@@ -207,6 +233,7 @@ const msgs = {
     box-shadow: 0 0 0 3px rgba(197, 138, 61, 0.22);
   }
   .form .btn { margin-top: 0.5rem; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .form-note { font-size: var(--step--1); color: var(--taupe); margin-top: 1rem; }
   .form-privacy { font-size: var(--step--1); color: var(--taupe); margin-top: 0.35rem; }
   .form-privacy a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--amber); }

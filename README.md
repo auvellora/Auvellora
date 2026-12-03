@@ -25,16 +25,48 @@ npm run preview    # preview that build locally
 
 Everything in `dist/` is plain HTML/CSS/JS - no server required.
 
-## Deploy (free)
+## Go live: Cloudflare Pages + auvellora.eu (free)
 
-Any of these host the `dist/` folder for €0:
+**1. Hosting.** In the Cloudflare dashboard: Workers & Pages > Create >
+Pages > Connect to Git > choose `auvellora/Auvellora`, then:
 
-- **Cloudflare Pages** - connect the repo, build command `npm run build`, output `dist`.
-- **Netlify** - connect the repo (same settings), or drag the `dist/` folder onto app.netlify.com/drop.
-- **Vercel** - import the repo; it detects Astro automatically.
+| Setting | Value |
+|---|---|
+| Production branch | `main` |
+| Framework preset | Astro |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | (leave empty) |
 
-The domain is **auvellora.eu** (registered at GoDaddy). Point it at the host,
-and keep `site:` in `astro.config.mjs` in step with the live address.
+The Node version comes from `.node-version`. Every save to `main` then
+updates the live site by itself in a minute or two, and other branches get
+their own preview address. The `*.pages.dev` addresses are kept out of search
+results (`public/_headers`).
+
+**2. Domain.** Cloudflare > Add a domain > `auvellora.eu` (Free plan). If
+GoDaddy has DNSSEC turned on for the domain, turn it off first. Cloudflare
+shows two nameservers: in GoDaddy (My Products > auvellora.eu > DNS >
+Nameservers > Change > "I'll use my own nameservers") replace GoDaddy's with
+those two. It usually takes effect within a few hours, at most a day. The
+domain stays registered at GoDaddy.
+
+**3. Connect them.** In the Pages project: Custom domains > add
+`auvellora.eu`, then `www.auvellora.eu`. To send `www` visitors to the main
+address: Rules > Redirect Rules > template "Redirect from WWW to root".
+
+**4. Check.** Open the site on a phone and a computer, in both languages; try
+a missing address (it shows "page not found" in the right language); send a
+test enquiry. Cloudflare's "Email Address Obfuscation" (Scrape Shield) may
+change how the email address is written in the page source; the site works
+either way, and it can be turned off there.
+
+**5. Tell Google.** Google Search Console > add `auvellora.eu` (Domain; the
+check is a DNS record Cloudflare can add for you) > Sitemaps > `sitemap.xml`.
+Then test an Element page in Google's Rich Results Test.
+
+`public/_headers` also sets the browser security rules (Content-Security-Policy
+and others) and long caching for fonts and code. Other hosts (Netlify, Vercel)
+can serve `dist/` too, but they ignore that file.
 
 ## Edit content - no code needed
 
@@ -86,7 +118,11 @@ written out to that address, so no enquiry is lost. To receive enquiries
 straight from the form instead, set `FORM_ENDPOINT` in `src/site.ts`:
 
 - **Formspree** - create a free form at formspree.io and paste its URL.
-- **Netlify Forms** - if the site is hosted on Netlify.
+
+With Formspree, each enquiry arrives by email with an English subject such as
+"Enquiry: An interior project (from Anna)", marked "[SV]" when it came from the
+Swedish site, and a "language" line saying which language to reply in. A
+hidden spam trap (`_gotcha`) drops messages from robots.
 
 "Ask about this piece" opens the contact page with the topic chosen and
 the message started.
@@ -147,6 +183,7 @@ the message started.
 ```
 src/
   site.ts               email address, business details, contact form setting
+  components/NotFound.astro  "page not found" (pages/404.astro, pages/sv/404.astro)
   i18n/copy.ts          reads the words from i18n/auvellora-sv-review.md
   content/elements/     one .md file per Element
   content.config.ts     Element fields
@@ -167,5 +204,7 @@ src/
 i18n/
   auvellora-sv-review.md  ALL the site's words, English + Swedish, by ID
 public/images/          photos, logos, branch marks
+public/_headers         security + caching rules for Cloudflare Pages
+public/favicon.ico, apple-touch-icon.png, icon-*.png, site.webmanifest   site icons
 archive/                the first, Latvian collection
 ```

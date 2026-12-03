@@ -1,0 +1,48 @@
+---
+// "Page not found", in the language of the address that was asked for. Built
+// as /404.html and /sv/404.html: the host shows the nearest one (Cloudflare
+// Pages does this by itself).
+import Base from "../layouts/Base.astro";
+import BranchDivider from "./BranchDivider.astro";
+import { copy, langOf, localePath } from "../i18n/copy";
+
+const lang = langOf(Astro.url);
+const t = copy(lang);
+---
+
+<Base title={t("NOTFOUND-01")} description={t("NOTFOUND-04")} notFound>
+  <section class="section section-bone page-head page-head--center not-found">
+    <div class="wrap--narrow">
+      <p class="eyebrow">{t("NOTFOUND-02")}</p>
+      <h1>{t("NOTFOUND-03")}</h1>
+      <p class="lede">{t("NOTFOUND-04")}</p>
+      <div class="nf-actions">
+        <a class="btn btn--solid" href={localePath(lang, "/")}>{t("NOTFOUND-05")}</a>
+        <a class="link-arrow" href={localePath(lang, "/elements/")}>
+          {t("HOME-04")}
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+    <BranchDivider tone="ink" />
+  </section>
+</Base>
+
+<style>
+  .not-found {
+    min-height: 62vh;
+    display: grid;
+    align-content: center;
+    padding-block: clamp(4rem, 10vw, 8rem) clamp(2rem, 5vw, 3rem);
+  }
+  .nf-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.25rem clamp(1.25rem, 3vw, 2.25rem);
+    margin-top: 2rem;
+  }
+</style>

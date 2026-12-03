@@ -3,8 +3,10 @@ import { copy, langOf, localePath, pathIn, LANGS } from "../i18n/copy";
 
 interface Props {
   dark?: boolean;
+  /** Language switch leads to the home pages (used on "page not found"). */
+  homeSwitch?: boolean;
 }
-const { dark = false } = Astro.props;
+const { dark = false, homeSwitch = false } = Astro.props;
 const lang = langOf(Astro.url);
 const t = copy(lang);
 const path = Astro.url.pathname;
@@ -17,7 +19,7 @@ const links = [
 const [mainLabel, mobileLabel] = t.list("NAV-07");
 // Language switch: "EN / SV", each linking to this same page in that language.
 const [langLabel, ...langNames] = t.list("NAV-08");
-const languages = LANGS.map((l, i) => ({ lang: l, code: l.toUpperCase(), name: langNames[i], href: pathIn(l, Astro.url) }));
+const languages = LANGS.map((l, i) => ({ lang: l, code: l.toUpperCase(), name: langNames[i], href: homeSwitch ? localePath(l, "/") : pathIn(l, Astro.url) }));
 const isActive = (href: string) =>
   href === "/" ? path === "/" : path.startsWith(href);
 const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg";

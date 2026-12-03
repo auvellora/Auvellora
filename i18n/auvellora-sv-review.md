@@ -6,7 +6,7 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 2 (2026-12-02):** the owner approved legal and content fixes, applied to the English site and here in both languages: HOME-10, ELEM-02, STORY-14, FORM-10, PRIV-06, TERMS-04, TERMS-06, TERMS-08, TERMS-17, TERMS-22, TERMS-26 (English only), TERMS-28, TERMS-29, LEGAL-04, LEGAL-05, and new LEGAL-06. Re-check these lines in a second review if you like.
 
-**Round 3 (2026-12-02):** the Swedish website is built from this file: every page at auvellora.eu/sv/ takes its words from the SV lines, and the English pages from the EN lines, so keep the format (`**ID** - description`, then `- EN:` and `- SV:`). New lines: SITE-04 and INT-28.
+**Round 3 (2026-12-02):** the Swedish website is built from this file: every page at auvellora.eu/sv/ takes its words from the SV lines, and the English pages from the EN lines, so keep the format (`**ID** - description`, then `- EN:` and `- SV:`). New lines: SITE-04, INT-28 and NOTFOUND-01 to NOTFOUND-05.
 
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
@@ -1203,3 +1203,27 @@ The Swedish lines follow the official Swedish wording of the EU model withdrawal
 **FORM-WD-10** - Footnote
 - EN: (*) Delete as appropriate.
 - SV: (*) Stryk det som inte gäller.
+
+---
+
+## 17. Page not found (shown when an address doesn't exist)
+
+**NOTFOUND-01** - Page title (browser tab)
+- EN: Page not found | Auvellora
+- SV: Sidan hittades inte | Auvellora
+
+**NOTFOUND-02** - Page label
+- EN: Page not found
+- SV: Sidan hittades inte
+
+**NOTFOUND-03** - Page heading
+- EN: This page doesn't exist.
+- SV: Den här sidan finns inte.
+
+**NOTFOUND-04** - Text
+- EN: The address may be mistyped, or the page may have moved.
+- SV: Adressen kan vara felstavad, eller så har sidan flyttats.
+
+**NOTFOUND-05** - Button (the second link reuses HOME-04, "See the Elements")
+- EN: Back to the home page
+- SV: Till startsidan

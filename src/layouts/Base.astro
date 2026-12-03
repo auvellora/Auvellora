@@ -14,6 +14,9 @@ interface Props {
   image?: string;
   /** Structured data for search engines and AI assistants (schema.org). */
   jsonLd?: object | object[];
+  /** The "page not found" page: kept out of search results, and the language
+   *  switch leads to the home pages. */
+  notFound?: boolean;
 }
 
 // English pages live at the root, Swedish ones under /sv/ (src/i18n/copy.ts).
@@ -26,6 +29,7 @@ const {
   darkHeader = false,
   image = "/images/rise-room.jpg",
   jsonLd,
+  notFound = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -42,9 +46,17 @@ const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
-    <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+    {
+      notFound ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <>
+          <link rel="canonical" href={canonical} />
+          {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+          <link rel="alternate" hreflang="x-default" href={alternates[0].href} />
+        </>
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Auvellora" />
@@ -56,7 +68,11 @@ const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
     {LANGS.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={LOCALE[l]} />)}
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="icon" type="image/png" href="/images/icon.png" />
+    <!-- Icons: browser tabs, phone home screens (made from the logo mark). -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
@@ -66,7 +82,7 @@ const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
   </head>
   <body>
     <a class="skip" href="#main">{t("SITE-03")}</a>
-    <Nav dark={darkHeader} />
+    <Nav dark={darkHeader} homeSwitch={notFound} />
     <main id="main">
       <slot />
     </main>
