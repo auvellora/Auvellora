@@ -61,13 +61,15 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
     gap: clamp(1.5rem, 4vw, 3rem);
     align-items: start;
   }
-  .foot-brand img { height: 31px; width: auto; margin-bottom: 1.1rem; }
-  .foot-brand p { color: var(--bone); opacity: 0.72; font-size: var(--step--1); line-height: 1.6; }
-  .foot-col h2 { margin-bottom: 1rem; }
-  .foot-col ul { list-style: none; padding: 0; display: grid; gap: 0.55rem; }
-  .foot-col a { font-size: var(--step--1); opacity: 0.82; border-bottom: 1px solid transparent; padding-bottom: 1px; }
+  /* Footer words are the same size as the page's normal text (--step-0);
+     only the small capitals above each column stay small, like the menu. */
+  .foot-brand img { height: 36px; width: auto; margin-bottom: 1.1rem; } /* as in the header */
+  .foot-brand p { color: var(--bone); opacity: 0.75; font-size: var(--step-0); line-height: 1.6; }
+  .foot-col h2 { margin-bottom: 1.1rem; }
+  .foot-col ul { list-style: none; padding: 0; display: grid; gap: 0.7rem; }
+  .foot-col li { font-size: var(--step-0); line-height: 1.5; overflow-wrap: anywhere; }
+  .foot-col a { opacity: 0.85; border-bottom: 1px solid transparent; padding-bottom: 1px; }
   .foot-col a:hover { opacity: 1; border-bottom-color: var(--amber); }
-  .foot-col li { font-size: var(--step--1); opacity: 0.82; overflow-wrap: anywhere; }
 
   .foot-base {
     display: flex;
@@ -76,8 +78,8 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
     margin-top: clamp(2.5rem, 6vw, 4rem);
     padding-top: 1.5rem;
     border-top: 1px solid var(--line-bone);
-    font-size: var(--step--1);
-    opacity: 0.6;
+    font-size: var(--step-0);
+    opacity: 0.7;
   }
   .foot-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; }
   .foot-legal a { border-bottom: 1px solid transparent; padding-bottom: 1px; }
