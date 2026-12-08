@@ -576,7 +576,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: A whole room, or a whole house, considered as one material story.
 - SV: Ett helt rum eller ett helt hus där materialet berättar en sammanhängande historia.
 
-**INT-15** - Text below the list
+**INT-15** - Text under the "What's possible" heading
 - EN: We don't set a limit on scale. If it can be made from found wood, it's worth a conversation.
 - SV: Vi sätter ingen gräns för storleken. Om det kan göras av upphittat trä är det värt ett samtal.
 

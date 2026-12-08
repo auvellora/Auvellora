@@ -55,16 +55,14 @@ const projectPhotos: { src: string; alt: string }[] = [];
 
   <!-- WHAT'S POSSIBLE -->
   <section class="section section-bone">
-    <div class="wrap possible-grid">
-      <header>
+    <div class="wrap">
+      <header class="possible-head">
         <h2>{t("INT-09")}</h2>
+        <p class="possible-intro">{t("INT-15")}</p>
       </header>
-      <div>
-        <ul class="possible-list">
-          {possible.map((item) => <li class="reveal">{item}</li>)}
-        </ul>
-        <p class="possible-close">{t("INT-15")}</p>
-      </div>
+      <ul class="possible-list">
+        {possible.map((item) => <li class="reveal">{item}</li>)}
+      </ul>
     </div>
   </section>
 
@@ -132,33 +130,53 @@ const projectPhotos: { src: string; alt: string }[] = [];
     max-width: 30ch;
   }
 
-  /* WHAT'S POSSIBLE */
-  .possible-grid {
+  /* WHAT'S POSSIBLE
+     On a computer: the heading and its intro line side by side on top, then
+     the list in two columns across the full width. With an odd number of
+     items the last one runs across both columns, as the closing line. On a
+     phone everything stacks in one column. */
+  .possible-head,
+  .possible-list {
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: clamp(2rem, 6vw, 5rem);
-    align-items: start;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 5vw, 4rem);
   }
-  .possible-grid h2 { font-size: var(--step-3); }
-  .possible-list { list-style: none; padding: 0; border-top: 1px solid var(--line-ink); }
+  /* The intro's last line sits on the same line as the heading. */
+  .possible-head {
+    align-items: end;
+    align-items: last baseline;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .possible-head h2 { font-size: var(--step-3); }
+  .possible-intro { max-width: 44ch; line-height: 1.6; }
+  .possible-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--line-ink);
+  }
   .possible-list li {
     font-family: var(--serif);
     font-size: var(--step-1);
     line-height: 1.35;
-    padding: 1rem 0 1rem 1.6rem;
-    border-bottom: 1px solid var(--line-ink);
+    padding: 1.1rem 0 1.1rem 1.6rem;
+    border-top: 1px solid var(--line-ink);
     position: relative;
+    text-wrap: pretty; /* no single word left alone on the last line */
   }
+  .possible-list li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  /* The short amber dash, level with the middle of the item's first line
+     (top padding + half a line). 2px tall so it stays amber on screens
+     set to 125% or 150%, where a 1px line can turn grey. */
   .possible-list li::before {
     content: "";
     position: absolute;
     left: 0;
-    top: 1.55em;
+    top: calc(1.1rem + 0.675em - 1px);
     width: 0.7rem;
-    height: 1px;
+    height: 2px;
     background: var(--amber);
   }
-  .possible-close { color: var(--taupe); margin-top: 1.5rem; max-width: 48ch; }
 
   /* HOW + SLOTS */
   .how { padding-top: 0; display: flow-root; }
@@ -177,7 +195,8 @@ const projectPhotos: { src: string; alt: string }[] = [];
   .slot img { width: 100%; height: 100%; object-fit: cover; }
 
   @media (max-width: 860px) {
-    .idea-grid, .possible-grid { grid-template-columns: 1fr; }
+    .idea-grid, .possible-head, .possible-list { grid-template-columns: 1fr; }
+    .possible-intro { margin-top: 1rem; }
     .idea-figure { max-width: 420px; }
     .slots { grid-template-columns: 1fr; }
   }
