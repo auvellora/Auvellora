@@ -2,6 +2,15 @@
 
 export const EMAIL = "auvellora@gmail.com";
 
+// Social media profiles. Linked in the footer (labels FOOT-08 and FOOT-09 in
+// i18n/auvellora-sv-review.md) and named in the home page's structured data
+// ("sameAs"), so search engines know these profiles and this site are the
+// same Auvellora. Put https://auvellora.eu in each profile's website field too.
+export const SOCIAL = {
+  instagram: "https://www.instagram.com/auvellora/",
+  facebook: "https://www.facebook.com/p/Auvellora-61573785141457/",
+};
+
 // ── LEGAL DETAILS ─────────────────────────────────────────────
 // Shown in the footer, the Privacy Policy and the Terms of Sale. EU and
 // Latvian law require a business website to show who runs it. Until a

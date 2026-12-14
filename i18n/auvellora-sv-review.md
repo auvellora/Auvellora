@@ -10,6 +10,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 4 (2026-12-03):** the site went live with cookie-free visitor statistics (Cloudflare Web Analytics) and the contact form on Formspree. Changed in both languages: PRIV-09, PRIV-18 and PRIV-19. Re-check these lines in a second review if you like.
 
+**Round 5 (2026-12-14):** the footer now links to Instagram and Facebook with their logos. New lines: FOOT-08 and FOOT-09 (brand names, the same in both languages).
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -155,6 +157,14 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **FOOT-07** - Footer menu labels (for screen readers)
 - EN: Footer · Legal
 - SV: Sidfot · Juridiskt
+
+**FOOT-08** - Name of the Instagram logo in the footer, read out by screen readers and shown on hover (brand name, keep as it is)
+- EN: Instagram
+- SV: Instagram
+
+**FOOT-09** - Name of the Facebook logo in the footer, read out by screen readers and shown on hover (brand name, keep as it is)
+- EN: Facebook
+- SV: Facebook
 
 ---
 

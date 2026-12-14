@@ -120,7 +120,10 @@ The six pieces from the first, Latvian version of the site are kept in
 
 ## Contact details and the form
 
-The email address is set once in **`src/site.ts`** and used everywhere.
+The email address is set once in **`src/site.ts`** and used everywhere. So are
+the Instagram and Facebook addresses (`SOCIAL`): they're linked in the footer
+and listed in the home page's structured data, which tells Google the profiles
+and the site are the same Auvellora.
 
 A static site can't send email by itself, so the form sends enquiries through
 **Formspree** (formspree.io, free plan, account auvellora@gmail.com). The
@@ -196,7 +199,7 @@ the message started.
 
 ```
 src/
-  site.ts               email address, business details, contact form setting
+  site.ts               email address, social profiles, business details, contact form setting
   components/NotFound.astro  "page not found" (pages/404.astro, pages/sv/404.astro)
   i18n/copy.ts          reads the words from i18n/auvellora-sv-review.md
   content/elements/     one .md file per Element

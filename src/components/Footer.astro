@@ -1,6 +1,6 @@
 ---
 // Contact details live in one place: src/site.ts.
-import { EMAIL } from "../site";
+import { EMAIL, SOCIAL } from "../site";
 import BranchLine from "./BranchLine.astro";
 import { copy, langOf, localePath } from "../i18n/copy";
 
@@ -32,6 +32,26 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
       <h2 class="eyebrow">{t("FOOT-04")}</h2>
       <ul>
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+        <li class="foot-social">
+          <!-- The two logos in the footer's own colour. Screen readers say the
+               names instead (FOOT-08, FOOT-09); hovering shows them too. -->
+          <a href={SOCIAL.instagram} rel="me noopener" aria-label={t("FOOT-08")} title={t("FOOT-08")}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.2" />
+              <circle cx="17.9" cy="6.1" r="1.4" fill="currentColor" />
+            </svg>
+          </a>
+          <a href={SOCIAL.facebook} rel="me noopener" aria-label={t("FOOT-09")} title={t("FOOT-09")}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <mask id="foot-fb-f" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                <rect width="24" height="24" fill="#fff" />
+                <path d="M10.85 24V10.8a4.6 4.6 0 0 1 4.6-4.6h1.65M6.6 13.9h10.3" fill="none" stroke="#000" stroke-width="3.5" />
+              </mask>
+              <circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#foot-fb-f)" />
+            </svg>
+          </a>
+        </li>
       </ul>
     </div>
   </div>
@@ -70,6 +90,20 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
   .foot-col li { font-size: var(--step-0); line-height: 1.5; overflow-wrap: anywhere; }
   .foot-col a { opacity: 0.85; border-bottom: 1px solid transparent; padding-bottom: 1px; }
   .foot-col a:hover { opacity: 1; border-bottom-color: var(--amber); }
+  /* Instagram and Facebook logos: a finger-sized target around each 24px logo,
+     lined up with the text above; amber on hover like the underlines. */
+  .foot-social { display: flex; gap: 0.4rem; margin: 0.2rem 0 0 -0.55rem; }
+  .foot-col .foot-social a {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-bottom: 0;
+    padding: 0;
+    transition: color 0.2s, opacity 0.2s;
+  }
+  .foot-col .foot-social a:hover { color: var(--amber); }
+  .foot-social svg { display: block; }
 
   .foot-base {
     display: flex;
