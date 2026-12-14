@@ -33,8 +33,8 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
       <ul>
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
         <li class="foot-social">
-          <!-- The two logos in the footer's own colour. Screen readers say the
-               names instead (FOOT-08, FOOT-09); hovering shows them too. -->
+          <!-- The logos in the footer's own colour. Screen readers say the
+               names instead (FOOT-08 to FOOT-10); hovering shows them too. -->
           <a href={SOCIAL.instagram} rel="me noopener" aria-label={t("FOOT-08")} title={t("FOOT-08")}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
               <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="none" stroke="currentColor" stroke-width="2.2" />
@@ -49,6 +49,15 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
                 <path d="M10.85 24V10.8a4.6 4.6 0 0 1 4.6-4.6h1.65M6.6 13.9h10.3" fill="none" stroke="#000" stroke-width="3.5" />
               </mask>
               <circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#foot-fb-f)" />
+            </svg>
+          </a>
+          <a href={SOCIAL.pinterest} rel="me noopener" aria-label={t("FOOT-10")} title={t("FOOT-10")}>
+            <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+              <mask id="foot-pin-p" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+                <rect width="24" height="24" fill="#fff" />
+                <path d="M7.42 12.23A5.5 5.5 0 1 1 11.07 15.24M11.4 8.6L8.2 24.6" fill="none" stroke="#000" stroke-width="3" />
+              </mask>
+              <circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#foot-pin-p)" />
             </svg>
           </a>
         </li>
@@ -90,7 +99,7 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
   .foot-col li { font-size: var(--step-0); line-height: 1.5; overflow-wrap: anywhere; }
   .foot-col a { opacity: 0.85; border-bottom: 1px solid transparent; padding-bottom: 1px; }
   .foot-col a:hover { opacity: 1; border-bottom-color: var(--amber); }
-  /* Instagram and Facebook logos: a finger-sized target around each 24px logo,
+  /* Instagram, Facebook and Pinterest logos: a finger-sized target around each 24px logo,
      lined up with the text above; amber on hover like the underlines. */
   .foot-social { display: flex; gap: 0.4rem; margin: 0.2rem 0 0 -0.55rem; }
   .foot-col .foot-social a {
