@@ -45,6 +45,7 @@ const jsonLd = [
 const [title1, title2] = t.lines("HOME-02");
 const [int1, int2] = t.lines("HOME-12");
 const [com1, com2] = t.lines("HOME-22");
+const pauseLabels = t.list("HOME-25"); // [while playing, while paused]
 ---
 
 <Base darkHeader={true} jsonLd={jsonLd}>
@@ -67,13 +68,34 @@ const [com1, com2] = t.lines("HOME-22");
         </div>
       </div>
       <div class="hero-figure">
-        <img
-          src="/images/rise-room.jpg"
-          alt={t("HOME-06")}
-          width="1000"
-          height="1250"
-          fetchpriority="high"
-        />
+        <!-- Drift being made: silent, on a loop. It starts from the script below,
+             so visitors who ask their device for less motion see the first
+             frame (the poster) instead. -->
+        <video
+          class="hero-video"
+          src="/videos/drift-making.mp4"
+          poster="/videos/drift-making-poster.jpg"
+          aria-label={t("HOME-06")}
+          width="600"
+          height="800"
+          muted
+          loop
+          playsinline
+          preload="metadata"
+        ></video>
+        <button
+          class="hero-video-toggle is-paused"
+          type="button"
+          aria-label={pauseLabels[1]}
+          data-pause={pauseLabels[0]}
+          data-play={pauseLabels[1]}
+          hidden
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path class="icon-pause" d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" />
+            <path class="icon-play" d="M8.5 5.2v13.6L19 12z" fill="currentColor" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
@@ -162,6 +184,30 @@ const [com1, com2] = t.lines("HOME-22");
   </section>
 </Base>
 
+<script>
+  // Top video: play it unless the visitor's device asks for less motion, and
+  // keep the pause / play button in step with it.
+  const video = document.querySelector<HTMLVideoElement>(".hero-video");
+  const button = document.querySelector<HTMLButtonElement>(".hero-video-toggle");
+  if (video && button) {
+    const show = (playing: boolean) => {
+      button.classList.toggle("is-paused", !playing);
+      button.setAttribute("aria-label", (playing ? button.dataset.pause : button.dataset.play) ?? "");
+    };
+    video.muted = true; // browsers only start videos by themselves when muted
+    video.addEventListener("play", () => show(true));
+    video.addEventListener("pause", () => show(false));
+    button.addEventListener("click", () => {
+      if (video.paused) video.play().catch(() => show(false));
+      else video.pause();
+    });
+    button.hidden = false;
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.play().catch(() => show(false)); // e.g. a phone in low-power mode
+    }
+  }
+</script>
+
 <style>
   /* HERO */
   .hero {
@@ -205,14 +251,44 @@ const [com1, com2] = t.lines("HOME-22");
     z-index: 0;
     pointer-events: none;
   }
-  .hero-figure img {
+  .hero-video {
     position: relative;
     z-index: 1;
+    display: block;
     width: 100%;
+    height: auto;
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: var(--radius);
+    background: var(--ink);
   }
+  /* Small pause / play button in the video's corner (needed for moving
+     pictures that last more than a few seconds). */
+  .hero-video-toggle {
+    position: absolute;
+    z-index: 2;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 17, 14, 0.5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--bone);
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .hero-video-toggle[hidden] { display: none; }
+  .hero-video-toggle:hover, .hero-video-toggle:focus-visible { opacity: 1; }
+  .hero-video-toggle svg { width: 1.1rem; height: 1.1rem; }
+  .hero-video-toggle.is-paused .icon-pause,
+  .hero-video-toggle:not(.is-paused) .icon-play { display: none; }
 
   /* INTRO */
   .intro { max-width: 860px; text-align: center; }

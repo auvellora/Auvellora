@@ -12,6 +12,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 5 (2026-12-14):** the footer now links to Instagram, Facebook and Pinterest with their logos. New lines: FOOT-08, FOOT-09 and FOOT-10 (brand names, the same in both languages).
 
+**Round 6 (2026-12-15):** the photo at the top of the home page became a video of Drift being made. Changed: HOME-06 (it now describes the video). New line: HOME-25 (the pause button on the video). Re-check these lines in a second review if you like.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -286,9 +288,13 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Explore Interiors
 - SV: Utforska interiörer
 
-**HOME-06** - Photo description: top photo
-- EN: Rise, a floor lamp from a single birch branch, glowing in a calm living room
-- SV: Rise, en golvlampa av en enda björkgren som lyser i ett lugnt vardagsrum
+**HOME-06** - Description of the top video on the home page (read out by screen readers)
+- EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
+- SV: Drift blir till i verkstaden: ett stycke drivved borras, förses med kablar och får glödlampor med varmt ljus
+
+**HOME-25** - Button on the top video (read out by screen readers): while it plays · while it is paused
+- EN: Pause the video · Play the video
+- SV: Pausa videon · Spela upp videon
 
 **HOME-07** - Statement
 - EN: We invent nothing. The form is already there, shaped by wind, weather, and time. We find the right piece of wood, clean it by hand, and give it new life - sometimes as a single lamp, sometimes as an entire room.

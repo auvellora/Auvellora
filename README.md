@@ -183,8 +183,14 @@ the message started.
 
 ## Still to check
 
-- **Photos**: the hero and story photos are small (about 330 px and 250 px
-  wide). Swap in full-resolution files with the same names when you have them.
+- **Photos**: the story photo is small (about 250 px wide). Swap in a
+  full-resolution file with the same name when you have it.
+- **Home page video**: the top of the home page plays `public/videos/drift-making.mp4`
+  (silent, on a loop, 600 x 800, about 4.5 MB), with its first frame
+  `drift-making-poster.jpg` shown while it loads and to visitors who ask
+  their device for less motion. To swap it, replace both files with the same
+  names (upright, 3 wide by 4 tall, kept small) and update HOME-06, which
+  describes the video for screen readers.
 - **Interiors** has one photo and two empty frames. Real project photos will
   make that page much stronger.
 
