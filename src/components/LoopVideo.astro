@@ -1,0 +1,132 @@
+---
+// A silent video that plays on a loop while it's on screen: the top of the
+// home page and each Element page. To be light on phones it loads nothing
+// until it's on screen, pauses when scrolled away, and never starts by itself
+// for visitors whose device asks for less motion: they see the first frame
+// (the poster) and can press play. The corner button pauses and plays
+// (labels SITE-05). Make videos upright, 3 wide by 4 tall, without sound,
+// and small (about 5 MB): see the README.
+import { copy, langOf } from "../i18n/copy";
+
+interface Props {
+  src: string;
+  poster: string;
+  /** What the video shows, for screen readers (already in the page's language). */
+  label: string;
+  /** Shape of the frame, e.g. "3 / 4" or "4 / 5". The video is trimmed to fit. */
+  ratio?: string;
+}
+const { src, poster, label, ratio = "3 / 4" } = Astro.props;
+const t = copy(langOf(Astro.url));
+const [pauseLabel, playLabel] = t.list("SITE-05");
+---
+
+<div class="loop-video" style={`--ratio: ${ratio}`}>
+  <video
+    src={src}
+    poster={poster}
+    aria-label={label}
+    width="600"
+    height="800"
+    muted
+    loop
+    playsinline
+    preload="none"
+  ></video>
+  <button
+    class="loop-video-toggle is-paused"
+    type="button"
+    aria-label={playLabel}
+    data-pause={pauseLabel}
+    data-play={playLabel}
+    hidden
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="icon-pause" d="M8 5.5v13M16 5.5v13" stroke="currentColor" stroke-width="2.6" />
+      <path class="icon-play" d="M8.5 5.2v13.6L19 12z" fill="currentColor" />
+    </svg>
+  </button>
+</div>
+
+<style>
+  .loop-video {
+    position: relative;
+    z-index: 1;
+  }
+  .loop-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: var(--ratio);
+    object-fit: cover;
+    border-radius: var(--radius);
+    background: var(--ink);
+  }
+  /* Small pause / play button in the corner (moving pictures that last more
+     than a few seconds need one). */
+  .loop-video-toggle {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(20, 17, 14, 0.5);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    color: var(--bone);
+    opacity: 0.8;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .loop-video-toggle[hidden] { display: none; }
+  .loop-video-toggle:hover, .loop-video-toggle:focus-visible { opacity: 1; }
+  .loop-video-toggle svg { width: 1.1rem; height: 1.1rem; }
+  .loop-video-toggle.is-paused .icon-pause,
+  .loop-video-toggle:not(.is-paused) .icon-play { display: none; }
+</style>
+
+<script>
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  for (const box of document.querySelectorAll<HTMLElement>(".loop-video")) {
+    const video = box.querySelector("video");
+    const button = box.querySelector<HTMLButtonElement>(".loop-video-toggle");
+    if (!video || !button) continue;
+
+    // Stays paused once the visitor pauses it (or asks for less motion),
+    // until they press play.
+    let heldByVisitor = lessMotion;
+    const show = (playing: boolean) => {
+      button.classList.toggle("is-paused", !playing);
+      button.setAttribute("aria-label", (playing ? button.dataset.pause : button.dataset.play) ?? "");
+    };
+    const play = () => video.play().catch(() => show(false)); // e.g. a phone in low-power mode
+
+    video.muted = true; // browsers only start videos by themselves when muted
+    video.addEventListener("play", () => show(true));
+    video.addEventListener("pause", () => show(false));
+    button.addEventListener("click", () => {
+      heldByVisitor = !video.paused;
+      if (video.paused) play();
+      else video.pause();
+    });
+    button.hidden = false;
+
+    // Play while at least a quarter of it is on screen; pause when it leaves.
+    new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          if (!heldByVisitor) play();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.25 }
+    ).observe(video);
+  }
+</script>

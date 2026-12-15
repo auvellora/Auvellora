@@ -17,4 +17,8 @@ closing: "DRIFT-07"
 morePhotos:
   - src: "/images/drift.jpg"
     alt: "DRIFT-08"
+video:
+  src: "/videos/drift-making.mp4"
+  poster: "/videos/drift-making-poster.jpg"
+  label: "DRIFT-09"
 ---

@@ -78,6 +78,26 @@
             "additionalProperties": false
           }
         },
+        "video": {
+          "type": "object",
+          "properties": {
+            "src": {
+              "type": "string"
+            },
+            "poster": {
+              "type": "string"
+            },
+            "label": {
+              "$ref": "#/definitions/elements/properties/type"
+            }
+          },
+          "required": [
+            "src",
+            "poster",
+            "label"
+          ],
+          "additionalProperties": false
+        },
         "hidden": {
           "type": "boolean",
           "default": false

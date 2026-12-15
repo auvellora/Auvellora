@@ -185,12 +185,16 @@ the message started.
 
 - **Photos**: the story photo is small (about 250 px wide). Swap in a
   full-resolution file with the same name when you have it.
-- **Home page video**: the top of the home page plays `public/videos/drift-making.mp4`
-  (silent, on a loop, 600 x 800, about 4.5 MB), with its first frame
-  `drift-making-poster.jpg` shown while it loads and to visitors who ask
-  their device for less motion. To swap it, replace both files with the same
-  names (upright, 3 wide by 4 tall, kept small) and update HOME-06, which
-  describes the video for screen readers.
+- **Videos**: the top of the home page and each Element page show a silent
+  video of the piece being made, on a loop (`src/components/LoopVideo.astro`).
+  The files are in `public/videos/`: `<name>-making.mp4` (600 x 800, about
+  4.5-6 MB, no sound) and `<name>-making-poster.jpg`, its first frame, shown
+  while it loads and to visitors who ask their device for less motion. A video
+  loads only when it comes on screen and pauses when scrolled away. Each
+  Element names its video under `video:` in its file in `src/content/elements/`,
+  with an ID (e.g. RISE-09) that describes it for screen readers; the home
+  page uses HOME-06. To swap a video, replace both files with the same names
+  (upright, 3 wide by 4 tall, kept small) and update the description.
 - **Interiors** has one photo and two empty frames. Real project photos will
   make that page much stronger.
 

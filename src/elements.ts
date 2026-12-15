@@ -39,6 +39,7 @@ export function pieceText(entry: CollectionEntry<"elements">, t: Copy) {
       ? tx("pageTitle", d.pageTitle)
       : `${d.name} - ${d.seoTitle ?? `Handmade ${type.toLowerCase()}`} | Auvellora`,
     photos: (d.morePhotos ?? []).map((p) => ({ src: p.src, alt: tx("morePhotos", p.alt) })),
+    video: d.video && { src: d.video.src, poster: d.video.poster, label: tx("video", d.video.label) },
   };
   if (untranslated.length && !warned.has(entry.id)) {
     warned.add(entry.id);

@@ -2,6 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import ElementCard from "../../../components/ElementCard.astro";
+import LoopVideo from "../../../components/LoopVideo.astro";
 import { getElements, pieceText } from "../../../elements";
 import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
 
@@ -76,6 +77,13 @@ const jsonLd = [
         <div class="pdp-figure">
           <img src={d.image} alt={p.alt} width="1000" height="1250" fetchpriority="high" />
         </div>
+        {
+          p.video && (
+            <div class="pdp-figure pdp-figure--room">
+              <LoopVideo src={p.video.src} poster={p.video.poster} label={p.video.label} ratio="4 / 5" />
+            </div>
+          )
+        }
         {
           p.photos.map((ph) => (
             <div class="pdp-figure pdp-figure--room">

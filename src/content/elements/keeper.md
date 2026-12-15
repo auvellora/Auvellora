@@ -16,4 +16,8 @@ note: "KEEP-06"
 morePhotos:
   - src: "/images/keeper.jpg"
     alt: "KEEP-07"
+video:
+  src: "/videos/keeper-making.mp4"
+  poster: "/videos/keeper-making-poster.jpg"
+  label: "KEEP-08"
 ---

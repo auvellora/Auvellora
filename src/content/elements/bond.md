@@ -17,4 +17,8 @@ closing: "BOND-07"
 morePhotos:
   - src: "/images/bond.jpg"
     alt: "BOND-08"
+video:
+  src: "/videos/bond-making.mp4"
+  poster: "/videos/bond-making-poster.jpg"
+  label: "BOND-09"
 ---

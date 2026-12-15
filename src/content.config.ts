@@ -41,6 +41,10 @@ const elements = defineCollection({
     closing: text.optional(),
     // Further photos on the piece's page, in order (studio shot, close-ups).
     morePhotos: z.array(z.object({ src: z.string(), alt: text })).optional(),
+    // Video of the piece being made, shown silently on a loop after the main
+    // photo: the file, its first frame (poster) and what it shows (label, for
+    // screen readers). Files go in public/videos/; see the README.
+    video: z.object({ src: z.string(), poster: z.string(), label: text }).optional(),
     // true = kept ready but not shown anywhere on the site.
     hidden: z.boolean().default(false),
   }),

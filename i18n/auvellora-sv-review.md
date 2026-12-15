@@ -12,7 +12,7 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 5 (2026-12-14):** the footer now links to Instagram, Facebook and Pinterest with their logos. New lines: FOOT-08, FOOT-09 and FOOT-10 (brand names, the same in both languages).
 
-**Round 6 (2026-12-15):** the photo at the top of the home page became a video of Drift being made. Changed: HOME-06 (it now describes the video). New line: HOME-25 (the pause button on the video). Re-check these lines in a second review if you like.
+**Round 6 (2026-12-15):** the photo at the top of the home page became a video of Drift being made, and each Element page got a video of the piece being made. Changed: HOME-06 (it now describes the video). New lines: SITE-05 (the pause button on the videos), RISE-09, KEEP-08, BOND-09 and DRIFT-09 (what each video shows). Re-check these lines in a second review if you like.
 
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
@@ -99,6 +99,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **SITE-04** - Name of the home page in the breadcrumb trail (search results only)
 - EN: Home
 - SV: Startsida
+
+**SITE-05** - Button on the videos (read out by screen readers): while it plays · while it is paused
+- EN: Pause the video · Play the video
+- SV: Pausa videon · Spela upp videon
 
 **NAV-01** - Logo link label (for screen readers)
 - EN: Auvellora home
@@ -292,10 +296,6 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
 - SV: Drift blir till i verkstaden: ett stycke drivved borras, förses med kablar och får glödlampor med varmt ljus
 
-**HOME-25** - Button on the top video (read out by screen readers): while it plays · while it is paused
-- EN: Pause the video · Play the video
-- SV: Pausa videon · Spela upp videon
-
 **HOME-07** - Statement
 - EN: We invent nothing. The form is already there, shaped by wind, weather, and time. We find the right piece of wood, clean it by hand, and give it new life - sometimes as a single lamp, sometimes as an entire room.
 - SV: Vi uppfinner ingenting. Formen finns redan där, präglad av vind, väder och tid. Vi hittar rätt trästycke, rengör det för hand och ger det nytt liv - ibland som en enda lampa, ibland som ett helt rum.
@@ -432,6 +432,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Close-up of Rise: rough birch bark with warm light running through a groove in the wood
 - SV: Närbild på Rise: grov björkbark med varmt ljus som löper genom en skåra i träet
 
+**RISE-09** - Description of the video on the page (read out by screen readers)
+- EN: Rise being made: a birch branch is carried in from the forest, given a groove for the light and set on a wooden base
+- SV: Rise blir till: en björkgren bärs hem från skogen, får en skåra för ljuset och monteras på en fot av trä
+
 ---
 
 ## 7. Keeper page
@@ -463,6 +467,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **KEEP-07** - Photo description: studio shot
 - EN: Keeper on its own: three branches on a log base, with wooden pegs and a small round shelf
 - SV: Keeper: tre grenar på en trädstamsskiva med trätappar och en liten rund hylla
+
+**KEEP-08** - Description of the video on the page (read out by screen readers)
+- EN: Keeper being made: branches are drilled and fitted with wooden pegs, and slices of a tree trunk become its base and shelf
+- SV: Keeper blir till: grenarna borras och får trätappar, och skivor av en trädstam blir fot och hylla
 
 ---
 
@@ -500,6 +508,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Bond on its own: natural wood branches bound with rope, hanging from two metal chains, with a large globe bulb at the centre
 - SV: Bond: grenar sammanbundna med rep och upphängda i två metallkedjor, med en stor klotformad glödlampa i mitten
 
+**BOND-09** - Description of the video on the page (read out by screen readers)
+- EN: Bond being made: branches are shaped, bound with rope, wired and hung on chains with a large globe bulb
+- SV: Bond blir till: grenarna formas, binds samman med rep, får el och hängs upp i kedjor med en stor klotformad glödlampa
+
 ---
 
 ## 9. Drift page
@@ -535,6 +547,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **DRIFT-08** - Photo description: studio shot
 - EN: Drift on its own: a length of sea-washed wood on a triangle of chain, with six bulbs hanging at different heights
 - SV: Drift: ett stycke havsslipat trä upphängt i kedjor som bildar en triangel, med sex glödlampor på olika höjd
+
+**DRIFT-09** - Description of the video on the page (read out by screen readers)
+- EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
+- SV: Drift blir till i verkstaden: ett stycke drivved borras, förses med kablar och får glödlampor med varmt ljus
 
 ---
 

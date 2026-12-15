@@ -18,4 +18,8 @@ morePhotos:
     alt: "RISE-07"
   - src: "/images/rise-detail.jpg"
     alt: "RISE-08"
+video:
+  src: "/videos/rise-making.mp4"
+  poster: "/videos/rise-making-poster.jpg"
+  label: "RISE-09"
 ---
