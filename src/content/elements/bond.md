@@ -4,6 +4,7 @@
 name: "Bond"
 order: 3
 image: "/images/bond-room.jpg"
+shareImage: "/images/share/bond.jpg"
 alt: "CARD-11"
 type: "CARD-05"
 tagline: "CARD-06"

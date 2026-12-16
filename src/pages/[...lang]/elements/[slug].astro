@@ -4,6 +4,7 @@ import Base from "../../../layouts/Base.astro";
 import ElementCard from "../../../components/ElementCard.astro";
 import LoopVideo from "../../../components/LoopVideo.astro";
 import { getElements, pieceText } from "../../../elements";
+import { videoJsonLd } from "../../../video";
 import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
 
 export async function getStaticPaths() {
@@ -67,10 +68,12 @@ const jsonLd = [
       { "@type": "ListItem", position: 3, name: d.name, item: pageUrl },
     ],
   },
+  // The making-of video, so it can be found in video search.
+  ...(p.video ? [videoJsonLd({ ...p.video, description: p.video.label }, abs)] : []),
 ];
 ---
 
-<Base title={p.title} description={p.lead} image={d.image} jsonLd={jsonLd}>
+<Base title={p.title} description={p.lead} image={d.shareImage ?? d.image} jsonLd={jsonLd}>
   <article class="pdp section section-bone">
     <div class="wrap pdp-grid">
       <div class="pdp-media">

@@ -5,6 +5,7 @@ import BranchDivider from "../../components/BranchDivider.astro";
 import LoopVideo from "../../components/LoopVideo.astro";
 import { getElements } from "../../elements";
 import { EMAIL, SOCIAL } from "../../site";
+import { HOME_VIDEO, videoJsonLd } from "../../video";
 import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
 
 // Built twice: in English at / and in Swedish at /sv/. The words come from
@@ -42,6 +43,11 @@ const jsonLd = [
     inLanguage: lang,
     publisher: { "@id": abs("/#organization") },
   },
+  // The video at the top of the page, so it can be found in video search.
+  videoJsonLd(
+    { ...HOME_VIDEO, name: t("SITE-06", { name: HOME_VIDEO.piece }), description: t(HOME_VIDEO.label) },
+    abs
+  ),
 ];
 const [title1, title2] = t.lines("HOME-02");
 const [int1, int2] = t.lines("HOME-12");
@@ -68,12 +74,9 @@ const [com1, com2] = t.lines("HOME-22");
         </div>
       </div>
       <div class="hero-figure">
-        <!-- Drift being made: silent, on a loop (src/components/LoopVideo.astro). -->
-        <LoopVideo
-          src="/videos/drift-making.mp4"
-          poster="/videos/drift-making-poster.jpg"
-          label={t("HOME-06")}
-        />
+        <!-- Drift being made: silent, on a loop (src/components/LoopVideo.astro).
+             Which video it is: HOME_VIDEO in src/video.ts. -->
+        <LoopVideo src={HOME_VIDEO.src} poster={HOME_VIDEO.poster} label={t(HOME_VIDEO.label)} />
       </div>
     </div>
   </section>

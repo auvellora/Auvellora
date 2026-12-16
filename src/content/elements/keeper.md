@@ -4,6 +4,7 @@
 name: "Keeper"
 order: 2
 image: "/images/interiors-keeper.jpg"
+shareImage: "/images/share/keeper.jpg"
 alt: "CARD-10"
 type: "CARD-03"
 tagline: "CARD-04"

@@ -26,6 +26,9 @@ const elements = defineCollection({
     // Main photo: used on the cards and first on the piece's page.
     // The room photo works best here; it blends with the rest of the site.
     image: z.string(),
+    // Picture shown when the page is shared on Facebook, WhatsApp...: a
+    // 1200 x 630 card made by tools/share-cards/make.sh. Left out = the main photo.
+    shareImage: z.string().optional(),
     alt: text,
     tagline: text, // one line under the name on cards
     lead: text, // one-paragraph intro on the piece's own page
@@ -43,8 +46,10 @@ const elements = defineCollection({
     morePhotos: z.array(z.object({ src: z.string(), alt: text })).optional(),
     // Video of the piece being made, shown silently on a loop after the main
     // photo: the file, its first frame (poster) and what it shows (label, for
-    // screen readers). Files go in public/videos/; see the README.
-    video: z.object({ src: z.string(), poster: z.string(), label: text }).optional(),
+    // screen readers), and optionally the date it was added, for search
+    // engines ("2026-12-20"; left out = 2026-12-15). Files go in
+    // public/videos/; see the README.
+    video: z.object({ src: z.string(), poster: z.string(), label: text, added: z.string().optional() }).optional(),
     // true = kept ready but not shown anywhere on the site.
     hidden: z.boolean().default(false),
   }),

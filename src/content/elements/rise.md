@@ -4,6 +4,7 @@
 name: "Rise"
 order: 1
 image: "/images/rise-room.jpg"
+shareImage: "/images/share/rise.jpg"
 alt: "CARD-09"
 type: "CARD-01"
 tagline: "CARD-02"

@@ -178,8 +178,18 @@ the message started.
 - **/sitemap.xml**, **/robots.txt** and **/llms.txt** (a plain-text summary
   for AI assistants) are built automatically from the content
   (`src/pages/*.ts`). They use the address in `astro.config.mjs` (`site:`).
-- **Share images**: each page passes `image=` to the layout; Elements use their
-  main photo.
+- **Share images**: the picture shown when a page is shared (Facebook,
+  Messenger, WhatsApp, LinkedIn...) is a 1200 x 630 card in
+  `public/images/share/`: the dark brand panel with the logo next to a photo.
+  Each page passes `image=` to the layout (Elements: `shareImage:` in their
+  file; without one they share their main photo). `tools/share-cards/make.sh`
+  makes the cards (it needs Microsoft Edge and ffmpeg); to make one for a new
+  Element, add a line to its list and run it again.
+- **Videos for search engines**: each making-of video is described in the
+  page's structured data (VideoObject) and in `sitemap.xml`, with its name
+  (SITE-06, "The making of Rise"), its description (the video's label), its
+  first frame and its length, which is read from the file itself
+  (`src/video.ts`). The home page video is set there too (`HOME_VIDEO`).
 
 ## Still to check
 
@@ -194,7 +204,8 @@ the message started.
   Element names its video under `video:` in its file in `src/content/elements/`,
   with an ID (e.g. RISE-09) that describes it for screen readers; the home
   page uses HOME-06. To swap a video, replace both files with the same names
-  (upright, 3 wide by 4 tall, kept small) and update the description.
+  (upright, 3 wide by 4 tall, kept small) and update the description; its
+  length for search engines follows by itself.
 - **Interiors** has one photo and two empty frames. Real project photos will
   make that page much stronger.
 
@@ -210,6 +221,7 @@ the message started.
 ```
 src/
   site.ts               email address, social profiles, business details, contact form setting
+  video.ts              the home page video; videos described for search engines
   components/NotFound.astro  "page not found" (pages/404.astro, pages/sv/404.astro)
   i18n/copy.ts          reads the words from i18n/auvellora-sv-review.md
   content/elements/     one .md file per Element
@@ -230,7 +242,9 @@ src/
   styles/global.css     design tokens, base, shared page parts
 i18n/
   auvellora-sv-review.md  ALL the site's words, English + Swedish, by ID
-public/images/          photos, logos, branch marks
+public/images/          photos, logos, branch marks; share/ = pictures for shared links
+public/videos/          the making-of videos and their first frames
+tools/share-cards/      makes the pictures in public/images/share/
 public/_headers         security + caching rules for Cloudflare Pages
 public/favicon.ico, apple-touch-icon.png, icon-*.png, site.webmanifest   site icons
 archive/                the first, Latvian collection

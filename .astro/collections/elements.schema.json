@@ -22,6 +22,9 @@
         "image": {
           "type": "string"
         },
+        "shareImage": {
+          "type": "string"
+        },
         "alt": {
           "$ref": "#/definitions/elements/properties/type"
         },
@@ -89,6 +92,9 @@
             },
             "label": {
               "$ref": "#/definitions/elements/properties/type"
+            },
+            "added": {
+              "type": "string"
             }
           },
           "required": [

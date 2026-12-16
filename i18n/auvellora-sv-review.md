@@ -14,6 +14,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 6 (2026-12-15):** the photo at the top of the home page became a video of Drift being made, and each Element page got a video of the piece being made. Changed: HOME-06 (it now describes the video). New lines: SITE-05 (the pause button on the videos), RISE-09, KEEP-08, BOND-09 and DRIFT-09 (what each video shows). Re-check these lines in a second review if you like.
 
+**Round 7 (2026-12-16):** a fuller description of the site for Google and shared links, and names for the making-of videos that search engines read. Changed: SITE-02. New line: SITE-06. Re-check these lines in a second review if you like.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -88,9 +90,9 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Auvellora | Objects and interiors from reclaimed wood
 - SV: Auvellora | Föremål och interiörer av återbrukat trä
 
-**SITE-02** - Default search description (Home page)
-- EN: Objects and interiors from reclaimed wood.
-- SV: Föremål och interiörer av återbrukat trä.
+**SITE-02** - Default search description (Home page): the text Google shows under the site's name, and under a shared link
+- EN: Handmade wooden lamps and objects from found branches and driftwood, made in Latvia. Each piece is one of a kind. Reclaimed-wood interiors, made to order.
+- SV: Handgjorda trälampor och föremål av upphittade grenar och drivved, tillverkade i Lettland. Varje föremål är unikt. Interiörer av återbrukat trä, på beställning.
 
 **SITE-03** - Hidden link for keyboard and screen-reader users
 - EN: Skip to content
@@ -103,6 +105,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **SITE-05** - Button on the videos (read out by screen readers): while it plays · while it is paused
 - EN: Pause the video · Play the video
 - SV: Pausa videon · Spela upp videon
+
+**SITE-06** - Name of each making-of video, for search engines only (not shown on the page); {name} is replaced by the piece's name
+- EN: The making of {name}
+- SV: Så blir {name} till
 
 **NAV-01** - Logo link label (for screen readers)
 - EN: Auvellora home

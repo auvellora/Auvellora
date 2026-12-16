@@ -4,6 +4,7 @@
 name: "Drift"
 order: 4
 image: "/images/drift-room.jpg"
+shareImage: "/images/share/drift.jpg"
 alt: "CARD-12"
 type: "CARD-07"
 tagline: "CARD-08"
