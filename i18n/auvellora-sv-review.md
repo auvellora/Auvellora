@@ -20,6 +20,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 9 (2026-12-16):** a short "Questions" section on the home page (seven questions and answers) and on each Element page (the four about ordering). New lines: FAQ-01 to FAQ-20 (section 18). Please review these lines.
 
+**Round 10 (2026-12-16):** the Swedish questions and answers were revised by the owner's reviewer for more natural Swedish and search wording (English unchanged): FAQ-01, FAQ-03 and FAQ-07 to FAQ-20. FAQ-02, FAQ-04, FAQ-05 and FAQ-06 stay as they were.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -1286,7 +1288,7 @@ The home page shows all seven questions; each Element page shows the four about 
 
 **FAQ-01** - Section label (home page and Element pages)
 - EN: Questions
-- SV: Frågor
+- SV: Vanliga frågor
 
 **FAQ-02** - Section heading on the home page
 - EN: Good to know.
@@ -1294,7 +1296,7 @@ The home page shows all seven questions; each Element page shows the four about 
 
 **FAQ-03** - Text under the heading on the home page
 - EN: Something else you'd like to know? Write to us - we usually reply within 1-2 business days.
-- SV: Undrar du något mer? Skriv till oss - vi svarar vanligtvis inom 1-2 arbetsdagar.
+- SV: Undrar du något mer? Hör gärna av dig. Vi svarar vanligtvis inom 1-2 arbetsdagar.
 
 **FAQ-04** - Link under that text (to the contact page)
 - EN: Ask a question
@@ -1310,56 +1312,56 @@ The home page shows all seven questions; each Element page shows the four about 
 
 **FAQ-07** - Question 1
 - EN: How do I order a piece?
-- SV: Hur beställer jag ett föremål?
+- SV: Hur beställer jag ett föremål från Auvellora?
 
 **FAQ-08** - Answer 1
 - EN: Write to us through the contact form or by email and tell us which piece you have in mind, or about your space. We usually reply within 1-2 business days. You then get a written offer by email with the price, delivery, estimated timing and payment terms. When you accept it, we confirm the order and begin.
-- SV: Skriv till oss via kontaktformuläret eller via e-post och berätta vilket föremål du är intresserad av, eller om platsen du vill inreda. Vi svarar vanligtvis inom 1-2 arbetsdagar. Därefter får du en skriftlig offert via e-post med pris, leverans, beräknad tidsplan och betalningsvillkor. När du har accepterat den bekräftar vi beställningen och sätter igång.
+- SV: Skriv till oss via kontaktformuläret eller e-post och berätta vilket föremål du är intresserad av eller vilken miljö du vill inreda. Vi svarar vanligtvis inom 1-2 arbetsdagar. Därefter får du en skriftlig offert via e-post med pris, leverans, beräknad tidsplan och betalningsvillkor. När du har godkänt offerten bekräftar vi din beställning och påbörjar arbetet.
 
 **FAQ-09** - Question 2
 - EN: Why is the price on request?
-- SV: Varför är priset på förfrågan?
+- SV: Varför anges priserna på förfrågan?
 
 **FAQ-10** - Answer 2
 - EN: Every piece is made from its own piece of wood, and every Element can be adapted in height, branch and light, so we price each one individually. Our offer shows the full price, including taxes, with delivery and any installation listed separately.
-- SV: Varje föremål tillverkas av ett eget stycke trä, och alla föremål i Elements kan anpassas i höjd, gren och belysning. Därför prissätter vi varje föremål för sig. Offerten visar hela priset inklusive skatter, och leverans och eventuell montering anges separat.
+- SV: Varje föremål tillverkas av ett unikt stycke trä, och alla föremål i Elements kan anpassas vad gäller höjd, gren och belysning. Därför prissätter vi varje föremål individuellt. I offerten anges priset inklusive tillämpliga skatter. Kostnader för leverans och eventuell montering redovisas separat.
 
 **FAQ-11** - Question 3
 - EN: Can I choose the branch, size or light?
-- SV: Kan jag välja gren, storlek eller belysning?
+- SV: Kan jag anpassa storlek, gren och belysning?
 
 **FAQ-12** - Answer 3
 - EN: Yes. Every Element can be adapted - we choose the height, the branch and the light together with you. The photos show examples: your piece will be similar, but never identical, because no two branches are the same.
-- SV: Ja. Varje föremål i Elements kan anpassas - vi väljer höjd, gren och belysning tillsammans med dig. Bilderna visar exempel: ditt föremål blir liknande, men aldrig identiskt, eftersom inga två grenar är likadana.
+- SV: Ja. Varje föremål i Elements kan anpassas efter dina önskemål. Vi väljer höjd, gren och belysning tillsammans med dig. Bilderna visar exempel på våra föremål. Ditt föremål får ett liknande uttryck, men blir aldrig identiskt eftersom ingen gren är den andra lik.
 
 **FAQ-13** - Question 4
 - EN: How long does it take to make a piece?
-- SV: Hur lång tid tar det att tillverka ett föremål?
+- SV: Hur lång är tillverkningstiden?
 
 **FAQ-14** - Answer 4
 - EN: It depends on the piece, the wood and how much we adapt it. The estimated timing is in our offer, so you know it before you decide.
-- SV: Det beror på föremålet, träet och hur mycket vi anpassar det. Den beräknade tidsplanen står i offerten, så att du vet den innan du bestämmer dig.
+- SV: Tillverkningstiden beror på vilket föremål du väljer, träets egenskaper och hur omfattande anpassningarna är. Den beräknade tidsplanen anges i offerten, så att du vet vad du kan förvänta dig innan du bestämmer dig.
 
 **FAQ-15** - Question 5
 - EN: Do you deliver to Sweden and other countries?
-- SV: Levererar ni till Sverige och andra länder?
+- SV: Levererar Auvellora till Sverige och andra länder?
 
 **FAQ-16** - Answer 5
 - EN: Yes. We deliver within Latvia, and to other countries, including Sweden, by agreement. The delivery cost and the estimated delivery date are in our offer. You can also collect your piece by arrangement.
-- SV: Ja. Vi levererar inom Lettland och till andra länder, även Sverige, enligt överenskommelse. Leveranskostnad och beräknat leveransdatum framgår av offerten. Du kan också hämta ditt föremål enligt överenskommelse.
+- SV: Ja. Vi levererar inom Lettland och till Sverige samt andra länder enligt överenskommelse. Leveranskostnad och beräknat leveransdatum framgår av offerten. Du kan även hämta ditt föremål enligt överenskommelse.
 
 **FAQ-17** - Question 6
 - EN: Where does the wood come from?
-- SV: Var kommer träet ifrån?
+- SV: Varifrån kommer träet som Auvellora använder?
 
 **FAQ-18** - Answer 6
 - EN: We find it ourselves: in forests, along riverbanks, on the seashore, sometimes in a woodpile. We use only dry, stable wood with character, clean and sand it by hand, and finish it with oil or wax in a natural tone - never paint. We can tell you exactly where the wood for your piece came from.
-- SV: Vi hittar det själva: i skogen, längs åstränder, vid havet och ibland i en vedhög. Vi använder bara torrt, stabilt trä med karaktär, rengör och slipar det för hand och behandlar det med olja eller vax i en naturlig ton - aldrig målarfärg. Vi kan berätta exakt var träet till ditt föremål kommer ifrån.
+- SV: Vi hittar träet själva, i skogar, längs vattendrag, vid havet och ibland i vedhögar. Vi väljer endast torrt, stabilt trä med naturlig karaktär. Varje trästycke rengörs och slipas för hand och ytbehandlas med olja eller vax i en naturlig ton, utan täckande färg. Vi kan berätta exakt varifrån träet i ditt föremål kommer.
 
 **FAQ-19** - Question 7
 - EN: Can you make something for a whole room?
-- SV: Kan ni göra något för ett helt rum?
+- SV: Erbjuder ni även måttanpassad inredning för hela rum?
 
 **FAQ-20** - Answer 7
 - EN: Yes. Besides the Elements, we take commissions at any scale: a feature wall, shelving that runs the length of a room, a headboard, a stair, or a whole house. Send us a photo of the space and rough dimensions - that's where every project begins.
-- SV: Ja. Utöver Elements tar vi oss an beställningsarbeten i alla skalor: en fondvägg, en hylla som sträcker sig längs hela rummet, en sänggavel, en trappa eller ett helt hus. Skicka ett foto av platsen och ungefärliga mått - där börjar varje projekt.
+- SV: Ja. Utöver kollektionen Elements tar vi oss an beställningsarbeten i alla storlekar. Det kan vara en fondvägg av återbrukat trä, en platsbyggd hylla, en sänggavel, en trappa eller inredning för ett helt hus. Skicka gärna ett foto av platsen och ungefärliga mått. Där börjar varje projekt.
