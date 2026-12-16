@@ -185,6 +185,12 @@ the message started.
   file; without one they share their main photo). `tools/share-cards/make.sh`
   makes the cards (it needs Microsoft Edge and ffmpeg); to make one for a new
   Element, add a line to its list and run it again.
+- **Questions and answers**: the home page has a "Questions" section with seven
+  questions (also given to search engines as FAQPage structured data, and in
+  `llms.txt`); each Element page shows the four about ordering, with a link to
+  the rest. The words are FAQ-01 to FAQ-20 in the copy file (section 18); which
+  questions go where is in `src/faq.ts`. Keep the answers factual: they repeat
+  the Terms of Sale, the Story and the Interiors page.
 - **Videos for search engines**: each making-of video is described in the
   page's structured data (VideoObject) and in `sitemap.xml`, with its name
   (SITE-06, "The making of Rise"), its description (the video's label), its
@@ -222,6 +228,7 @@ the message started.
 src/
   site.ts               email address, social profiles, business details, contact form setting
   video.ts              the home page video; videos described for search engines
+  faq.ts                the questions and answers: which ones, where (words in the copy file)
   components/NotFound.astro  "page not found" (pages/404.astro, pages/sv/404.astro)
   i18n/copy.ts          reads the words from i18n/auvellora-sv-review.md
   content/elements/     one .md file per Element

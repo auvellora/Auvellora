@@ -3,9 +3,11 @@ import Base from "../../layouts/Base.astro";
 import ElementCard from "../../components/ElementCard.astro";
 import BranchDivider from "../../components/BranchDivider.astro";
 import LoopVideo from "../../components/LoopVideo.astro";
+import Faq from "../../components/Faq.astro";
 import { getElements } from "../../elements";
 import { EMAIL, SOCIAL } from "../../site";
 import { HOME_VIDEO, videoJsonLd } from "../../video";
+import { FAQ_ANCHOR, faqJsonLd } from "../../faq";
 import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
 
 // Built twice: in English at / and in Swedish at /sv/. The words come from
@@ -48,6 +50,8 @@ const jsonLd = [
     { ...HOME_VIDEO, name: t("SITE-06", { name: HOME_VIDEO.piece }), description: t(HOME_VIDEO.label) },
     abs
   ),
+  // The questions and answers further down the page (src/faq.ts).
+  faqJsonLd(t),
 ];
 const [title1, title2] = t.lines("HOME-02");
 const [int1, int2] = t.lines("HOME-12");
@@ -151,6 +155,18 @@ const [com1, com2] = t.lines("HOME-22");
         <p>{t("HOME-18")}</p>
         <p>{t("HOME-19")}</p>
       </div>
+    </div>
+  </section>
+
+  <!-- QUESTIONS (src/components/Faq.astro; the Element pages show some of them too) -->
+  <section class="section faq-section" id={FAQ_ANCHOR} aria-labelledby="faq-title">
+    <div class="wrap">
+      <Faq
+        heading={t("FAQ-02")}
+        headingId="faq-title"
+        text={t("FAQ-03")}
+        link={{ href: href("/contact/"), label: t("FAQ-04") }}
+      />
     </div>
   </section>
 
@@ -274,6 +290,9 @@ const [com1, com2] = t.lines("HOME-22");
   }
   .material-copy h2 { font-size: var(--step-3); margin: 0.5rem 0 1.25rem; }
   .material-copy p { max-width: 46ch; margin-bottom: 1rem; }
+
+  /* QUESTIONS: on the lighter page colour, between two bone sections */
+  .faq-section { background: var(--paper); scroll-margin-top: 5rem; }
 
   /* COMMISSION */
   .commission-inner { text-align: center; }

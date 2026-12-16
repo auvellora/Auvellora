@@ -3,6 +3,8 @@ import { render } from "astro:content";
 import Base from "../../../layouts/Base.astro";
 import ElementCard from "../../../components/ElementCard.astro";
 import LoopVideo from "../../../components/LoopVideo.astro";
+import Faq from "../../../components/Faq.astro";
+import { FAQ_ANCHOR, PIECE_FAQ } from "../../../faq";
 import { getElements, pieceText } from "../../../elements";
 import { videoJsonLd } from "../../../video";
 import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
@@ -137,6 +139,17 @@ const jsonLd = [
       </div>
     </div>
 
+    <!-- Questions about ordering; all of them are on the home page (src/faq.ts). -->
+    <section class="questions wrap" aria-labelledby="faq-title">
+      <Faq
+        heading={t("FAQ-05")}
+        headingId="faq-title"
+        link={{ href: href(`/#${FAQ_ANCHOR}`), label: t("FAQ-06") }}
+        keys={PIECE_FAQ}
+        compact
+      />
+    </section>
+
     {
       others.length > 0 && (
         <section class="more wrap" aria-labelledby="more-title">
@@ -218,6 +231,13 @@ const jsonLd = [
     color: var(--taupe);
     margin-bottom: 1.5rem;
     max-width: 42ch;
+  }
+
+  /* QUESTIONS about ordering, then MORE ELEMENTS */
+  .questions {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    padding-top: clamp(2rem, 4vw, 3rem);
+    border-top: 1px solid var(--line-ink);
   }
 
   /* MORE ELEMENTS: one line of the other pieces, with their photos */

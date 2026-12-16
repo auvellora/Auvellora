@@ -5,6 +5,7 @@ import type { APIRoute } from "astro";
 import { getElements, pieceText } from "../elements";
 import { EMAIL } from "../site";
 import { copy } from "../i18n/copy";
+import { FAQ, FAQ_ANCHOR } from "../faq";
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
@@ -17,6 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
       return `- [${e.data.name}](${abs(`/elements/${e.id}/`)}): ${p.type}. ${p.lead} (${facts}.)`;
     })
     .join("\n");
+  const questions = FAQ.map((f) => `- **${t(f.q)}** ${t(f.a)}`).join("\n");
 
   const text = `# Auvellora
 
@@ -27,6 +29,12 @@ Auvellora shapes found branches and reclaimed wood into handmade lighting, home 
 ## Elements (finished pieces)
 
 ${pieces}
+
+## Questions and answers
+
+${questions}
+
+(Also on the [home page](${abs(`/#${FAQ_ANCHOR}`)}).)
 
 ## Pages
 
