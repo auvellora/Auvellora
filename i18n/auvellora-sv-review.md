@@ -22,6 +22,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 10 (2026-12-16):** the Swedish questions and answers were revised by the owner's reviewer for more natural Swedish and search wording (English unchanged): FAQ-01, FAQ-03 and FAQ-07 to FAQ-20. FAQ-02, FAQ-04, FAQ-05 and FAQ-06 stay as they were.
 
+**Round 11 (2026-12-16):** the Instagram, Facebook, Pinterest and Etsy logos in the footer now open in a new tab. New line: SITE-07 (read out by screen readers).
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -115,6 +117,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **SITE-06** - Name of each making-of video, for search engines only (not shown on the page); {name} is replaced by the piece's name
 - EN: The making of {name}
 - SV: Så blir {name} till
+
+**SITE-07** - Added to the name of a link that opens in a new tab (the Instagram, Facebook, Pinterest and Etsy logos), read out by screen readers
+- EN: opens in a new tab
+- SV: öppnas i en ny flik
 
 **NAV-01** - Logo link label (for screen readers)
 - EN: Auvellora home

@@ -8,6 +8,9 @@ const lang = langOf(Astro.url);
 const t = copy(lang);
 const href = (path: string) => localePath(lang, path);
 const [footerLabel, legalLabel] = t.list("FOOT-07");
+// The logos open the profiles in a new tab, so the site stays open in this one;
+// screen readers hear that too ("Instagram (opens in a new tab)", SITE-07).
+const newTab = t("SITE-07");
 ---
 
 <footer class="foot">
@@ -35,14 +38,14 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
         <li class="foot-social">
           <!-- The logos in the footer's own colour. Screen readers say the
                names instead (FOOT-08 to FOOT-11); hovering shows them too. -->
-          <a href={SOCIAL.instagram} rel="me noopener" aria-label={t("FOOT-08")} title={t("FOOT-08")}>
+          <a href={SOCIAL.instagram} target="_blank" rel="me noopener" aria-label={`${t("FOOT-08")} (${newTab})`} title={t("FOOT-08")}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
               <rect x="1.6" y="1.6" width="20.8" height="20.8" rx="5.8" fill="none" stroke="currentColor" stroke-width="2.2" />
               <circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.2" />
               <circle cx="17.9" cy="6.1" r="1.4" fill="currentColor" />
             </svg>
           </a>
-          <a href={SOCIAL.facebook} rel="me noopener" aria-label={t("FOOT-09")} title={t("FOOT-09")}>
+          <a href={SOCIAL.facebook} target="_blank" rel="me noopener" aria-label={`${t("FOOT-09")} (${newTab})`} title={t("FOOT-09")}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
               <mask id="foot-fb-f" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
                 <rect width="24" height="24" fill="#fff" />
@@ -51,7 +54,7 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
               <circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#foot-fb-f)" />
             </svg>
           </a>
-          <a href={SOCIAL.pinterest} rel="me noopener" aria-label={t("FOOT-10")} title={t("FOOT-10")}>
+          <a href={SOCIAL.pinterest} target="_blank" rel="me noopener" aria-label={`${t("FOOT-10")} (${newTab})`} title={t("FOOT-10")}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
               <mask id="foot-pin-p" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
                 <rect width="24" height="24" fill="#fff" />
@@ -60,7 +63,7 @@ const [footerLabel, legalLabel] = t.list("FOOT-07");
               <circle cx="12" cy="12" r="12" fill="currentColor" mask="url(#foot-pin-p)" />
             </svg>
           </a>
-          <a href={SOCIAL.etsy} rel="me noopener" aria-label={t("FOOT-11")} title={t("FOOT-11")}>
+          <a href={SOCIAL.etsy} target="_blank" rel="me noopener" aria-label={`${t("FOOT-11")} (${newTab})`} title={t("FOOT-11")}>
             <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
               <!-- Like the Etsy app icon: Etsy's own wordmark cut out of a rounded square. -->
               <mask id="foot-etsy" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
