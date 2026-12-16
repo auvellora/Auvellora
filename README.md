@@ -121,7 +121,7 @@ The six pieces from the first, Latvian version of the site are kept in
 ## Contact details and the form
 
 The email address is set once in **`src/site.ts`** and used everywhere. So are
-the Instagram, Facebook and Pinterest addresses (`SOCIAL`): they're linked in the footer
+the Instagram, Facebook and Pinterest profiles and the Etsy shop (`SOCIAL`): they're linked in the footer
 and listed in the home page's structured data, which tells Google the profiles
 and the site are the same Auvellora.
 

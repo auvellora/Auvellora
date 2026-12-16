@@ -16,6 +16,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 7 (2026-12-16):** a fuller description of the site for Google and shared links, and names for the making-of videos that search engines read. Changed: SITE-02. New line: SITE-06. Re-check these lines in a second review if you like.
 
+**Round 8 (2026-12-16):** the footer also links to the Etsy shop with its logo. New line: FOOT-11 (brand name, the same in both languages).
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -181,6 +183,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **FOOT-10** - Name of the Pinterest logo in the footer, read out by screen readers and shown on hover (brand name, keep as it is)
 - EN: Pinterest
 - SV: Pinterest
+
+**FOOT-11** - Name of the Etsy logo in the footer (links to the Etsy shop), read out by screen readers and shown on hover (brand name, keep as it is)
+- EN: Etsy
+- SV: Etsy
 
 ---
 

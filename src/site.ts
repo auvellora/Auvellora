@@ -2,7 +2,7 @@
 
 export const EMAIL = "auvellora@gmail.com";
 
-// Social media profiles. Linked in the footer (labels FOOT-08 to FOOT-10 in
+// Social media profiles and the Etsy shop. Linked in the footer (labels FOOT-08 to FOOT-11 in
 // i18n/auvellora-sv-review.md) and named in the home page's structured data
 // ("sameAs"), so search engines know these profiles and this site are the
 // same Auvellora. Put https://auvellora.eu in each profile's website field too.
@@ -10,6 +10,7 @@ export const SOCIAL = {
   instagram: "https://www.instagram.com/auvellora/",
   facebook: "https://www.facebook.com/p/Auvellora-61573785141457/",
   pinterest: "https://www.pinterest.com/auvellora/",
+  etsy: "https://www.etsy.com/shop/AuvelloraDesign",
 };
 
 // ── LEGAL DETAILS ─────────────────────────────────────────────
