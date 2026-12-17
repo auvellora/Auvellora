@@ -24,6 +24,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 11 (2026-12-16):** the Instagram, Facebook, Pinterest and Etsy logos in the footer now open in a new tab. New line: SITE-07 (read out by screen readers).
 
+**Round 12 (2026-12-17):** FAQ-14 (how long it takes to make a piece) now gives the usual time, 1-3 weeks, in English and Swedish. The Swedish line follows the wording of Round 10; please review it.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -1345,8 +1347,8 @@ The home page shows all seven questions; each Element page shows the four about 
 - SV: Hur lång är tillverkningstiden?
 
 **FAQ-14** - Answer 4
-- EN: It depends on the piece, the wood and how much we adapt it. The estimated timing is in our offer, so you know it before you decide.
-- SV: Tillverkningstiden beror på vilket föremål du väljer, träets egenskaper och hur omfattande anpassningarna är. Den beräknade tidsplanen anges i offerten, så att du vet vad du kan förvänta dig innan du bestämmer dig.
+- EN: Most Elements take 1-3 weeks to make. A simple piece can be ready in under a week, while a larger or more adapted one can take longer. Your offer shows the estimated timing for your piece, including delivery, so you know what to expect before you decide.
+- SV: De flesta föremål i Elements tar 1-3 veckor att tillverka. Ett enkelt föremål kan vara klart på mindre än en vecka, medan ett större eller mer anpassat föremål kan ta längre tid. I offerten anges den beräknade tidsplanen för ditt föremål, inklusive leverans, så att du vet vad du kan förvänta dig innan du bestämmer dig.
 
 **FAQ-15** - Question 5
 - EN: Do you deliver to Sweden and other countries?
