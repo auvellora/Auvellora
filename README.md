@@ -74,6 +74,10 @@ either way, and it can be turned off there.
 check is a DNS record Cloudflare can add for you) > Sitemaps > `sitemap.xml`.
 Then test an Element page in Google's Rich Results Test.
 
+**6. Tell Bing.** Bing Webmaster Tools > Import from Google Search Console
+(done 2026-12-17: site, sitemap and all 22 pages submitted). Bing matters for
+AI search: ChatGPT search, Microsoft Copilot and DuckDuckGo use its results.
+
 `public/_headers` also sets the browser security rules (Content-Security-Policy
 and others) and long caching for fonts and code. Other hosts (Netlify, Vercel)
 can serve `dist/` too, but they ignore that file.
@@ -191,6 +195,12 @@ the message started.
   the rest. The words are FAQ-01 to FAQ-20 in the copy file (section 18); which
   questions go where is in `src/faq.ts`. Keep the answers factual: they repeat
   the Terms of Sale, the Story and the Interiors page.
+- **Telling Bing about changes (IndexNow)**: after a change is live, run
+  `bash tools/indexnow/ping.sh` (every page) or give it the changed paths,
+  e.g. `bash tools/indexnow/ping.sh /elements/rise/ /sv/elements/rise/`. Bing
+  (and Yandex, Seznam, Naver) then visit those pages again within days instead
+  of weeks. The text file named after the key in `public/` proves the site is
+  ours: keep it.
 - **Videos for search engines**: each making-of video is described in the
   page's structured data (VideoObject) and in `sitemap.xml`, with its name
   (SITE-06, "The making of Rise"), its description (the video's label), its
@@ -252,6 +262,7 @@ i18n/
 public/images/          photos, logos, branch marks; share/ = pictures for shared links
 public/videos/          the making-of videos and their first frames
 tools/share-cards/      makes the pictures in public/images/share/
+tools/indexnow/ping.sh  tells Bing which pages changed (run after a change is live)
 public/_headers         security + caching rules for Cloudflare Pages
 public/favicon.ico, apple-touch-icon.png, icon-*.png, site.webmanifest   site icons
 archive/                the first, Latvian collection
