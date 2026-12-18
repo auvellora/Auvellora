@@ -26,6 +26,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 12 (2026-12-17):** FAQ-14 (how long it takes to make a piece) now gives the usual time, 1-3 weeks, in English and Swedish. The Swedish line follows the wording of Round 10; please review it.
 
+**Round 13 (2026-12-18):** each making-of video now has its own page (section 19, VID-01 to VID-06), and its heading is SITE-06, which used to be for search engines only. Please review the new Swedish lines.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -116,7 +118,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Pause the video · Play the video
 - SV: Pausa videon · Spela upp videon
 
-**SITE-06** - Name of each making-of video, for search engines only (not shown on the page); {name} is replaced by the piece's name
+**SITE-06** - Name of each making-of video: the heading of its page (section 19) and its name for search engines; {name} is replaced by the piece's name
 - EN: The making of {name}
 - SV: Så blir {name} till
 
@@ -1373,3 +1375,31 @@ The home page shows all seven questions; each Element page shows the four about 
 **FAQ-20** - Answer 7
 - EN: Yes. Besides the Elements, we take commissions at any scale: a feature wall, shelving that runs the length of a room, a headboard, a stair, or a whole house. Send us a photo of the space and rough dimensions - that's where every project begins.
 - SV: Ja. Utöver kollektionen Elements tar vi oss an beställningsarbeten i alla storlekar. Det kan vara en fondvägg av återbrukat trä, en platsbyggd hylla, en sänggavel, en trappa eller inredning för ett helt hus. Skicka gärna ett foto av platsen och ungefärliga mått. Där börjar varje projekt.
+
+## 19. Making-of video pages (one per Element with a video: /elements/rise/making-of/)
+
+Each making-of video has its own page, so search engines can show it in their video results. The page heading is SITE-06 ("The making of Rise"); under it comes the video's description (for example RISE-09), then these lines.
+
+**VID-01** - Small label above the heading
+- EN: From the workshop
+- SV: Från verkstaden
+
+**VID-02** - Line under the video's description (also in the search description)
+- EN: Every piece is made by hand in Latvia, from wood we find ourselves.
+- SV: Varje föremål tillverkas för hand i Lettland, av trä som vi hittar själva.
+
+**VID-03** - Facts about the video; {length} is replaced by its length, e.g. 0:43
+- EN: Video, {length}, no sound
+- SV: Video, {length}, utan ljud
+
+**VID-04** - Button to the piece's page; {name} is the piece's name
+- EN: See {name}
+- SV: Se {name}
+
+**VID-05** - Heading above the other making-of videos
+- EN: More from the workshop
+- SV: Mer från verkstaden
+
+**VID-06** - Link under the video on each Element page, to its making-of page; {name} is the piece's name
+- EN: Watch the making of {name}
+- SV: Se hur {name} blir till

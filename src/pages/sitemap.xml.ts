@@ -1,27 +1,27 @@
 // /sitemap.xml - the list of pages search engines should index, in English
 // and Swedish, with each page linked to its other-language version, and the
-// making-of video on each page that has one (src/video.ts).
+// video on each making-of page (src/video.ts).
 // Built automatically: new Elements appear here as soon as they are shown.
 import type { APIRoute } from "astro";
 import { getElements, pieceText } from "../elements";
 import { LANGS, copy, localePath, type Lang } from "../i18n/copy";
-import { HOME_VIDEO, videoSitemap, type SiteVideo } from "../video";
+import { makingOfPath, videoSitemap, type SiteVideo } from "../video";
 
 const PAGES = ["/", "/elements/", "/interiors/", "/story/", "/contact/", "/privacy/", "/terms/"];
 
 export const GET: APIRoute = async ({ site }) => {
   const elements = await getElements();
-  const paths = [...PAGES, ...elements.map((e) => `/elements/${e.id}/`)];
+  const paths = [
+    ...PAGES,
+    ...elements.map((e) => `/elements/${e.id}/`),
+    ...elements.filter((e) => e.data.video).map((e) => makingOfPath(e.id)),
+  ];
   const abs = (p: string) => new URL(p, site).href;
 
-  // The video on a page, in that page's language.
+  // The video on a making-of page, in that page's language.
   const videoOn = (path: string, lang: Lang): SiteVideo | undefined => {
-    const t = copy(lang);
-    if (path === "/") {
-      return { ...HOME_VIDEO, name: t("SITE-06", { name: HOME_VIDEO.piece }), description: t(HOME_VIDEO.label) };
-    }
-    const entry = elements.find((e) => path === `/elements/${e.id}/`);
-    const video = entry && pieceText(entry, t).video;
+    const entry = elements.find((e) => path === makingOfPath(e.id));
+    const video = entry && pieceText(entry, copy(lang)).video;
     return video && { ...video, description: video.label };
   };
 

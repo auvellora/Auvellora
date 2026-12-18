@@ -6,7 +6,7 @@ import LoopVideo from "../../components/LoopVideo.astro";
 import Faq from "../../components/Faq.astro";
 import { getElements } from "../../elements";
 import { EMAIL, SOCIAL } from "../../site";
-import { HOME_VIDEO, videoJsonLd } from "../../video";
+import { HOME_VIDEO } from "../../video";
 import { FAQ_ANCHOR, faqJsonLd } from "../../faq";
 import { copy, langOf, langPaths, localePath } from "../../i18n/copy";
 
@@ -45,11 +45,8 @@ const jsonLd = [
     inLanguage: lang,
     publisher: { "@id": abs("/#organization") },
   },
-  // The video at the top of the page, so it can be found in video search.
-  videoJsonLd(
-    { ...HOME_VIDEO, name: t("SITE-06", { name: HOME_VIDEO.piece }), description: t(HOME_VIDEO.label) },
-    abs
-  ),
+  // The video at the top (Drift being made) is described to search engines on
+  // its own page, /elements/drift/making-of/ (src/video.ts).
   // The questions and answers further down the page (src/faq.ts).
   faqJsonLd(t),
 ];

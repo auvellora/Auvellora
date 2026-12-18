@@ -1,5 +1,9 @@
 // The making-of videos, described for search engines and AI assistants: as
-// structured data on the page (schema.org VideoObject) and in the sitemap.
+// structured data (schema.org VideoObject) and in the sitemap. Each video has
+// its own page, /elements/<piece>/making-of/, where it is the main thing on
+// the page: Google only shows videos in its results from pages like that
+// ("watch pages"). The same video also plays on the piece's page (and Drift's
+// on the home page), but only the making-of page describes it to search engines.
 // The length is read from the video file itself, so swapping a file in
 // public/videos/ needs no other change here.
 import { readFileSync } from "node:fs";
@@ -9,12 +13,12 @@ import { join } from "node:path";
  *  (`added:` in the Element's file). */
 export const VIDEOS_ADDED = "2026-12-15";
 
-/** The video at the top of the home page: Drift being made. */
+/** The video at the top of the home page: Drift being made (described to
+ *  search engines on Drift's making-of page). */
 export const HOME_VIDEO = {
   src: "/videos/drift-making.mp4",
   poster: "/videos/drift-making-poster.jpg",
   label: "HOME-06", // what it shows, in i18n/auvellora-sv-review.md
-  piece: "Drift", // for its name: "The making of Drift" (SITE-06)
 };
 
 export interface SiteVideo {
@@ -24,6 +28,9 @@ export interface SiteVideo {
   description: string; // what the video shows (its label)
   added?: string;
 }
+
+/** The address of a piece's making-of page (without the /sv/ for Swedish). */
+export const makingOfPath = (id: string) => `/elements/${id}/making-of/`;
 
 const lengths = new Map<string, number>();
 
@@ -41,6 +48,12 @@ export function videoSeconds(src: string): number {
   const seconds = Math.round(duration / timescale);
   lengths.set(src, seconds);
   return seconds;
+}
+
+/** A video's length as people write it: "0:43". */
+export function videoLength(src: string): string {
+  const s = videoSeconds(src);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
 const withTime = (date: string) => (/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T12:00:00+02:00` : date);

@@ -6,6 +6,7 @@ import { getElements, pieceText } from "../elements";
 import { EMAIL } from "../site";
 import { copy } from "../i18n/copy";
 import { FAQ, FAQ_ANCHOR } from "../faq";
+import { makingOfPath, videoLength } from "../video";
 
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
@@ -18,6 +19,11 @@ export const GET: APIRoute = async ({ site }) => {
       return `- [${e.data.name}](${abs(`/elements/${e.id}/`)}): ${p.type}. ${p.lead} (${facts}.)`;
     })
     .join("\n");
+  const videos = elements
+    .map((e) => ({ e, v: pieceText(e, t).video }))
+    .filter(({ v }) => v)
+    .map(({ e, v }) => `- [${v!.name}](${abs(makingOfPath(e.id))}): ${v!.label} (${videoLength(v!.src)}, no sound).`)
+    .join("\n");
   const questions = FAQ.map((f) => `- **${t(f.q)}** ${t(f.a)}`).join("\n");
 
   const text = `# Auvellora
@@ -29,6 +35,10 @@ Auvellora shapes found branches and reclaimed wood into handmade lighting, home 
 ## Elements (finished pieces)
 
 ${pieces}
+
+## Making-of videos
+
+${videos}
 
 ## Questions and answers
 

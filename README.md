@@ -201,11 +201,16 @@ the message started.
   (and Yandex, Seznam, Naver) then visit those pages again within days instead
   of weeks. The text file named after the key in `public/` proves the site is
   ours: keep it.
-- **Videos for search engines**: each making-of video is described in the
-  page's structured data (VideoObject) and in `sitemap.xml`, with its name
-  (SITE-06, "The making of Rise"), its description (the video's label), its
-  first frame and its length, which is read from the file itself
-  (`src/video.ts`). The home page video is set there too (`HOME_VIDEO`).
+- **Videos for search engines**: each making-of video has its own page,
+  `/elements/<piece>/making-of/` (`src/pages/[...lang]/elements/[slug]/making-of.astro`),
+  where the video is the main thing: Google only shows videos in its results
+  from pages like that. That page describes the video in its structured data
+  (VideoObject) and in `sitemap.xml`, with its name (SITE-06, "The making of
+  Rise"), its description (the video's label), its first frame and its
+  length, which is read from the file itself (`src/video.ts`). The same video
+  still plays on the piece's page, with a link to its making-of page (VID-06);
+  the home page video is set in `src/video.ts` (`HOME_VIDEO`). A new Element
+  with a `video:` gets its making-of page automatically.
 
 ## Still to check
 

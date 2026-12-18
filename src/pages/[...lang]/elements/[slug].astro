@@ -6,7 +6,7 @@ import LoopVideo from "../../../components/LoopVideo.astro";
 import Faq from "../../../components/Faq.astro";
 import { FAQ_ANCHOR, PIECE_FAQ } from "../../../faq";
 import { getElements, pieceText } from "../../../elements";
-import { videoJsonLd } from "../../../video";
+import { makingOfPath } from "../../../video";
 import { copy, langOf, langPaths, localePath } from "../../../i18n/copy";
 
 export async function getStaticPaths() {
@@ -70,8 +70,8 @@ const jsonLd = [
       { "@type": "ListItem", position: 3, name: d.name, item: pageUrl },
     ],
   },
-  // The making-of video, so it can be found in video search.
-  ...(p.video ? [videoJsonLd({ ...p.video, description: p.video.label }, abs)] : []),
+  // The making-of video is described on its own page (making-of.astro), where
+  // it is the main thing: search engines only show videos from pages like that.
 ];
 ---
 
@@ -87,6 +87,16 @@ const jsonLd = [
             <div class="pdp-figure pdp-figure--room">
               <LoopVideo src={p.video.src} poster={p.video.poster} label={p.video.label} ratio="4 / 5" />
             </div>
+          )
+        }
+        {
+          p.video && (
+            <a class="link-arrow pdp-watch" href={href(makingOfPath(entry.id))}>
+              {t("VID-06", { name: d.name })}
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 12h15M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
           )
         }
         {
@@ -185,6 +195,8 @@ const jsonLd = [
     overflow: hidden;
   }
   .pdp-figure img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+  /* "Watch the making of Rise", under the video */
+  .pdp-watch { justify-self: start; margin-top: -0.25rem; }
 
   .pdp-meta { position: sticky; top: 104px; }
   .pdp-meta h1 { font-size: var(--step-3); margin: 0.4rem 0 0.3rem; }
@@ -266,7 +278,7 @@ const jsonLd = [
     /* phone: main photo, then the text, then the room photo */
     .pdp-media { display: contents; }
     .pdp-figure { max-width: 480px; }
-    .pdp-figure--room { order: 1; }
+    .pdp-figure--room, .pdp-watch { order: 1; }
     .pdp-meta { position: static; }
     /* tablet and phone: the other pieces sit in one line that scrolls sideways */
     .more-grid {
