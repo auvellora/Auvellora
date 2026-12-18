@@ -134,15 +134,16 @@ p a:hover { text-decoration-color: var(--amber); }
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
-/* scroll-reveal (progressive; disabled without JS or with reduced motion) */
-.reveal { opacity: 0; transform: translateY(18px); }
-.js .reveal { transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+/* scroll-reveal (progressive): only hidden when scripts run (the "js" class is
+   set in the page head), so with scripts blocked every section stays visible;
+   off with reduced motion */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
 .reveal.is-in { opacity: 1; transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* ---------- shared page parts ---------- */

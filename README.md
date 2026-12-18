@@ -265,5 +265,5 @@ tools/share-cards/      makes the pictures in public/images/share/
 tools/indexnow/ping.sh  tells Bing which pages changed (run after a change is live)
 public/_headers         security + caching rules for Cloudflare Pages
 public/favicon.ico, apple-touch-icon.png, icon-*.png, site.webmanifest   site icons
-archive/                the first, Latvian collection
+archive/                the first, Latvian collection; unused-images/ = old pictures, not published
 ```

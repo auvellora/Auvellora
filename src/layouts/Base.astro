@@ -46,6 +46,9 @@ const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <!-- Scripts are on: lets the scroll-reveal hide sections before they appear
+         (without scripts nothing is hidden). Set here so nothing flickers. -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <title>{title}</title>
     <meta name="description" content={description} />
     {
@@ -93,8 +96,7 @@ const LOCALE = { en: "en_GB", sv: "sv_SE" } as const;
     <Footer />
 
     <script is:inline>
-      // Progressive enhancement: mark JS on, reveal on scroll (reduced-motion aware).
-      document.documentElement.classList.add("js");
+      // Progressive enhancement: reveal on scroll (reduced-motion aware).
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const els = document.querySelectorAll(".reveal");
       if (reduce || !("IntersectionObserver" in window)) {

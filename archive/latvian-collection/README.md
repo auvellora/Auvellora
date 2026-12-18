@@ -8,4 +8,5 @@ In October the site moved to English and to two Elements, Rise and Keeper
 Birzs's wording.
 
 To bring a piece back, translate it, copy it into `src/content/elements/` and
-add a photo to `public/images/`.
+add a photo to `public/images/` (the old photos, such as `aura.jpg` and
+`svece.jpg`, are in `archive/unused-images/`).
