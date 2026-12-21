@@ -27,6 +27,7 @@ export function pieceText(entry: CollectionEntry<"elements">, t: Copy) {
     alt: tx("alt", d.alt),
     tagline: tx("tagline", d.tagline),
     lead: tx("lead", d.lead),
+    description: d.description ? tx("description", d.description) : tx("lead", d.lead),
     text: opt("text", d.text),
     size: opt("size", d.size),
     materials: Array.isArray(d.materials)
@@ -34,7 +35,9 @@ export function pieceText(entry: CollectionEntry<"elements">, t: Copy) {
       : tx("materials", d.materials).split(" · "),
     light: opt("light", d.light),
     note: opt("note", d.note),
+    availability: opt("availability", d.availability),
     closing: d.closing ? tx("closing", d.closing) : t("PDP-06"),
+    button: d.button ? tx("button", d.button) : t("PDP-07"),
     title: d.pageTitle
       ? tx("pageTitle", d.pageTitle)
       : `${d.name} - ${d.seoTitle ?? `Handmade ${type.toLowerCase()}`} | Auvellora`,

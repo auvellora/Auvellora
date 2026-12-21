@@ -28,6 +28,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 13 (2026-12-18):** each making-of video now has its own page (section 19, VID-01 to VID-06), and its heading is SITE-06, which used to be for search engines only. Please review the new Swedish lines.
 
+**Round 14 (2026-12-21):** a fifth Element, Trinity, made for the Christmas giveaway. It has found its home, so its page says so and offers a similar piece instead of a price. New lines: CARD-13 to CARD-15, PDP-10 and TRIN-01 to TRIN-11 (section 9a). The owner supplied both languages except PDP-10 and TRIN-11, which are new: please review those two.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -204,7 +206,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 
 ---
 
-## 2. The four Elements (used on cards and on each piece's page)
+## 2. The Elements (used on cards and on each piece's page)
 
 **CARD-01** - Rise: type
 - EN: Floor lamp
@@ -254,6 +256,18 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Drift, a single piece of sea-washed wood hung from chains with six warm bulbs at different heights, over a dining table
 - SV: Drift, ett stycke havsslipat trä upphängt i kedjor över ett matbord, med sex glödlampor som ger varmt ljus på olika höjd
 
+**CARD-13** - Trinity: type
+- EN: Floor lamp
+- SV: Golvlampa
+
+**CARD-14** - Trinity: tagline
+- EN: Three lights. A little space for the things you love.
+- SV: Tre ljuskällor. En liten plats för det du tycker om.
+
+**CARD-15** - Photo description: Trinity in a living room (cards and Trinity page)
+- EN: Handmade Trinity wooden floor lamp with three spotlights and an integrated shelf in a warm Scandinavian interior.
+- SV: Handgjord golvlampa Trinity i trä med tre spotlights och en integrerad hylla i en varm skandinavisk inredning.
+
 ---
 
 ## 3. Labels on every piece's page
@@ -293,6 +307,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **PDP-09** - Link
 - EN: See all Elements
 - SV: Se hela Elements-kollektionen
+
+**PDP-10** - Spec label (used on Trinity, a piece that has found its home)
+- EN: Availability
+- SV: Tillgänglighet
 
 ---
 
@@ -577,6 +595,56 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **DRIFT-09** - Description of the video on the page (read out by screen readers)
 - EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
 - SV: Drift blir till i verkstaden: ett stycke drivved borras, förses med kablar och får glödlampor med varmt ljus
+
+---
+
+## 9a. Trinity page (Element 05)
+
+Trinity was made for the Christmas giveaway and has found its home, so this page has no price: it says the piece is taken (TRIN-06) and offers a similar one (TRIN-07, TRIN-08).
+
+**TRIN-01** - Page title
+- EN: Trinity - Handmade Wooden Floor Lamp | Auvellora
+- SV: Trinity - Handgjord golvlampa i trä | Auvellora
+
+**TRIN-02** - Search description (Google and shared links)
+- EN: Discover Trinity, a handmade wooden floor lamp with three spotlights and an integrated shelf. Crafted in Latvia and inspired by Nordic nature.
+- SV: Upptäck Trinity, en handgjord golvlampa i trä med tre spotlights och en integrerad hylla. Tillverkad i Lettland med inspiration från nordisk natur.
+
+**TRIN-03** - First paragraph
+- EN: A handmade wooden floor lamp crafted from a naturally curved branch, featuring three spotlights and an integrated round wooden shelf. The dark wood finish contrasts with the natural wood base, highlighting the branch's distinctive shape and texture.
+- SV: En handgjord golvlampa i trä, tillverkad av en naturligt böjd gren med tre spotlights och en integrerad rund trähylla. Den mörka träytan kontrasterar mot foten i naturligt trä och framhäver grenens karaktäristiska form och struktur.
+
+**TRIN-04** - Second paragraph
+- EN: Handcrafted in Latvia and inspired by Nordic nature, Trinity combines sculptural design with warm ambient lighting and everyday functionality. Its organic silhouette complements Scandinavian, Japandi and modern interiors with natural materials, whether placed beside a sofa, in a reading corner or along a hallway wall. The integrated shelf offers space for a small plant or decorative object.
+- SV: Trinity är handgjord i Lettland med inspiration från den nordiska naturen och förenar skulptural design med varm stämningsbelysning och praktisk funktion. Den organiska formen passar i skandinaviska, japandi-inspirerade och moderna inredningar med naturliga material, oavsett om lampan placeras bredvid soffan, i en läshörna eller längs en vägg i hallen. Den integrerade hyllan ger plats för en liten växt eller ett dekorativt föremål.
+
+**TRIN-05** - Materials
+- EN: Found branch · natural wood base · wooden shelf · metal light fixtures
+- SV: Upphittad gren · fot i naturligt trä · trähylla · armaturer i metall
+
+**TRIN-06** - Availability (spec row, under PDP-10)
+- EN: This piece was created for our Christmas giveaway and has already found its new home.
+- SV: Den här lampan skapades till vår jultävling och har redan hittat sitt nya hem.
+
+**TRIN-07** - Closing line, above the button
+- EN: Love this design? We can create a similar piece using another carefully selected branch.
+- SV: Tycker du om designen? Vi kan skapa en liknande lampa med en annan omsorgsfullt utvald gren.
+
+**TRIN-08** - Button (to the contact form)
+- EN: Request a similar piece
+- SV: Förfrågan om en liknande lampa
+
+**TRIN-09** - Photo description: studio shot
+- EN: Trinity wooden floor lamp with a naturally curved branch, three spotlights and a round wooden shelf.
+- SV: Golvlampan Trinity i trä med en naturligt böjd gren, tre spotlights och en rund trähylla.
+
+**TRIN-10** - Photo description: close-up
+- EN: Close-up of Trinity's natural wood texture, metal spotlight and integrated wooden shelf.
+- SV: Närbild av Trinitys naturliga trästruktur, spotlight i metall och integrerade trähylla.
+
+**TRIN-11** - Description of the video on the page (read out by screen readers, and on its making-of page)
+- EN: Trinity being made in the workshop: a branch is cut, stained dark and fitted with a shelf and three spotlights
+- SV: Trinity blir till i verkstaden: en gren kapas, betsas mörk och får en hylla och tre spotlights
 
 ---
 

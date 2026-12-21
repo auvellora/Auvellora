@@ -34,6 +34,9 @@
         "lead": {
           "$ref": "#/definitions/elements/properties/type"
         },
+        "description": {
+          "$ref": "#/definitions/elements/properties/type"
+        },
         "text": {
           "$ref": "#/definitions/elements/properties/type"
         },
@@ -59,7 +62,13 @@
         "note": {
           "$ref": "#/definitions/elements/properties/type"
         },
+        "availability": {
+          "$ref": "#/definitions/elements/properties/type"
+        },
         "closing": {
+          "$ref": "#/definitions/elements/properties/type"
+        },
+        "button": {
           "$ref": "#/definitions/elements/properties/type"
         },
         "morePhotos": {

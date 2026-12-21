@@ -32,6 +32,8 @@ const elements = defineCollection({
     alt: text,
     tagline: text, // one line under the name on cards
     lead: text, // one-paragraph intro on the piece's own page
+    // Search description (Google, shared links). Left out = the lead.
+    description: text.optional(),
     // Second paragraph. Left out = the Markdown text below the front-matter.
     text: text.optional(),
     size: text.optional(), // left out = no size row
@@ -39,9 +41,16 @@ const elements = defineCollection({
     materials: z.union([text, z.array(z.string())]),
     light: text.optional(),
     note: text.optional(), // e.g. "Indoor use"
+    // For a piece that is no longer available (sold, given away): a line
+    // saying so, shown as an "Availability" row (PDP-10). The "Price on
+    // request" line is then left out, and search engines and AI assistants are
+    // told the same (structured data, llms.txt). Left out = available to order.
+    availability: text.optional(),
     // Line above the "Ask about this piece" button. Left out = the shared one
     // (PDP-06): "Every piece is one of a kind. We choose the branch together."
     closing: text.optional(),
+    // The button's words. Left out = "Ask about this piece" (PDP-07).
+    button: text.optional(),
     // Further photos on the piece's page, in order (studio shot, close-ups).
     morePhotos: z.array(z.object({ src: z.string(), alt: text })).optional(),
     // Video of the piece being made, shown silently on a loop after the main

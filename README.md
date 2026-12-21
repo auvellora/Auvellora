@@ -104,8 +104,15 @@ the copy file (type, tagline, description, size, materials, light...). To add a
 piece, copy a file, drop a photo in `public/images/`, add its lines to the copy
 file and put their IDs in the new file. Plain English words also work in place
 of an ID: they are then shown in both languages until they are translated, and
-the build warns about it. The home page, the Elements page and the piece's own
-page update on the next build.
+the build warns about it. The home page (up to six pieces), the Elements page
+and the piece's own page update on the next build.
+
+A piece that is no longer available (sold, given away) stays on the site with
+`availability:` set, like `trinity.md`: its page shows an "Availability" row
+with that line instead of "Price on request", `button:` changes the button's
+words (for example "Request a similar piece"), and search engines and AI
+assistants are told the same. `description:` sets its own Google description
+(left out = the first paragraph).
 
 The `concept-*.md` files hold placeholder pieces from the approved copy. They
 have `hidden: true`, so they appear nowhere on the site. When a piece is made

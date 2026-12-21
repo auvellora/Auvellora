@@ -28,6 +28,7 @@ CARDS=(
   "keeper|Keeper|/images/interiors-keeper.jpg"
   "bond|Bond|/images/bond-room.jpg"
   "drift|Drift|/images/drift-room.jpg"
+  "trinity|Trinity|/images/trinity-room.jpg"
   "interiors||/images/interiors-keeper.jpg"
   "story||/images/drift-room.jpg"
 )

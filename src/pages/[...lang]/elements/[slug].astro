@@ -36,15 +36,18 @@ const d = entry.data;
 const p = pieceText(entry, t);
 const { Content } = await render(entry);
 const ask = href(`/contact/?interest=element&piece=${encodeURIComponent(d.name)}`);
-const [sizeLabel, materialsLabel, lightLabel, noteLabel] = ["PDP-01", "PDP-02", "PDP-03", "PDP-04"].map((id) => t(id));
+const [sizeLabel, materialsLabel, lightLabel, noteLabel, availabilityLabel] = ["PDP-01", "PDP-02", "PDP-03", "PDP-04", "PDP-10"].map((id) => t(id));
 // Search: page title, and structured data (schema.org) that Google and AI
-// assistants read to understand what the piece is. No price: it's on request.
+// assistants read to understand what the piece is. No price and no offer:
+// prices are on request, and a piece that has found its home (availability)
+// isn't for sale at all, which its availability line says in words.
 const abs = (path: string) => new URL(path, Astro.site).href;
 const pageUrl = abs(Astro.url.pathname);
 const specs = [
   p.size && [sizeLabel, p.size],
   p.light && [lightLabel, p.light],
   p.note && [noteLabel, p.note],
+  p.availability && [availabilityLabel, p.availability],
 ].filter(Boolean) as [string, string][];
 const jsonLd = [
   {
@@ -75,7 +78,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={p.title} description={p.lead} image={d.shareImage ?? d.image} jsonLd={jsonLd}>
+<Base title={p.title} description={p.description} image={d.shareImage ?? d.image} jsonLd={jsonLd}>
   <article class="pdp section section-bone">
     <div class="wrap pdp-grid">
       <div class="pdp-media">
@@ -141,11 +144,17 @@ const jsonLd = [
               <dd>{p.note}</dd>
             </div>
           )}
+          {p.availability && (
+            <div>
+              <dt>{availabilityLabel}</dt>
+              <dd>{p.availability}</dd>
+            </div>
+          )}
         </dl>
 
-        <p class="price">{t("PDP-05")}</p>
+        {!p.availability && <p class="price">{t("PDP-05")}</p>}
         <p class="unique">{p.closing}</p>
-        <a class="btn btn--solid" href={ask}>{t("PDP-07")}</a>
+        <a class="btn btn--solid" href={ask}>{p.button}</a>
       </div>
     </div>
 
