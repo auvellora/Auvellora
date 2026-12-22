@@ -36,6 +36,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 17 (2026-12-22):** the link next to the main button at the top of the home page now goes straight to the contact form instead of the Interiors page. Changed: HOME-05 (same words as NAV-09).
 
+**Round 19 (2026-12-22):** a new video at the top of the home page, from the forest to the workshop (before: Drift being made). Changed: HOME-06, its description for screen readers.
+
 **Round 18 (2026-12-22):** the two buttons to the contact form (phone menu and top of the home page) read "Get in touch" instead of "Send an enquiry". Changed: NAV-09 and HOME-05. The Swedish uses "Hör av dig", as for "Start a conversation" elsewhere on the site.
 
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
@@ -360,9 +362,9 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Get in touch
 - SV: Hör av dig
 
-**HOME-06** - Description of the top video on the home page (read out by screen readers)
-- EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
-- SV: Drift blir till i verkstaden: ett stycke drivved borras, förses med kablar och får glödlampor med varmt ljus
+**HOME-06** - Description of the top video on the home page (read out by screen readers; the video changed on 2026-12-22)
+- EN: From forest to workshop: branches are found and carried out of the woods, then shaped, sanded and finished by hand, until one becomes a lamp that glows
+- SV: Från skog till verkstad: grenar hittas och bärs ut ur skogen, formas, slipas och behandlas för hand, tills en av dem blir en lampa som lyser
 
 **HOME-07** - Statement
 - EN: We invent nothing. The form is already there, shaped by wind, weather, and time. We find the right piece of wood, clean it by hand, and give it new life - sometimes as a single lamp, sometimes as an entire room.

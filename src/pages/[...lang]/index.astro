@@ -48,8 +48,9 @@ const jsonLd = [
     inLanguage: lang,
     publisher: { "@id": abs("/#organization") },
   },
-  // The video at the top (Drift being made) is described to search engines on
-  // its own page, /elements/drift/making-of/ (src/video.ts).
+  // The video at the top (from forest to workshop) shows no one piece, so it
+  // isn't described to search engines; each piece's video is, on its
+  // making-of page (src/video.ts).
   // The questions and answers further down the page (src/faq.ts).
   faqJsonLd(t),
 ];
@@ -79,7 +80,7 @@ const [com1, com2] = t.lines("HOME-22");
         </div>
       </div>
       <div class="hero-figure">
-        <!-- Drift being made: silent, on a loop (src/components/LoopVideo.astro).
+        <!-- From forest to workshop: silent, on a loop (src/components/LoopVideo.astro).
              Which video it is: HOME_VIDEO in src/video.ts. -->
         <LoopVideo src={HOME_VIDEO.src} poster={HOME_VIDEO.poster} label={t(HOME_VIDEO.label)} />
       </div>

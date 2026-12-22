@@ -222,7 +222,10 @@ the message started.
   Rise"), its description (the video's label), its first frame and its
   length, which is read from the file itself (`src/video.ts`). The same video
   still plays on the piece's page, with a link to its making-of page (VID-06);
-  the home page video is set in `src/video.ts` (`HOME_VIDEO`). A new Element
+  the home page video is set in `src/video.ts` (`HOME_VIDEO`): since
+  2026-12-22 a short mix from forest to workshop (`home.mp4`, 720 x 960,
+  about 5 MB), which shows no one piece and so isn't described to search
+  engines. A new Element
   with a `video:` gets its making-of page automatically.
 
 ## Still to check

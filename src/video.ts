@@ -13,11 +13,13 @@ import { join } from "node:path";
  *  (`added:` in the Element's file). */
 export const VIDEOS_ADDED = "2026-12-15";
 
-/** The video at the top of the home page: Drift being made (described to
- *  search engines on Drift's making-of page). */
+/** The video at the top of the home page: from the forest to the workshop,
+ *  a short mix of how the pieces are made (since 2026-12-22; before, Drift
+ *  being made). It shows no one piece, so it isn't described to search
+ *  engines: each piece's own video is, on its making-of page. */
 export const HOME_VIDEO = {
-  src: "/videos/drift-making.mp4",
-  poster: "/videos/drift-making-poster.jpg",
+  src: "/videos/home.mp4",
+  poster: "/videos/home-poster.jpg",
   label: "HOME-06", // what it shows, in i18n/auvellora-sv-review.md
 };
 
