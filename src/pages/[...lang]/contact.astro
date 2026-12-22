@@ -27,7 +27,7 @@ const msgs = {
   subject: t("FORM-12"), // "Enquiry: {topic} (from {name})"
   opened: t("FORM-13"),
   sending: t("FORM-14"),
-  thanks: t("FORM-15"),
+  thanks: t("FORM-15"), // "Thank you, {name}. We'll reply to {their email}..." 
   failed: t("FORM-16"),
   // Subject of the email that reaches Auvellora through the form service:
   // always in English, marked [SV] when the enquiry came from the Swedish site.
@@ -113,6 +113,17 @@ const msgs = {
         <p class="form-privacy">
           {before}<a href={localePath(lang, "/privacy/")}>{linked}</a>{after}
         </p>
+
+        <!-- Shown in place of the form once the message has been sent -->
+        <div class="sent" id="form-sent" hidden>
+          <svg class="sent-mark" viewBox="0 0 52 52" aria-hidden="true">
+            <circle cx="26" cy="26" r="24" />
+            <path d="M15 27l7 7 15-16" />
+          </svg>
+          <h2 class="sent-title" tabindex="-1" aria-describedby="sent-text">{t("FORM-17")}</h2>
+          <p class="sent-text" id="sent-text"></p>
+          <button class="btn sent-again" type="button">{t("FORM-18")}</button>
+        </div>
       </form>
     </div>
   </section>
@@ -123,9 +134,30 @@ const msgs = {
     const form = document.getElementById("enquiry");
     if (!form) return;
     const note = document.getElementById("form-note");
+    const idle = note.textContent; // "We usually reply within 1-2 business days."
+    const sent = document.getElementById("form-sent");
+    const send = form.querySelector('button[type="submit"]');
     const field = (n) => form.elements.namedItem(n);
     const params = new URLSearchParams(location.search);
     const fill = (text, values) => text.replace(/\{([a-z ]+)\}/g, (all, k) => values[k] ?? all);
+
+    // Sent: the form makes way for a large "Your message has been sent" with a
+    // check mark, the visitor's name and the address the reply will go to.
+    const showSent = (name, email) => {
+      document.getElementById("sent-text").textContent = fill(msgs.thanks, { name, "their email": email });
+      note.textContent = idle;
+      note.classList.remove("is-error");
+      form.classList.add("is-sent");
+      sent.hidden = false;
+      const title = sent.querySelector(".sent-title");
+      title.focus({ preventScroll: true });
+      sent.scrollIntoView({ block: "center" });
+    };
+    sent.querySelector(".sent-again").addEventListener("click", () => {
+      sent.hidden = true;
+      form.classList.remove("is-sent");
+      field("name").focus();
+    });
 
     // Arriving from "Ask about Rise" or "Start a conversation" on Interiors:
     // pre-select the topic and start the message.
@@ -148,7 +180,7 @@ const msgs = {
       // A robot filled in the hidden spam trap: pretend all went well, send nothing.
       if (field("_gotcha").value !== "") {
         form.reset();
-        note.textContent = msgs.thanks;
+        showSent(name, email);
         return;
       }
 
@@ -163,7 +195,11 @@ const msgs = {
       }
 
       // Form service set (e.g. Formspree): send in the background.
+      const label = send.textContent;
+      send.disabled = true;
+      send.textContent = msgs.sending;
       note.textContent = msgs.sending;
+      note.classList.remove("is-error");
       try {
         const data = new FormData(form);
         const inboxTopic = msgs.inboxTopics[field("interest").value] || topic;
@@ -175,9 +211,14 @@ const msgs = {
         });
         if (!res.ok) throw new Error(String(res.status));
         form.reset();
-        note.textContent = msgs.thanks;
+        showSent(name, email);
       } catch {
+        // Not sent: say so clearly, and keep what they wrote.
         note.textContent = msgs.failed;
+        note.classList.add("is-error");
+      } finally {
+        send.disabled = false;
+        send.textContent = label;
       }
     });
   })();
@@ -200,6 +241,7 @@ const msgs = {
   .muted { color: var(--taupe); font-size: var(--step--1); max-width: 36ch; line-height: 1.6; }
 
   .form {
+    scroll-margin-top: 96px; /* "Send an enquiry" in the phone menu lands here, below the header */
     background: var(--bone-2);
     padding: clamp(1.5rem, 4vw, 2.5rem);
     border-radius: var(--radius);
@@ -232,12 +274,66 @@ const msgs = {
     box-shadow: 0 0 0 3px rgba(197, 138, 61, 0.22);
   }
   .form .btn { margin-top: 0.5rem; }
+  .form button[disabled] { opacity: 0.7; cursor: progress; }
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .form-note { font-size: var(--step--1); color: var(--taupe); margin-top: 1rem; }
   .form-privacy { font-size: var(--step--1); color: var(--taupe); margin-top: 0.35rem; }
   .form-privacy a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--amber); }
+  .form-note.is-error {
+    color: var(--ink);
+    font-size: var(--step-0);
+    background: rgba(197, 138, 61, 0.14);
+    border-left: 3px solid var(--amber);
+    padding: 0.8rem 1rem;
+  }
+
+  /* SENT: the confirmation that takes the form's place */
+  .form.is-sent > :not(.sent) { display: none; }
+  .sent {
+    text-align: center;
+    padding: clamp(1.75rem, 6vw, 3.5rem) 0.5rem;
+    animation: sent-in 0.6s var(--ease) both;
+  }
+  .sent-mark { display: block; width: 68px; height: 68px; margin: 0 auto 1.4rem; }
+  .sent-mark circle,
+  .sent-mark path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .sent-mark circle {
+    stroke: var(--amber);
+    stroke-width: 2;
+    stroke-dasharray: 151;
+    stroke-dashoffset: 151;
+    animation: sent-draw 0.8s var(--ease) 0.1s forwards;
+  }
+  .sent-mark path {
+    stroke: var(--ink);
+    stroke-width: 2.6;
+    stroke-dasharray: 34;
+    stroke-dashoffset: 34;
+    animation: sent-draw 0.45s var(--ease) 0.7s forwards;
+  }
+  .sent-title {
+    font-family: var(--serif);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    outline: none;
+  }
+  .sent-text {
+    max-width: 40ch;
+    margin: 0 auto 1.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+  .form .sent-again { margin-top: 0; }
+  @keyframes sent-in { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes sent-draw { to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) {
+    .sent, .sent-mark circle, .sent-mark path { animation: none; stroke-dashoffset: 0; }
+  }
 
   @media (max-width: 860px) {
     .contact-grid { grid-template-columns: 1fr; }
+    /* phone and tablet: the form first, then the email and reply details */
+    .form { order: -1; }
   }
 </style>

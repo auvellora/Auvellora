@@ -83,6 +83,8 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
         ))
       }
     </ul>
+    <!-- Straight to the form on the Contact page -->
+    <a class="btn btn--solid mobile-cta" href={localePath(lang, "/contact/#enquiry")}>{t("NAV-09")}</a>
   </nav>
 </header>
 
@@ -199,13 +201,20 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
     border-top: 1px solid var(--line-ink);
   }
   .site-head--dark .mobile-nav { border-top: 1px solid var(--line-bone); }
-  .mobile-nav ul { list-style: none; padding: 0.5rem var(--gutter) 1.25rem; }
-  .mobile-nav a {
+  .mobile-nav ul { list-style: none; padding: 0.5rem var(--gutter) 1rem; }
+  .mobile-nav li a {
     display: block;
     font-family: var(--serif);
     font-size: var(--step-1);
     padding: 0.6rem 0;
   }
+  .mobile-cta {
+    display: flex;
+    justify-content: center;
+    margin: 0 var(--gutter) 1.5rem;
+  }
+  .site-head--dark .mobile-cta { background: var(--bone); color: var(--ink); border-color: var(--bone); }
+  .site-head--dark .mobile-cta:hover { background: var(--amber); border-color: var(--amber); }
 
   @media (max-width: 720px) {
     .nav { display: none; }
@@ -224,6 +233,13 @@ const wordmark = dark ? "/images/wordmark-bone.svg" : "/images/wordmark-ink.svg"
       const open = toggle.getAttribute("aria-expanded") === "true";
       toggle.setAttribute("aria-expanded", String(!open));
       menu.hidden = open;
+    });
+    // A link in the phone menu closes it (on the Contact page the button only scrolls).
+    menu.addEventListener("click", (ev) => {
+      if (ev.target.closest("a")) {
+        toggle.setAttribute("aria-expanded", "false");
+        menu.hidden = true;
+      }
     });
   })();
 </script>

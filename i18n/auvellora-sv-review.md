@@ -32,6 +32,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 15 (2026-12-22):** Drift has been sold. It stays on the site with a "Sold" label on its cards and page, a line saying it has found its new home, and a button to the pieces still available, instead of the price line and the button to the contact form. New lines: PDP-11 to PDP-13 (section 3). Please review the Swedish.
 
+**Round 16 (2026-12-22):** the phone menu has a button straight to the contact form (NAV-09), and once a message is sent the form makes way for a clear confirmation: a heading (FORM-17), a thank-you with the visitor's name and email address (FORM-15, changed) and a button to write another message (FORM-18). Please review the Swedish.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -161,6 +163,10 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 **NAV-08** - Language switch (new: label for screen readers, then the two choices)
 - EN: Language · English · Swedish
 - SV: Språk · Engelska · Svenska
+
+**NAV-09** - Button at the bottom of the phone menu, straight to the contact form
+- EN: Send an enquiry
+- SV: Skicka en förfrågan
 
 **FOOT-01** - Footer tagline, line 1
 - EN: Objects and interiors from reclaimed wood.
@@ -960,13 +966,21 @@ Trinity was made for the Christmas giveaway and has found its home, so this page
 - EN: Sending…
 - SV: Skickar…
 
-**FORM-15** - Status message after sending
-- EN: Thank you. We'll get back to you within 1-2 business days.
-- SV: Tack! Vi hör av oss inom 1-2 arbetsdagar.
+**FORM-15** - Text under the heading once the message is sent (FORM-17); {name} and {their email} are what the visitor typed in
+- EN: Thank you, {name}. We'll reply to {their email} within 1-2 business days.
+- SV: Tack, {name}! Vi hör av oss till {their email} inom 1-2 arbetsdagar.
 
 **FORM-16** - Status message if sending fails
 - EN: That didn't go through. Please write to {email} instead.
 - SV: Det gick inte att skicka. Skriv gärna till {email} i stället.
+
+**FORM-17** - Heading shown in place of the form once the message is sent
+- EN: Your message has been sent.
+- SV: Ditt meddelande har skickats.
+
+**FORM-18** - Button under the confirmation, to write another message
+- EN: Send another message
+- SV: Skicka ett nytt meddelande
 
 ---
 
