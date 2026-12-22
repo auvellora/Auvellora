@@ -34,6 +34,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 16 (2026-12-22):** the phone menu has a button straight to the contact form (NAV-09), and once a message is sent the form makes way for a clear confirmation: a heading (FORM-17), a thank-you with the visitor's name and email address (FORM-15, changed) and a button to write another message (FORM-18). Please review the Swedish.
 
+**Round 17 (2026-12-22):** the link next to the main button at the top of the home page now goes straight to the contact form instead of the Interiors page. Changed: HOME-05 (same words as NAV-09).
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -352,9 +354,9 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: See the Elements
 - SV: Upptäck Elements
 
-**HOME-05** - Link
-- EN: Explore Interiors
-- SV: Utforska interiörer
+**HOME-05** - Link next to the main button at the top, straight to the contact form (until 2026-12-22 it read "Explore Interiors" and led to the Interiors page)
+- EN: Send an enquiry
+- SV: Skicka en förfrågan
 
 **HOME-06** - Description of the top video on the home page (read out by screen readers)
 - EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
