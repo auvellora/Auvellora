@@ -36,6 +36,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 17 (2026-12-22):** the link next to the main button at the top of the home page now goes straight to the contact form instead of the Interiors page. Changed: HOME-05 (same words as NAV-09).
 
+**Round 18 (2026-12-22):** the two buttons to the contact form (phone menu and top of the home page) read "Get in touch" instead of "Send an enquiry". Changed: NAV-09 and HOME-05. The Swedish uses "Hör av dig", as for "Start a conversation" elsewhere on the site.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -166,9 +168,9 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Language · English · Swedish
 - SV: Språk · Engelska · Svenska
 
-**NAV-09** - Button at the bottom of the phone menu, straight to the contact form
-- EN: Send an enquiry
-- SV: Skicka en förfrågan
+**NAV-09** - Button at the bottom of the phone menu, straight to the contact form (shown in capitals)
+- EN: Get in touch
+- SV: Hör av dig
 
 **FOOT-01** - Footer tagline, line 1
 - EN: Objects and interiors from reclaimed wood.
@@ -354,9 +356,9 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: See the Elements
 - SV: Upptäck Elements
 
-**HOME-05** - Link next to the main button at the top, straight to the contact form (until 2026-12-22 it read "Explore Interiors" and led to the Interiors page)
-- EN: Send an enquiry
-- SV: Skicka en förfrågan
+**HOME-05** - Link next to the main button at the top, straight to the contact form (until 2026-12-22 it read "Explore Interiors" and led to the Interiors page; shown in capitals)
+- EN: Get in touch
+- SV: Hör av dig
 
 **HOME-06** - Description of the top video on the home page (read out by screen readers)
 - EN: Drift being made in the workshop: a length of driftwood is drilled, wired and hung with warm bulbs
