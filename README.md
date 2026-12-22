@@ -114,6 +114,12 @@ words (for example "Request a similar piece"), and search engines and AI
 assistants are told the same. `description:` sets its own Google description
 (left out = the first paragraph).
 
+A sold piece gets `sold: true`, like `drift.md`: a "Sold" label on its cards
+and page, no "Price on request", the line "This one-of-a-kind element has found
+its new home." above the button, and the button "Explore available elements"
+to the Elements page (copy lines PDP-11 to PDP-13). Its page, photos, words,
+address and Google title stay as they were.
+
 The `concept-*.md` files hold placeholder pieces from the approved copy. They
 have `hidden: true`, so they appear nowhere on the site. When a piece is made
 and photographed, give it a name, a photo and its lines in the copy file, and

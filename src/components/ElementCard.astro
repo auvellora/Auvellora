@@ -10,12 +10,14 @@ interface Props {
 const { entry, index } = Astro.props;
 const lang = langOf(Astro.url);
 const p = pieceText(entry, copy(lang));
+// Sold pieces carry a small "Sold" label on the photo.
 const num = index != null ? String(index + 1).padStart(2, "0") : undefined;
 ---
 
 <a class="card reveal" href={localePath(lang, `/elements/${entry.id}/`)}>
   <div class="card-figure">
     <img src={entry.data.image} alt={p.alt} width="1000" height="1250" loading="lazy" />
+    {p.sold && <span class="tag-sold card-sold">{p.sold}</span>}
   </div>
   <div class="card-meta">
     <div class="card-head">
@@ -46,6 +48,14 @@ const num = index != null ? String(index + 1).padStart(2, "0") : undefined;
     transition: transform 0.8s var(--ease);
   }
   .card:hover .card-figure img { transform: scale(1.035); }
+  .card-sold {
+    position: absolute;
+    top: 0.85rem;
+    left: 0.85rem;
+    background: var(--bone-2);
+    border-color: transparent;
+    box-shadow: 0 1px 10px rgba(30, 26, 23, 0.12);
+  }
   .card:focus-visible { outline-offset: 6px; }
 
   .card-meta { padding-top: 1rem; }

@@ -17,7 +17,11 @@ export const GET: APIRoute = async ({ site }) => {
       const p = pieceText(e, t);
       const facts = [p.size, p.materials.join(", "), p.light].filter(Boolean).join("; ");
       // A piece that has found its home says so, with the offer of a similar one.
-      const taken = p.availability ? ` Not available: ${p.availability} ${p.closing}` : "";
+      const taken = p.sold
+        ? ` Sold: ${p.closing}`
+        : p.availability
+          ? ` Not available: ${p.availability} ${p.closing}`
+          : "";
       return `- [${e.data.name}](${abs(`/elements/${e.id}/`)}): ${p.type}. ${p.lead} (${facts}.)${taken}`;
     })
     .join("\n");

@@ -36,8 +36,10 @@ export function pieceText(entry: CollectionEntry<"elements">, t: Copy) {
     light: opt("light", d.light),
     note: opt("note", d.note),
     availability: opt("availability", d.availability),
-    closing: d.closing ? tx("closing", d.closing) : t("PDP-06"),
-    button: d.button ? tx("button", d.button) : t("PDP-07"),
+    // A sold piece (sold: true) says so and points to the pieces still available.
+    sold: d.sold ? t("PDP-11") : undefined,
+    closing: d.sold ? t("PDP-12") : d.closing ? tx("closing", d.closing) : t("PDP-06"),
+    button: d.sold ? t("PDP-13") : d.button ? tx("button", d.button) : t("PDP-07"),
     title: d.pageTitle
       ? tx("pageTitle", d.pageTitle)
       : `${d.name} - ${d.seoTitle ?? `Handmade ${type.toLowerCase()}`} | Auvellora`,

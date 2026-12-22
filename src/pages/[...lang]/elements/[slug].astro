@@ -35,7 +35,8 @@ const href = (path: string) => localePath(lang, path);
 const d = entry.data;
 const p = pieceText(entry, t);
 const { Content } = await render(entry);
-const ask = href(`/contact/?interest=element&piece=${encodeURIComponent(d.name)}`);
+// The button: to the contact form, or for a sold piece to the Elements page.
+const ask = p.sold ? href("/elements/") : href(`/contact/?interest=element&piece=${encodeURIComponent(d.name)}`);
 const [sizeLabel, materialsLabel, lightLabel, noteLabel, availabilityLabel] = ["PDP-01", "PDP-02", "PDP-03", "PDP-04", "PDP-10"].map((id) => t(id));
 // Search: page title, and structured data (schema.org) that Google and AI
 // assistants read to understand what the piece is. No price and no offer:
@@ -112,7 +113,10 @@ const jsonLd = [
       </div>
 
       <div class="pdp-meta">
-        <p class="eyebrow">{p.type}</p>
+        <div class="pdp-kicker">
+          <p class="eyebrow">{p.type}</p>
+          {p.sold && <span class="tag-sold">{p.sold}</span>}
+        </div>
         <h1>{d.name}</h1>
         <p class="pdp-tagline">{p.tagline}</p>
 
@@ -152,7 +156,7 @@ const jsonLd = [
           )}
         </dl>
 
-        {!p.availability && <p class="price">{t("PDP-05")}</p>}
+        {!p.availability && !p.sold && <p class="price">{t("PDP-05")}</p>}
         <p class="unique">{p.closing}</p>
         <a class="btn btn--solid" href={ask}>{p.button}</a>
       </div>
@@ -208,6 +212,7 @@ const jsonLd = [
   .pdp-watch { justify-self: start; margin-top: -0.25rem; }
 
   .pdp-meta { position: sticky; top: 104px; }
+  .pdp-kicker { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem 1rem; }
   .pdp-meta h1 { font-size: var(--step-3); margin: 0.4rem 0 0.3rem; }
   .pdp-tagline {
     font-family: var(--serif);

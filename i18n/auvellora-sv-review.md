@@ -30,6 +30,8 @@ This file holds the complete English text of the Auvellora website with a Swedis
 
 **Round 14 (2026-12-21):** a fifth Element, Trinity, made for the Christmas giveaway. It has found its home, so its page says so and offers a similar piece instead of a price. New lines: CARD-13 to CARD-15, PDP-10 and TRIN-01 to TRIN-11 (section 9a). The owner supplied both languages except PDP-10 and TRIN-11, which are new: please review those two.
 
+**Round 15 (2026-12-22):** Drift has been sold. It stays on the site with a "Sold" label on its cards and page, a line saying it has found its new home, and a button to the pieces still available, instead of the price line and the button to the contact form. New lines: PDP-11 to PDP-13 (section 3). Please review the Swedish.
+
 How to use it: upload or paste this whole file into ChatGPT, Gemini or another AI tool together with the prompt below. Collect the suggested changes (by ID), and ideally have a native Swedish speaker make the final call.
 
 ---
@@ -312,6 +314,18 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Availability
 - SV: Tillgänglighet
 
+**PDP-11** - Label on the photo of a sold piece's cards and next to its type on its page (shown in capitals: SOLD)
+- EN: Sold
+- SV: Såld
+
+**PDP-12** - Line above the button on a sold piece's page (used on Drift)
+- EN: This one-of-a-kind element has found its new home.
+- SV: Det här unika föremålet har hittat sitt nya hem.
+
+**PDP-13** - Button on a sold piece's page, to the Elements page (used on Drift)
+- EN: Explore available elements
+- SV: Utforska tillgängliga föremål
+
 ---
 
 ## 4. Home page
@@ -584,7 +598,7 @@ How to use it: upload or paste this whole file into ChatGPT, Gemini or another A
 - EN: Warm white LED · 2500-3000 K
 - SV: Varmvit LED · 2500-3000 K
 
-**DRIFT-07** - Closing line
+**DRIFT-07** - Closing line (not shown while Drift is sold: PDP-12 takes its place)
 - EN: Every piece is one of a kind. Shaped by nature, finished by hand.
 - SV: Varje föremål är unikt. Format av naturen, färdigställt för hand.
 

@@ -59,6 +59,11 @@ const elements = defineCollection({
     // engines ("2026-12-20"; left out = 2026-12-15). Files go in
     // public/videos/; see the README.
     video: z.object({ src: z.string(), poster: z.string(), label: text, added: z.string().optional() }).optional(),
+    // true = sold: a "Sold" label on its cards and page (PDP-11), no "Price on
+    // request" line, the line above the button says it has found its new home
+    // (PDP-12) and the button leads to the Elements page (PDP-13) instead of the
+    // contact form. The page, photos and words stay as they are.
+    sold: z.boolean().default(false),
     // true = kept ready but not shown anywhere on the site.
     hidden: z.boolean().default(false),
   }),

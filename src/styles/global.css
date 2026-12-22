@@ -85,6 +85,21 @@ p a:hover { text-decoration-color: var(--amber); }
 }
 .section-dark .eyebrow { color: var(--amber-soft); }
 
+/* "Sold" label on a sold piece's cards and page */
+.tag-sold {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: var(--step--1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink);
+  padding: 0.55em 0.8em 0.5em 1em;
+  border: 1px solid var(--line-ink);
+  border-radius: var(--radius);
+}
+
 .lede { font-size: var(--step-1); line-height: 1.5; font-weight: 400; max-width: 40ch; }
 
 .section { padding-block: clamp(4rem, 9vw, 8rem); }

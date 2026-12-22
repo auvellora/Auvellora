@@ -15,6 +15,9 @@ size: "DRIFT-04"
 materials: "DRIFT-05"
 light: "DRIFT-06"
 closing: "DRIFT-07"
+# Drift has been sold: its cards and page say so (see src/content.config.ts).
+# The page, photos and words stay. Remove this line to offer it again.
+sold: true
 morePhotos:
   - src: "/images/drift.jpg"
     alt: "DRIFT-08"
